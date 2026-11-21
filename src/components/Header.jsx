@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
-import { sections, ui } from '../content/site.js';
+import { pages } from '../content/navigation.js';
+import { ui } from '../content/site.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useTheme } from '../context/ThemeContext.jsx';
+import { pageHref } from '../hooks/useHashRoute.js';
 import Logo from './Logo.jsx';
 import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from './icons.jsx';
 
-export default function Header({ activeSection }) {
+// activePage : clé de la page affichée (une fiche projet donne « projets »), ou null pour la page 404.
+export default function Header({ activePage }) {
   const { lang, toggleLang, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -29,15 +32,15 @@ export default function Header({ activeSection }) {
     };
   }, [menuOpen]);
 
-  const links = sections.map((section) => (
-    <li key={section.id}>
+  const links = pages.map((page) => (
+    <li key={page.key}>
       <a
         className="nav-link"
-        href={`#${section.id}`}
-        aria-current={activeSection === section.id ? 'location' : undefined}
+        href={pageHref(page.key)}
+        aria-current={activePage === page.key ? 'page' : undefined}
         onClick={() => setMenuOpen(false)}
       >
-        {t(section.label)}
+        {t(page.label)}
       </a>
     </li>
   ));
@@ -46,9 +49,10 @@ export default function Header({ activeSection }) {
     <header className="site-header sticky top-0 z-50 bg-paper">
       <div className="container-page flex h-16 items-center gap-3">
         <a
-          href="#accueil"
+          href={pageHref('accueil')}
+          aria-current={activePage === 'accueil' ? 'page' : undefined}
           className="flex items-center gap-3 text-ink no-underline"
-          aria-label={t(ui.home)}
+          aria-label={`theo.celebi — ${t(ui.home)}`}
         >
           <Logo size={38} />
           <span className="hidden font-mono text-sm font-medium sm:inline md:hidden lg:inline" aria-hidden="true">

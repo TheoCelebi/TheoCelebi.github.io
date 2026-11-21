@@ -1,7 +1,6 @@
 @import 'tailwindcss';
 
 @import '@fontsource/anton/latin-400.css';
-@import '@fontsource/pirata-one/latin-400.css';
 @import '@fontsource-variable/space-grotesk/wght.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
 
@@ -10,6 +9,7 @@
 @import './styles/components.css';
 @import './styles/layout.css';
 @import './styles/sections.css';
+@import './styles/pages.css';
 @import './styles/effects.css';
 
 /* Variante Tailwind « dark: » pilotée par l'attribut data-theme, pas par le système. */

@@ -1,60 +1,182 @@
 import { useEffect, useRef } from 'react';
+import { navigation } from '../content/navigation.js';
 import { findProject, projects } from '../content/projects.js';
 import { projectsSection } from '../content/site.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
-import { projectHref } from '../hooks/useHashRoute.js';
+import { pageHref, projectHref } from '../hooks/useHashRoute.js';
 import { Facts, ProjectBadges } from './ProjectCard.jsx';
 import { ArrowLeftIcon, ArrowRightIcon, ExternalIcon } from './icons.jsx';
 
-function BackLink() {
+// Numéro affiché devant chaque projet : 01, 02… (trois chiffres au-delà de 99).
+function projectNumber(index, total) {
+  return String(index + 1).padStart(Math.max(2, String(total).length), '0');
+}
+
+// Vrai quand la touche est tapée dans un champ : les flèches y gardent leur rôle d'édition.
+function isEditable(element) {
+  if (!element || !(element instanceof HTMLElement)) {
+    return false;
+  }
+  return element.isContentEditable || Boolean(element.closest('input, textarea, select, [contenteditable]'));
+}
+
+/** Fil d'Ariane : Projets / Nom du projet. */
+function Breadcrumb({ project }) {
   const { t } = useLanguage();
 
   return (
-    <a className="nav-link inline-flex items-center gap-2" href="#projets">
-      <ArrowLeftIcon size={16} />
-      {t(projectsSection.back)}
-    </a>
+    <nav aria-label={t(navigation.breadcrumb)}>
+      <ol className="breadcrumb">
+        <li>
+          <a className="nav-link inline-flex items-center gap-2" href={pageHref('projets')}>
+            <ArrowLeftIcon size={14} />
+            {t(navigation.projectsRoot)}
+          </a>
+        </li>
+        <li>
+          <span aria-current="page">{t(project.title)}</span>
+        </li>
+      </ol>
+    </nav>
   );
 }
 
-function NotFound() {
+/**
+ * Sélecteur de projets : une rangée d'onglets numérotés, toujours visible en haut de la fiche.
+ * Sur petit écran, la rangée défile horizontalement et l'onglet courant est ramené au centre.
+ */
+function ProjectSwitcher({ current }) {
   const { t } = useLanguage();
+  const listRef = useRef(null);
+
+  useEffect(() => {
+    const list = listRef.current;
+    const active = list?.querySelector('[aria-current="page"]');
+    if (!list || !active) {
+      return;
+    }
+    // Défilement horizontal uniquement : la page, elle, ne bouge pas.
+    const offset = active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
+    list.scrollLeft = Math.max(0, offset);
+  }, [current]);
 
   return (
-    <div className="container-page py-16 md:py-24">
-      <BackLink />
-      <h1 className="project-title display mt-8">{t(projectsSection.notFoundTitle)}</h1>
-      <p className="lead mt-5">{t(projectsSection.notFoundText)}</p>
-    </div>
+    <nav aria-label={t(navigation.projectSwitcher)} className="project-switcher">
+      <ul ref={listRef} className="project-tabs">
+        {projects.map((item, index) => {
+          const isCurrent = item.slug === current.slug;
+          return (
+            <li key={item.slug}>
+              <a
+                className="project-tab"
+                href={projectHref(item.slug)}
+                aria-current={isCurrent ? 'page' : undefined}
+              >
+                <span className="project-tab-num" aria-hidden="true">
+                  {projectNumber(index, projects.length)}
+                </span>
+                <span>{t(item.title)}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
+}
+
+/** Équipe : la liste des personnes quand elle existe, sinon le texte libre `team`. */
+function Team({ project }) {
+  const { t } = useLanguage();
+
+  if (Array.isArray(project.people) && project.people.length > 0) {
+    return (
+      <ul className="grid gap-2">
+        {project.people.map((person) => (
+          <li key={person.name}>
+            {person.linkedin ? (
+              <a
+                className="link inline-flex items-center gap-1 font-semibold"
+                href={person.linkedin}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                {person.name}
+                <ExternalIcon size={14} />
+                <span className="sr-only">{t(projectsSection.externalHint)}</span>
+              </a>
+            ) : (
+              <span className="font-semibold">{person.name}</span>
+            )}
+            {person.role ? <span className="text-muted"> · {t(person.role)}</span> : null}
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  return t(project.team);
 }
 
 export default function ProjectPage({ slug }) {
   const { t } = useLanguage();
-  const headingRef = useRef(null);
   const project = findProject(slug);
+  const index = project ? projects.indexOf(project) : -1;
+  const hasSiblings = projects.length > 1;
+  const previous = hasSiblings && project ? projects[(index - 1 + projects.length) % projects.length] : null;
+  const next = hasSiblings && project ? projects[(index + 1) % projects.length] : null;
 
-  // À l'ouverture d'une fiche, le focus va sur son titre : les lecteurs d'écran
-  // et la navigation au clavier repartent du bon endroit.
+  // Raccourcis clavier : ← projet précédent, → projet suivant.
+  // Ignorés avec un modificateur (raccourcis du navigateur) ou dans un champ de saisie.
   useEffect(() => {
-    headingRef.current?.focus({ preventScroll: true });
-  }, [slug]);
+    if (!previous || !next) {
+      return undefined;
+    }
+    const onKeyDown = (event) => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+        return;
+      }
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
+        return;
+      }
+      if (isEditable(event.target) || isEditable(document.activeElement)) {
+        return;
+      }
+      event.preventDefault();
+      window.location.hash = projectHref(event.key === 'ArrowLeft' ? previous.slug : next.slug);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [previous, next]);
 
+  // Un slug inconnu est traité par la page 404 de l'application.
   if (!project) {
-    return <NotFound />;
+    return null;
   }
 
-  const index = projects.indexOf(project);
-  const previous = projects[(index - 1 + projects.length) % projects.length];
-  const next = projects[(index + 1) % projects.length];
+  const position = t(navigation.projectPosition)
+    .replace('{n}', String(index + 1))
+    .replace('{total}', String(projects.length));
 
   return (
     <article className="container-page py-10 md:py-16" aria-labelledby="titre-projet">
-      <BackLink />
+      <Breadcrumb project={project} />
 
-      <header className="mt-8">
+      {hasSiblings ? (
+        <div className="mt-5">
+          <ProjectSwitcher current={project} />
+          <p className="keyboard-hint mt-3 hidden font-mono text-xs text-muted md:block">{t(navigation.keyboardHint)}</p>
+        </div>
+      ) : null}
+
+      <header className="mt-8 md:mt-10">
+        <p className="eyebrow mb-3">
+          <span aria-hidden="true">&gt; </span>
+          {position}
+        </p>
         <ProjectBadges project={project} featured={Boolean(project.featured)} />
-        <h1 id="titre-projet" ref={headingRef} tabIndex={-1} className="project-title display mt-4 outline-none">
+        {/* Le focus est placé sur ce titre à chaque changement de page (voir App.jsx). */}
+        <h1 id="titre-projet" tabIndex={-1} className="project-title display page-title-focus mt-4">
           {t(project.title)}
         </h1>
         <p className="lead mt-5 max-w-3xl font-medium">{t(project.tagline)}</p>
@@ -71,10 +193,12 @@ export default function ProjectPage({ slug }) {
               <dd className="font-medium">{t(project.role)}</dd>
             </div>
 
-            {project.team ? (
+            {project.team || project.people?.length ? (
               <div>
                 <dt className="meta-label">{t(projectsSection.teamLabel)}</dt>
-                <dd>{t(project.team)}</dd>
+                <dd>
+                  <Team project={project} />
+                </dd>
               </div>
             ) : null}
 
@@ -140,25 +264,36 @@ export default function ProjectPage({ slug }) {
         </div>
       </div>
 
-      <nav
-        aria-label={`${t(projectsSection.previous)} / ${t(projectsSection.next)}`}
-        className="mt-16 grid gap-5 sm:grid-cols-2"
-      >
-        <a className="panel panel-interactive block p-5 no-underline" href={projectHref(previous.slug)}>
-          <span className="flex items-center gap-2 font-mono text-xs text-muted">
-            <ArrowLeftIcon size={14} />
-            {t(projectsSection.previous)}
-          </span>
-          <span className="mt-2 block text-lg font-bold">{t(previous.title)}</span>
-        </a>
-        <a className="panel panel-interactive block p-5 no-underline sm:text-right" href={projectHref(next.slug)}>
-          <span className="flex items-center gap-2 font-mono text-xs text-muted sm:justify-end">
-            {t(projectsSection.next)}
-            <ArrowRightIcon size={14} />
-          </span>
-          <span className="mt-2 block text-lg font-bold">{t(next.title)}</span>
-        </a>
-      </nav>
+      {previous && next ? (
+        <nav aria-label={t(navigation.prevNext)} className="mt-16 grid gap-5 sm:grid-cols-2">
+          <a
+            className="panel panel-interactive block p-5 no-underline"
+            href={projectHref(previous.slug)}
+            rel="prev"
+            aria-keyshortcuts="ArrowLeft"
+          >
+            <span className="flex items-center gap-2 font-mono text-xs text-muted">
+              <ArrowLeftIcon size={14} />
+              {t(projectsSection.previous)}
+              <kbd className="kbd hidden md:inline-block" aria-hidden="true">←</kbd>
+            </span>
+            <span className="mt-2 block text-lg font-bold">{t(previous.title)}</span>
+          </a>
+          <a
+            className="panel panel-interactive block p-5 no-underline sm:text-right"
+            href={projectHref(next.slug)}
+            rel="next"
+            aria-keyshortcuts="ArrowRight"
+          >
+            <span className="flex items-center gap-2 font-mono text-xs text-muted sm:justify-end">
+              <kbd className="kbd hidden md:inline-block" aria-hidden="true">→</kbd>
+              {t(projectsSection.next)}
+              <ArrowRightIcon size={14} />
+            </span>
+            <span className="mt-2 block text-lg font-bold">{t(next.title)}</span>
+          </a>
+        </nav>
+      ) : null}
     </article>
   );
 }

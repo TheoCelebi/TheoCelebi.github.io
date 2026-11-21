@@ -1,0 +1,136 @@
+/* Styles des pages (navigation entre projets, sommaire, etc.). */
+@layer components {
+  /* ---------- Titre de page ---------- */
+
+  /* Le h1 reçoit le focus par programme à chaque changement de page : pas de contour,
+     puisqu'il n'est pas atteignable à la touche Tab. */
+  .page-title-focus:focus,
+  .page-title-focus:focus-visible {
+    outline: none;
+  }
+
+  /* ---------- Fil d'Ariane ---------- */
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+
+  .breadcrumb > li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+
+  .breadcrumb > li + li::before {
+    content: '/';
+    color: var(--muted);
+  }
+
+  .breadcrumb [aria-current='page'] {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- Sélecteur de projets (onglets numérotés) ---------- */
+
+  .project-switcher {
+    position: relative;
+    max-width: 100%;
+  }
+
+  .project-tabs {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    /* Laisse la place aux ombres décalées et au contour de focus. */
+    padding: 0.35rem 0.5rem 0.75rem 0.35rem;
+    margin: -0.35rem -0.5rem -0.75rem -0.35rem;
+    scrollbar-width: thin;
+  }
+
+  /* À partir de la tablette, tous les onglets restent visibles : ils passent à la ligne. */
+  @media (min-width: 768px) {
+    .project-tabs {
+      flex-wrap: wrap;
+      overflow-x: visible;
+      scroll-snap-type: none;
+    }
+  }
+
+  .project-tabs > li {
+    flex: 0 0 auto;
+    scroll-snap-align: center;
+  }
+
+  .project-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.85rem;
+    border: var(--border-w) solid var(--line);
+    background-color: var(--surface);
+    box-shadow: 3px 3px 0 var(--line);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease,
+      background-color 0.2s ease;
+  }
+
+  .project-tab:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--line);
+  }
+
+  .project-tab-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  /* Onglet courant : rempli de la couleur d'accent, enfoncé dans la page. */
+  .project-tab[aria-current='page'] {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .project-tab[aria-current='page'] .project-tab-num {
+    color: inherit;
+  }
+
+  /* ---------- Touches du clavier ---------- */
+
+  .kbd {
+    padding: 0 0.35rem;
+    border: 1.5px solid var(--line);
+    border-bottom-width: 3px;
+    background-color: var(--soft);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+
+  /* ---------- Page 404 ---------- */
+
+  .not-found-code {
+    font-size: clamp(6rem, 30vw, 14rem);
+    line-height: 0.9;
+    color: var(--accent);
+    -webkit-text-stroke: 3px var(--ink);
+    paint-order: stroke fill;
+  }
+}

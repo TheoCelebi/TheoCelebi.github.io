@@ -3,77 +3,123 @@ import About from './components/About.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
 import Header from './components/Header.jsx';
-import Hero from './components/Hero.jsx';
 import Journey from './components/Journey.jsx';
 import ProjectPage from './components/ProjectPage.jsx';
 import Projects from './components/Projects.jsx';
 import ScrollProgress from './components/ScrollProgress.jsx';
 import Skills from './components/Skills.jsx';
+import { navigation, pages } from './content/navigation.js';
 import { findProject } from './content/projects.js';
-import { site, sections, ui } from './content/site.js';
+import { site, ui } from './content/site.js';
 import { LanguageProvider, useLanguage } from './context/LanguageContext.jsx';
 import { ThemeProvider, useTheme } from './context/ThemeContext.jsx';
-import { useActiveSection } from './hooks/useActiveSection.js';
 import { useCursor } from './hooks/useCursor.js';
 import { useHashRoute } from './hooks/useHashRoute.js';
+import HomePage from './pages/HomePage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
+import SectionPage from './pages/SectionPage.jsx';
 
-// Sections observées pour la navigation et la couleur d'accent.
-const SECTION_IDS = ['accueil', ...sections.map((section) => section.id)];
+// Composant affiché pour chaque page simple.
+const SECTION_COMPONENTS = {
+  'a-propos': About,
+  projets: Projects,
+  competences: Skills,
+  parcours: Journey,
+  contact: Contact,
+};
 
-function Home() {
-  return (
-    <>
-      <Hero />
-      <About />
-      <Projects />
-      <Skills />
-      <Journey />
-      <Contact />
-    </>
-  );
+/**
+ * Traduit la route en page concrète : clé de page (accent, menu), contenu et métadonnées.
+ * Un slug de projet inconnu devient une page 404.
+ */
+function resolvePage(route) {
+  if (route.page === 'accueil') {
+    return { key: 'accueil', accent: 'accueil' };
+  }
+  if (route.page === 'projet') {
+    const project = findProject(route.slug);
+    return project
+      ? { key: 'projet', accent: 'projets', project }
+      : { key: 'introuvable', accent: 'accueil', projectMissing: true };
+  }
+  const page = pages.find((item) => item.key === route.page);
+  if (page && SECTION_COMPONENTS[page.key]) {
+    return { key: page.key, accent: page.key, page };
+  }
+  return { key: 'introuvable', accent: 'accueil' };
+}
+
+function PageContent({ current, slug }) {
+  if (current.key === 'accueil') {
+    return <HomePage />;
+  }
+  if (current.key === 'projet') {
+    return <ProjectPage slug={slug} />;
+  }
+  if (current.page) {
+    const Section = SECTION_COMPONENTS[current.key];
+    return (
+      <SectionPage>
+        <Section />
+      </SectionPage>
+    );
+  }
+  return <NotFoundPage isProject={Boolean(current.projectMissing)} />;
 }
 
 function Shell() {
   const route = useHashRoute();
   const { t } = useLanguage();
   const { theme } = useTheme();
-  const isProject = route.view === 'project';
-  const visibleSection = useActiveSection(SECTION_IDS, !isProject);
-  const activeSection = isProject ? 'projets' : visibleSection;
-  const previousView = useRef(null);
+  const current = resolvePage(route);
+  const routeKey = `${route.page}/${route.slug ?? ''}`;
+  const firstRender = useRef(true);
 
-  // La couleur d'accent suit la section en cours.
+  // La couleur d'accent suit la page (une fiche projet reprend celle des projets).
   useEffect(() => {
-    document.documentElement.dataset.accent = activeSection;
-  }, [activeSection]);
+    document.documentElement.dataset.accent = current.accent;
+  }, [current.accent]);
 
   // Le pointeur de la souris reprend le thème et la couleur d'accent.
-  useCursor(theme, activeSection);
+  useCursor(theme, current.accent);
 
   // Titre et description de la page dans la langue active.
-  const project = isProject ? findProject(route.slug) : null;
+  const { project, page } = current;
+  const isMissing = current.key === 'introuvable';
   useEffect(() => {
-    document.title = project ? `${t(project.title)} — ${site.name}` : t(ui.meta.title);
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', project ? t(project.tagline) : t(ui.meta.description));
-  }, [t, project]);
-
-  // Position de défilement au changement de vue.
-  useEffect(() => {
-    if (isProject) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    } else if (previousView.current !== 'home') {
-      // Premier affichage ou retour depuis une fiche : on se place sur l'ancre demandée.
-      const target = route.anchor ? document.getElementById(route.anchor) : null;
-      if (target) {
-        target.scrollIntoView({ behavior: 'instant', block: 'start' });
-      } else if (previousView.current === 'project') {
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      }
+    let title = t(ui.meta.title);
+    let description = t(ui.meta.description);
+    if (project) {
+      title = `${t(project.title)} — ${site.name}`;
+      description = t(project.tagline);
+    } else if (page) {
+      title = `${t(page.title)} — ${site.name}`;
+      description = t(page.description);
+    } else if (isMissing) {
+      title = `${t(navigation.notFoundTitle)} — ${site.name}`;
+      description = t(navigation.notFoundDescription);
     }
-    previousView.current = route.view;
-  }, [route, isProject]);
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+  }, [t, project, page, isMissing]);
+
+  // Changement de page : retour en haut, puis focus sur le titre h1 de la nouvelle page,
+  // pour que le clavier et les lecteurs d'écran repartent du début du contenu.
+  // Au premier chargement, le navigateur garde son comportement habituel.
+  useEffect(() => {
+    // Le h1 du Hero n'a pas de tabIndex : on le rend focalisable par programme.
+    const heading = document.querySelector('#contenu h1');
+    if (heading && !heading.hasAttribute('tabindex')) {
+      heading.setAttribute('tabindex', '-1');
+      heading.classList.add('page-title-focus');
+    }
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    heading?.focus({ preventScroll: true });
+  }, [routeKey]);
 
   return (
     <>
@@ -81,9 +127,10 @@ function Shell() {
         {t(ui.skipLink)}
       </a>
       <ScrollProgress />
-      <Header activeSection={activeSection} />
+      <Header activePage={current.accent === 'accueil' && isMissing ? null : current.accent} />
       <main id="contenu" tabIndex={-1} className="outline-none">
-        {isProject ? <ProjectPage slug={route.slug} /> : <Home />}
+        {/* La clé force un nouvel affichage à chaque page : les animations d'apparition repartent. */}
+        <PageContent key={routeKey} current={current} slug={route.slug} />
       </main>
       <Footer />
     </>

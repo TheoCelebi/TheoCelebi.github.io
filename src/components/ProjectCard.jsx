@@ -33,8 +33,10 @@ export function Facts({ facts, className = '' }) {
   );
 }
 
-export default function ProjectCard({ project, featured = false, delay = 0, className = '' }) {
+export default function ProjectCard({ project, featured = false, delay = 0, className = '', headingLevel = 3 }) {
   const { t } = useLanguage();
+  // Niveau du titre de carte : h3 sous une section, h2 directement sous le titre de page.
+  const Title = `h${headingLevel}`;
   const titleId = `carte-${project.slug}`;
   const visibleStack = project.stack.slice(0, featured ? 9 : 5);
   const hiddenCount = project.stack.length - visibleStack.length;
@@ -50,11 +52,11 @@ export default function ProjectCard({ project, featured = false, delay = 0, clas
         <div className="flex grow flex-col">
           <ProjectBadges project={project} featured={featured} />
 
-          <h3 id={titleId} className={`display card-title mt-4 ${featured ? 'card-title-featured' : ''}`}>
+          <Title id={titleId} className={`display card-title mt-4 ${featured ? 'card-title-featured' : ''}`}>
             <a className="stretched-link" href={projectHref(project.slug)}>
               {t(project.title)}
             </a>
-          </h3>
+          </Title>
 
           <p className="mt-3 font-medium">{t(project.tagline)}</p>
           {featured ? <p className="mt-3 text-muted">{t(project.summary)}</p> : null}

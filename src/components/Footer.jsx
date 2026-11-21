@@ -3,6 +3,13 @@ import { useLanguage } from '../context/LanguageContext.jsx';
 import Logo from './Logo.jsx';
 import { ArrowUpIcon } from './icons.jsx';
 
+// Remonte en haut de la page en cours et rend le focus à son titre.
+function scrollToTop() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
+  document.querySelector('#contenu h1')?.focus({ preventScroll: true });
+}
+
 export default function Footer() {
   const { t } = useLanguage();
   const year = new Date().getFullYear();
@@ -17,10 +24,15 @@ export default function Footer() {
           </p>
         </div>
         <p className="text-muted text-sm sm:ml-6">{t(ui.builtWith)}</p>
-        <a className="nav-link inline-flex items-center gap-2 self-start sm:ml-auto sm:self-auto" href="#accueil">
+        {/* Un bouton plutôt qu'une ancre : « #accueil » mènerait désormais à la page d'accueil. */}
+        <button
+          type="button"
+          className="nav-link inline-flex items-center gap-2 self-start sm:ml-auto sm:self-auto"
+          onClick={scrollToTop}
+        >
           <ArrowUpIcon size={16} />
           {t(ui.backToTop)}
-        </a>
+        </button>
       </div>
     </footer>
   );

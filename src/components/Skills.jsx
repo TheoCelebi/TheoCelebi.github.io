@@ -1,11 +1,13 @@
+import { useContext } from 'react';
 import { skillsSection } from '../content/site.js';
 import { skills } from '../content/skills.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import Reveal from './Reveal.jsx';
-import SectionHeading from './SectionHeading.jsx';
+import SectionHeading, { HeadingLevelContext } from './SectionHeading.jsx';
 
 export default function Skills() {
   const { t } = useLanguage();
+  const GroupHeading = `h${useContext(HeadingLevelContext) + 1}`;
 
   return (
     <section id="competences" aria-labelledby="titre-competences" className="section">
@@ -20,7 +22,7 @@ export default function Skills() {
                 <span aria-hidden="true">$ ls </span>
                 {group.dir}/
               </p>
-              <h3 className="text-xl font-bold">{t(group.title)}</h3>
+              <GroupHeading className="text-xl font-bold">{t(group.title)}</GroupHeading>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {group.items.map((item, itemIndex) => (
                   <li key={itemIndex} className="tag text-[0.8125rem]">
