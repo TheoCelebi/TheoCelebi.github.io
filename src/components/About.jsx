@@ -1,13 +1,14 @@
-import portraitSmall from '../assets/portrait-480.webp';
-import portraitMedium from '../assets/portrait-640.webp';
-import portraitLarge from '../assets/portrait-880.webp';
+import { useContext } from 'react';
+import portrait from '../assets/portrait-cv.webp';
 import { about } from '../content/site.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import Reveal from './Reveal.jsx';
-import SectionHeading from './SectionHeading.jsx';
+import SectionHeading, { HeadingLevelContext } from './SectionHeading.jsx';
 
 export default function About() {
   const { t } = useLanguage();
+  // Sous-titre un niveau sous le titre de section (h2 quand la section est une page).
+  const SubHeading = `h${useContext(HeadingLevelContext) + 1}`;
 
   return (
     <section id="a-propos" aria-labelledby="titre-a-propos" className="section">
@@ -25,10 +26,10 @@ export default function About() {
             </Reveal>
 
             <Reveal className="mt-10" delay={100}>
-              <h3 className="eyebrow mb-4">
+              <SubHeading className="eyebrow mb-4">
                 <span aria-hidden="true">&gt; </span>
                 {t(about.interestsTitle)}
-              </h3>
+              </SubHeading>
               <ul className="flex flex-wrap gap-3">
                 {about.interests.map((interest, index) => (
                   <li key={index} className="panel panel-sm px-3 py-2 text-sm">
@@ -40,14 +41,12 @@ export default function About() {
             </Reveal>
           </div>
 
-          <Reveal as="figure" className="panel self-start p-3" delay={150}>
+          <Reveal as="figure" className="panel self-start justify-self-start p-3 max-w-[calc(340px+1.5rem+6px)]" delay={150}>
             <img
               className="block h-auto w-full"
-              src={portraitLarge}
-              srcSet={`${portraitSmall} 480w, ${portraitMedium} 640w, ${portraitLarge} 880w`}
-              sizes="(min-width: 768px) 380px, 92vw"
-              width="880"
-              height="982"
+              src={portrait}
+              width="340"
+              height="410"
               loading="lazy"
               decoding="async"
               alt={t(about.photoAlt)}
