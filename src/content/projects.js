@@ -1,5 +1,6 @@
 /**
- * Les six projets mis en avant.
+ * Les projets mis en avant.
+ * « start » (date de début, AAAA-MM-JJ) sert à les placer dans la frise du parcours.
  * Pour les projets d'équipe, la contribution personnelle est toujours séparée
  * du travail commun et du travail des autres membres.
  */
@@ -7,6 +8,7 @@
 export const projects = [
   {
     slug: 'blind-reck',
+    start: '2026-06-10',
     featured: true,
     title: 'Blind Reck',
     kind: { fr: 'Projet personnel en binôme', en: 'Personal project, built as a pair' },
@@ -21,9 +23,22 @@ export const projects = [
     },
     role: { fr: 'Co-développeur', en: 'Co-developer' },
     team: {
-      fr: 'Idée originale de Thess. Créé à deux avec Thomas Pigeard.',
-      en: 'Original idea by Thess. Built as a pair with Thomas Pigeard.',
+      fr: 'Idée originale de Thessa Chevalier. Créé à deux avec Thomas Pigeard.',
+      en: 'Original idea by Thessa Chevalier. Built as a pair with Thomas Pigeard.',
     },
+    // Quand il est présent, ce champ remplace « team » sur la fiche, avec un lien par personne.
+    people: [
+      {
+        name: 'Thessa Chevalier',
+        role: { fr: 'Idée originale', en: 'Original idea' },
+        linkedin: 'https://www.linkedin.com/in/thessachevalier/',
+      },
+      {
+        name: 'Thomas Pigeard',
+        role: { fr: 'Co-développeur', en: 'Co-developer' },
+        linkedin: 'https://www.linkedin.com/in/thomaspigeard/',
+      },
+    ],
     stack: [
       'React 18',
       'Vite',
@@ -138,7 +153,126 @@ export const projects = [
   },
 
   {
+    slug: 'source',
+    start: '2026-11-16',
+    title: 'Sourcé',
+    kind: { fr: 'Projet personnel', en: 'Personal project' },
+    period: { fr: 'Novembre 2026', en: 'November 2026' },
+    tagline: {
+      fr: "Les faits du jour, chacun avec ses sources : chaque phrase renvoie aux articles qui l'appuient.",
+      en: "Today's news, each fact with its sources: every sentence links to the articles that back it up.",
+    },
+    summary: {
+      fr: "Une application web qui présente chaque jour les événements les plus couverts par la presse. Chaque phrase du résumé renvoie aux articles qui l'appuient, et chaque événement indique s'il a été recoupé par au moins deux sources indépendantes.",
+      en: 'A web app that presents the most widely covered events of the day. Every sentence of the summary links to the articles that support it, and each event shows whether it has been confirmed by at least two independent sources.',
+    },
+    role: { fr: 'Conception et développement, seul', en: 'Design and development, solo' },
+    stack: [
+      'TypeScript',
+      'React',
+      'Vite',
+      'Tailwind CSS',
+      'PWA',
+      'Node.js 22',
+      'Express',
+      'zod',
+      'PostgreSQL 17',
+      'pgvector',
+      'Drizzle ORM',
+      'node-cron',
+      'transformers.js',
+      'Claude Haiku',
+      'Docker Compose',
+      'Vitest',
+      'GitHub Actions',
+    ],
+    facts: [
+      { value: '~8 300', label: { fr: 'lignes de code', en: 'lines of code' } },
+      { value: '~85', label: { fr: "tests unitaires et d'intégration", en: 'unit and integration tests' } },
+      { value: '14', label: { fr: 'sources de presse au catalogue', en: 'news sources in the catalogue' } },
+      { value: '15', label: { fr: 'commits', en: 'commits' } },
+    ],
+    sections: [
+      {
+        title: { fr: 'Le principe', en: 'The idea' },
+        items: [
+          {
+            fr: "Collecter les articles de plusieurs médias, les regrouper par événement, puis rédiger pour chaque événement un résumé dont chaque phrase est sourcée.",
+            en: 'Collect articles from several outlets, group them by event, then write a summary for each event in which every sentence is sourced.',
+          },
+          {
+            fr: "Un événement est « confirmé » quand il a deux origines indépendantes : le groupe de presse et la dépêche d'agence commune sont pris en compte, et une source institutionnelle ne compte pas comme confirmation.",
+            en: 'An event is "confirmed" when it has two independent origins: media groups and shared news-agency wires are taken into account, and an institutional source does not count as confirmation.',
+          },
+        ],
+      },
+      {
+        title: { fr: 'Fonctionnement', en: 'How it works' },
+        items: [
+          {
+            fr: 'Monorepo TypeScript en workspaces npm : une API, une interface web, un worker planifié et des paquets partagés (base de données, types).',
+            en: 'TypeScript monorepo with npm workspaces: an API, a web interface, a scheduled worker and shared packages (database, types).',
+          },
+          {
+            fr: 'Collecte RSS chaque heure, avec des requêtes conditionnelles et au plus une requête par flux et par heure.',
+            en: 'Hourly RSS collection, with conditional requests and at most one request per feed per hour.',
+          },
+          {
+            fr: 'Regroupement des articles en événements : embeddings multilingues calculés en local avec transformers.js, stockés dans PostgreSQL avec pgvector, puis regroupement agglomératif.',
+            en: 'Grouping articles into events: multilingual embeddings computed locally with transformers.js, stored in PostgreSQL with pgvector, then agglomerative clustering.',
+          },
+          {
+            fr: "Résumés rédigés par un modèle de langage léger, puis contrôlés automatiquement : chaque nombre doit figurer dans un article cité, une citation doit être reprise mot pour mot, et une phrase sans source est supprimée. S'il reste moins de deux phrases sourcées, l'événement affiche « Informations insuffisantes ».",
+            en: 'Summaries are written by a lightweight language model, then checked automatically: every number must appear in a cited article, a quote must be reproduced word for word, and an unsourced sentence is removed. If fewer than two sourced sentences remain, the event shows "Not enough information".',
+          },
+          {
+            fr: 'API REST Express validée par zod, et interface React installable (PWA) : frise de la journée avec zoom, tirer pour actualiser, pages Méthodologie et Sources.',
+            en: 'Express REST API validated with zod, and an installable React interface (PWA): a zoomable timeline of the day, pull to refresh, Methodology and Sources pages.',
+          },
+        ],
+      },
+      {
+        title: { fr: 'Respect des sources', en: 'Respecting the sources' },
+        items: [
+          {
+            fr: "Contrôle quotidien de chaque source : robots.txt, robots d'indexation bloqués et réserves de fouille de textes et de données (directive européenne 2019/790).",
+            en: 'Daily check of every source: robots.txt, blocked crawlers and text-and-data-mining reservations (EU directive 2019/790).',
+          },
+          {
+            fr: "Chaque source reçoit un niveau d'usage calculé : ouverte, liens seulement (titre et lien, jamais envoyés au modèle) ou exclue. Les tribunes, éditoriaux et contenus sponsorisés sont écartés dès la collecte.",
+            en: 'Each source gets a computed usage level: open, links only (title and link, never sent to the model) or excluded. Op-eds, editorials and sponsored content are filtered out at collection time.',
+          },
+          {
+            fr: "Droit d'auteur : seuls le titre de l'article, un résumé reformulé et le lien sont affichés, jamais le contenu de l'article.",
+            en: "Copyright: only the article's title, a rephrased summary and the link are shown, never the article's content.",
+          },
+        ],
+      },
+      {
+        title: { fr: 'Qualité et état', en: 'Quality and status' },
+        items: [
+          {
+            fr: "Environ 85 tests Vitest, unitaires et d'intégration sur PostgreSQL, lancés par une intégration continue GitHub Actions.",
+            en: 'About 85 Vitest tests, unit and integration tests against PostgreSQL, run by GitHub Actions continuous integration.',
+          },
+          {
+            fr: "Première version fonctionnelle en local. Le déploiement en ligne reste à faire.",
+            en: 'First working version running locally. Online deployment is still to do.',
+          },
+        ],
+      },
+    ],
+    links: [
+      {
+        label: { fr: 'Code sur GitHub', en: 'Code on GitHub' },
+        href: 'https://github.com/TheoCelebi/sourcee',
+      },
+    ],
+  },
+
+  {
     slug: 'gestion-courses-cuisine',
+    start: '2025-11-17',
     title: { fr: 'Gestion de courses & cuisine', en: 'Groceries & recipes manager' },
     kind: { fr: 'Projet pédagogique · équipe de 3', en: 'School project · team of 3' },
     period: { fr: 'Novembre – décembre 2025', en: 'November – December 2025' },
@@ -235,6 +369,7 @@ export const projects = [
 
   {
     slug: 'carnet-de-cuisine',
+    start: '2026-10-21',
     title: { fr: 'Mon carnet de cuisine', en: 'My cooking notebook' },
     kind: { fr: 'Projet personnel', en: 'Personal project' },
     period: { fr: 'Octobre – novembre 2026', en: 'October – November 2026' },
@@ -383,6 +518,7 @@ export const projects = [
 
   {
     slug: 'bot-piscine',
+    start: '2026-10-19',
     title: { fr: 'Bot de réservation piscine', en: 'Pool booking bot' },
     kind: { fr: 'Projet personnel', en: 'Personal project' },
     period: { fr: 'Depuis octobre 2026 · en production', en: 'Since October 2026 · in production' },
@@ -499,7 +635,110 @@ export const projects = [
   },
 
   {
+    slug: 'jobpilot',
+    start: '2026-11-19',
+    wip: true,
+    title: 'JobPilot',
+    kind: { fr: 'Projet personnel', en: 'Personal project' },
+    period: { fr: 'Depuis novembre 2026', en: 'Since November 2026' },
+    tagline: {
+      fr: "Un assistant personnel de recherche d'emploi : un serveur auto-hébergé et une app iPhone.",
+      en: 'A personal job-search assistant: a self-hosted server and an iPhone app.',
+    },
+    summary: {
+      fr: "Un serveur Python auto-hébergé collecte des offres par l'API officielle de France Travail, les filtre selon le temps de trajet et leur attribue une note. Une app iPhone en SwiftUI permet de les trier, d'adapter son CV à une offre et de préparer une lettre de motivation.",
+      en: "A self-hosted Python server collects job offers through France Travail's official API, filters them by commute time and scores them. A SwiftUI iPhone app is used to sort them, tailor a résumé to an offer and draft a cover letter.",
+    },
+    role: { fr: 'Conception et développement, seul', en: 'Design and development, solo' },
+    stack: [
+      'Python 3.12',
+      'FastAPI',
+      'SQLAlchemy',
+      'Alembic',
+      'SQLite',
+      'APScheduler',
+      'Jinja2',
+      'pytest',
+      'Swift',
+      'SwiftUI',
+      'XCTest',
+      'Docker Compose',
+      'Tailscale',
+      'ntfy',
+    ],
+    facts: [
+      { value: '~6 700', label: { fr: 'lignes de Python', en: 'lines of Python' } },
+      { value: '~7 000', label: { fr: 'lignes de Swift', en: 'lines of Swift' } },
+      { value: '134 + 45', label: { fr: 'tests pytest et XCTest', en: 'pytest and XCTest tests' } },
+    ],
+    sections: [
+      {
+        title: { fr: 'Fonctionnement', en: 'How it works' },
+        items: [
+          {
+            fr: "Serveur FastAPI avec SQLite (migrations Alembic) et un worker APScheduler qui lance les recherches plusieurs fois par jour, le tout en Docker Compose.",
+            en: 'FastAPI server with SQLite (Alembic migrations) and an APScheduler worker that runs searches several times a day, all in Docker Compose.',
+          },
+          {
+            fr: "Offres collectées par l'API officielle France Travail, avec dédoublonnage.",
+            en: "Offers collected through France Travail's official API, with de-duplication.",
+          },
+          {
+            fr: "Temps de trajet calculé avec les API officielles d'Île-de-France Mobilités et de la SNCF, avec une estimation par la distance si elles ne répondent pas.",
+            en: 'Commute time computed with the official Île-de-France Mobilités and SNCF APIs, with a distance-based estimate when they do not respond.',
+          },
+          {
+            fr: "Note de 0 à 100 pour chaque offre : compétences, intitulé, contrat, trajet et fraîcheur, complétée par un modèle de langage sur un petit nombre d'offres.",
+            en: 'A 0 to 100 score for each offer: skills, job title, contract, commute and freshness, complemented by a language model on a small number of offers.',
+          },
+          {
+            fr: "CV adapté à une offre et lettre de motivation, générés en PDF à partir de gabarits Jinja2, avec un contrôle qui interdit d'inventer une compétence absente du profil.",
+            en: 'A résumé tailored to an offer and a cover letter, generated as PDFs from Jinja2 templates, with a check that forbids inventing a skill missing from the profile.',
+          },
+          {
+            fr: 'App iPhone (iOS 17, SwiftUI, architecture MVVM) : offres, recherches, sources, profil et réglages.',
+            en: 'iPhone app (iOS 17, SwiftUI, MVVM architecture): offers, searches, sources, profile and settings.',
+          },
+        ],
+      },
+      {
+        title: { fr: 'Sécurité', en: 'Security' },
+        items: [
+          {
+            fr: "Accès à distance uniquement par un réseau privé Tailscale, sans aucun port ouvert, et jeton d'accès pour l'API.",
+            en: 'Remote access only through a private Tailscale network, with no open port, and an access token for the API.',
+          },
+          {
+            fr: 'Secrets chiffrés en AES-256-GCM, avec la clé maître rangée dans le trousseau macOS.',
+            en: 'Secrets encrypted with AES-256-GCM, with the master key stored in the macOS keychain.',
+          },
+          {
+            fr: 'Données personnelles (CV, profil) exclues du dépôt Git.',
+            en: 'Personal data (résumés, profile) kept out of the Git repository.',
+          },
+        ],
+      },
+      {
+        title: { fr: 'Où en est le projet', en: 'Where the project stands' },
+        items: [
+          {
+            fr: 'Prototype : les deux premières phases sont terminées, la suite est en cours.',
+            en: 'Prototype: the first two phases are done, the next one is in progress.',
+          },
+          {
+            fr: "Les connecteurs vers les API officielles sont testés sur des réponses simulées, en attendant les accès à ces API.",
+            en: 'The connectors to the official APIs are tested against simulated responses, while waiting for access to those APIs.',
+          },
+        ],
+      },
+    ],
+    links: [],
+    repoNote: { fr: 'Dépôt privé', en: 'Private repository' },
+  },
+
+  {
     slug: 'serveur-https-c',
+    start: '2025-10-30',
     title: { fr: 'Serveur HTTPS en C', en: 'HTTPS server in C' },
     kind: { fr: 'Projet pédagogique · réalisé seul', en: 'School project · built solo' },
     period: { fr: 'Octobre – novembre 2025', en: 'October – November 2025' },
@@ -568,6 +807,7 @@ export const projects = [
 
   {
     slug: 'bras-pick-and-place',
+    start: '2026-10-13',
     wip: true,
     title: { fr: 'Bras pick and place', en: 'Pick-and-place arm' },
     kind: { fr: 'Projet pédagogique · équipe de 3', en: 'School project · team of 3' },

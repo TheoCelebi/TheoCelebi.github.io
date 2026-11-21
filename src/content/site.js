@@ -13,14 +13,6 @@ export const site = {
   cvUrl: null,
 };
 
-// Identifiants des sections : ils servent d'ancres et pilotent la couleur d'accent.
-export const sections = [
-  { id: 'a-propos', label: { fr: 'À propos', en: 'About' } },
-  { id: 'projets', label: { fr: 'Projets', en: 'Projects' } },
-  { id: 'competences', label: { fr: 'Compétences', en: 'Skills' } },
-  { id: 'parcours', label: { fr: 'Parcours', en: 'Background' } },
-  { id: 'contact', label: { fr: 'Contact', en: 'Contact' } },
-];
 
 export const ui = {
   skipLink: { fr: 'Aller au contenu', en: 'Skip to content' },
@@ -103,34 +95,28 @@ export const about = {
     { label: { fr: 'Musculation', en: 'Weight training' } },
   ],
   photoAlt: {
-    fr: 'Portrait en noir et blanc, de profil : un bob noir sur la tête, en train de prendre une photo avec un téléphone.',
-    en: 'Black-and-white portrait in profile: wearing a black bucket hat, taking a picture with a phone.',
+    fr: 'Portrait en noir et blanc de Théo Celebi, souriant, en pull à col roulé noir.',
+    en: 'Black-and-white portrait of Théo Celebi, smiling, wearing a black turtleneck.',
   },
-  photoCaption: { fr: 'Hors écran, parfois.', en: 'Away from the screen, sometimes.' },
+  photoCaption: { fr: 'Théo Celebi', en: 'Théo Celebi' },
 };
 
 export const projectsSection = {
   eyebrow: 'ls projets/',
   title: { fr: 'Projets', en: 'Projects' },
   intro: {
-    fr: 'Six projets, personnels ou pédagogiques. Pour chacun, mon rôle est précisé.',
-    en: 'Six projects, personal or school work. My role is stated for each one.',
+    fr: 'Projets personnels ou pédagogiques. Pour chacun, mon rôle est précisé.',
+    en: 'Personal and school projects. My role is stated for each one.',
   },
   roleLabel: { fr: 'Mon rôle', en: 'My role' },
   teamLabel: { fr: 'Équipe', en: 'Team' },
   stackLabel: { fr: 'Technologies', en: 'Technologies' },
   linksLabel: { fr: 'Liens', en: 'Links' },
-  readMore: { fr: 'Lire la fiche', en: 'Read the case study' },
+  readMore: { fr: 'Lire la fiche', en: 'Read the details' },
   featured: { fr: 'Projet phare', en: 'Featured project' },
   wip: { fr: 'En cours', en: 'In progress' },
-  back: { fr: 'Tous les projets', en: 'All projects' },
   previous: { fr: 'Projet précédent', en: 'Previous project' },
   next: { fr: 'Projet suivant', en: 'Next project' },
-  notFoundTitle: { fr: 'Projet introuvable', en: 'Project not found' },
-  notFoundText: {
-    fr: "Cette fiche n'existe pas ou a été déplacée.",
-    en: 'This page does not exist or has been moved.',
-  },
   externalHint: { fr: '(nouvel onglet)', en: '(new tab)' },
 };
 
@@ -153,6 +139,9 @@ export const journeySection = {
   title: { fr: 'Parcours', en: 'Background' },
   educationTitle: { fr: 'Formation', en: 'Education' },
   experienceTitle: { fr: 'Expériences', en: 'Experience' },
+  projectBadge: { fr: 'Projet', en: 'Project' },
+  jobBadge: { fr: 'Emploi', en: 'Job' },
+  projectLink: { fr: 'Voir la fiche', en: 'See the details' },
   cvText: {
     fr: 'Le détail tient sur une page.',
     en: 'The details fit on one page.',
