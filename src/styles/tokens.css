@@ -1,7 +1,10 @@
 /*
  * Jetons de design.
- * Thème clair  = manga  : papier blanc, encre noire, bordures épaisses, trames.
- * Thème sombre = metal  : fond noir, titres gothiques, invite de commande verte.
+ * Les deux thèmes partagent la même direction artistique « manga » : bordures épaisses,
+ * ombres décalées façon case de BD, cartouches penchés, trames de points.
+ * Thème clair  = planche imprimée : papier blanc, encre noire.
+ * Thème sombre = planche en négatif : fond noir encre, encre blanc cassé.
+ * Changer de thème ne modifie que les couleurs ci-dessous, jamais la forme des composants.
  * La couleur d'accent change selon la section visible (attribut data-accent sur <html>).
  */
 
@@ -23,53 +26,42 @@
   --muted: #4b4b4b;
   --line: #0b0b0b;
 
+  /* Accents foncés : texte ≥ 4.5:1 sur le papier, texte blanc lisible dessus. */
   --red: #d4111e;
   --violet: #6d2fd5;
   --blue: #1557c0;
-  --teal: #0b7a7a;
+  --teal: #0a7474;
   --green: #0f7a37;
   --on-accent: #ffffff;
-  --prompt: var(--accent);
-
-  --display: 'Anton', 'Arial Narrow', Impact, sans-serif;
-  --display-transform: uppercase;
-  --display-tracking: 0.01em;
-  --display-scale: 1;
-
-  --border-w: 3px;
-  --panel-shadow: 6px 6px 0 var(--ink);
-  --panel-shadow-hover: 10px 10px 0 var(--accent);
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --paper: #0b0b0b;
-  --surface: #141414;
-  --soft: #1e1e1e;
-  --ink: #f2f2f2;
-  --muted: #a6a6a6;
-  --line: #303030;
+  --paper: #12100e;
+  --surface: #12100e;
+  --soft: #25211d;
+  --ink: #f5f0e6;
+  --muted: #b9b1a4;
+  --line: #f5f0e6;
 
-  --red: #ff4d5a;
-  --violet: #b08cff;
-  --blue: #5aa9ff;
-  --teal: #3dd6c6;
-  --green: #3ddc84;
-  --on-accent: #0b0b0b;
-  --prompt: #3ddc84;
-
-  --display: 'Pirata One', 'Old English Text MT', Georgia, serif;
-  --display-transform: none;
-  --display-tracking: 0.005em;
-  --display-scale: 1.12;
-
-  --border-w: 1px;
-  --panel-shadow: none;
-  --panel-shadow-hover: none;
+  /* Accents éclaircis : texte ≥ 4.5:1 sur le fond, texte couleur fond lisible dessus. */
+  --red: #ff5a62;
+  --violet: #b592ff;
+  --blue: #6aa9ff;
+  --teal: #33c9bb;
+  --green: #4cd17c;
+  --on-accent: #12100e;
 }
 
 :root {
+  --display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  --prompt: var(--accent);
+
+  --border-w: 3px;
+  --panel-shadow: 6px 6px 0 var(--ink);
+  --panel-shadow-hover: 10px 10px 0 var(--accent);
+
   --accent: var(--red);
   transition: --accent 0.7s ease;
 }

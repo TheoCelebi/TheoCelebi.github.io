@@ -7,12 +7,12 @@
   /* ---------- Projets ---------- */
 
   .card-title {
-    font-size: calc(clamp(1.9rem, 3.4vw, 2.5rem) * var(--display-scale));
+    font-size: clamp(1.9rem, 3.4vw, 2.5rem);
     line-height: 1.05;
   }
 
   .card-title-featured {
-    font-size: calc(clamp(3rem, 8vw, 5.5rem) * var(--display-scale));
+    font-size: clamp(3rem, 8vw, 5.5rem);
     line-height: 0.98;
   }
 
@@ -58,9 +58,9 @@
 
   .fact-value {
     font-family: var(--display);
-    font-size: calc(2rem * var(--display-scale));
+    font-size: 2rem;
     line-height: 1.1;
-    letter-spacing: var(--display-tracking);
+    letter-spacing: 0.01em;
   }
 
   .fact-label {
@@ -72,7 +72,7 @@
   /* ---------- Fiche projet ---------- */
 
   .project-title {
-    font-size: calc(clamp(2.8rem, 9vw, 6rem) * var(--display-scale));
+    font-size: clamp(2.8rem, 9vw, 6rem);
     line-height: 1;
   }
 
@@ -82,10 +82,10 @@
     border-bottom: 4px solid var(--accent);
     font-family: var(--display);
     font-weight: 400;
-    font-size: calc(clamp(1.7rem, 4vw, 2.3rem) * var(--display-scale));
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
     line-height: 1.1;
-    letter-spacing: var(--display-tracking);
-    text-transform: var(--display-transform);
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
   }
 
   .code-block {

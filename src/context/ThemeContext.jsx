@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useSt
 
 const ThemeContext = createContext(null);
 
-const THEME_COLORS = { light: '#ffffff', dark: '#0b0b0b' };
+const THEME_COLORS = { light: '#ffffff', dark: '#12100e' };
 
 function readInitialTheme() {
   // Le script de index.html a déjà posé data-theme avant le premier affichage.

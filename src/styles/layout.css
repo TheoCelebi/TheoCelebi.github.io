@@ -36,7 +36,7 @@
   /* ---------- Accueil ---------- */
 
   .hero-name {
-    font-size: calc(clamp(4.25rem, 17vw, 11rem) * var(--display-scale));
+    font-size: clamp(4.25rem, 17vw, 11rem);
     line-height: 0.95;
   }
 
@@ -47,18 +47,14 @@
     animation: slide-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
-  .hero-name > span:last-child {
-    animation-delay: 0.08s;
-  }
-
   @keyframes slide-in {
     from {
       transform: translateX(-32px) skewX(-8deg);
     }
   }
 
-  /* Coup de feutre sous le nom de famille (thème clair). */
-  :root:not([data-theme='dark']) .hero-name-last {
+  /* Coup de feutre sous le nom de famille. */
+  .hero-name > .hero-name-last {
     padding-inline: 0.04em;
     background-image: linear-gradient(var(--accent), var(--accent));
     background-repeat: no-repeat;
@@ -84,28 +80,40 @@
     font-weight: 600;
   }
 
-  :root[data-theme='dark'] .hero-role {
-    padding: 0;
-    border: 0;
-    background-color: transparent;
-    box-shadow: none;
-    color: var(--accent);
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
+  /* ---------- Onomatopée cliquable ---------- */
+
+  /* Seule l'onomatopée reçoit le pointeur : le reste du décor laisse passer les clics. */
+  .sfx-btn {
+    pointer-events: auto;
+    cursor: var(--cursor-pointer, pointer);
+    outline: none;
   }
 
-  .hero-art-dark {
-    display: none;
+  .sfx-pop {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.15s ease;
   }
 
-  :root[data-theme='dark'] .hero-art-light {
-    display: none;
+  .sfx-btn:hover .sfx-pop {
+    transform: scale(1.06);
   }
 
-  :root[data-theme='dark'] .hero-art-dark {
-    display: block;
+  /* Invisible au repos : il ne doit pas élargir la zone cliquable. */
+  .sfx-burst {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Le contour de focus est dessiné dans le SVG : les contours CSS y sont peu fiables. */
+  .sfx-focus {
+    opacity: 0;
+  }
+
+  .sfx-btn:focus-visible .sfx-focus {
+    opacity: 1;
   }
 
   /* Sur petit écran, le décor passe derrière le texte : on l'atténue pour garder le texte lisible. */
