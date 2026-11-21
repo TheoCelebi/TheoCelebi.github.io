@@ -1,23 +1,70 @@
+import { useContext } from 'react';
 import { education, experience } from '../content/journey.js';
+import { projects } from '../content/projects.js';
 import { hero, journeySection, site } from '../content/site.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { projectHref } from '../hooks/useHashRoute.js';
 import Reveal from './Reveal.jsx';
-import SectionHeading from './SectionHeading.jsx';
-import { DownloadIcon } from './icons.jsx';
+import SectionHeading, { HeadingLevelContext } from './SectionHeading.jsx';
+import { ArrowRightIcon, DownloadIcon } from './icons.jsx';
+
+/**
+ * Frise des expériences : les emplois et les projets, du plus récent au plus ancien.
+ * Les projets sont repris de content/projects.js, avec un lien vers leur fiche.
+ */
+function buildExperienceItems() {
+  const jobs = experience.map((job) => ({ ...job, type: 'job' }));
+  const projectItems = projects
+    .filter((project) => project.start)
+    .map((project) => ({
+      id: project.slug,
+      type: 'project',
+      start: project.start,
+      title: project.title,
+      place: project.kind,
+      period: project.period,
+      detail: project.tagline,
+      current: Boolean(project.wip),
+      href: projectHref(project.slug),
+    }));
+
+  return [...jobs, ...projectItems].sort((a, b) => (b.start ?? '').localeCompare(a.start ?? ''));
+}
+
+const EXPERIENCE_ITEMS = buildExperienceItems();
 
 function Timeline({ titleId, title, items }) {
   const { t } = useLanguage();
+  // Titres relatifs au titre de section : h2/h3 quand le parcours est une page, h3/h4 sinon.
+  const level = useContext(HeadingLevelContext);
+  const Title = `h${level + 1}`;
+  const ItemTitle = `h${level + 2}`;
 
   return (
     <Reveal>
-      <h3 id={titleId} className="subhead mb-8">
+      <Title id={titleId} className="subhead mb-8">
         {title}
-      </h3>
+      </Title>
       <ol className="timeline" aria-labelledby={titleId}>
         {items.map((item) => (
           <li key={item.id} className="timeline-item" data-current={item.current ? 'true' : undefined}>
-            {item.period ? <p className="font-mono text-xs text-muted">{t(item.period)}</p> : null}
-            <h4 className="mt-1 text-xl font-bold">{t(item.title)}</h4>
+            <p className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
+              {item.type ? (
+                <span className={item.type === 'project' ? 'badge' : 'tag'}>
+                  {t(item.type === 'project' ? journeySection.projectBadge : journeySection.jobBadge)}
+                </span>
+              ) : null}
+              {item.period ? <span>{t(item.period)}</span> : null}
+            </p>
+            <ItemTitle className="mt-1 text-xl font-bold">
+              {item.href ? (
+                <a className="link" href={item.href}>
+                  {t(item.title)}
+                </a>
+              ) : (
+                t(item.title)
+              )}
+            </ItemTitle>
             <p className="font-medium">{t(item.place)}</p>
             {item.detail ? <p className="mt-2 text-muted">{t(item.detail)}</p> : null}
             {item.items ? (
@@ -26,6 +73,12 @@ function Timeline({ titleId, title, items }) {
                   <li key={index}>{t(line)}</li>
                 ))}
               </ul>
+            ) : null}
+            {item.href ? (
+              <a className="read-more mt-2" href={item.href} aria-hidden="true" tabIndex={-1}>
+                {t(journeySection.projectLink)}
+                <ArrowRightIcon size={14} />
+              </a>
             ) : null}
           </li>
         ))}
@@ -43,7 +96,7 @@ export default function Journey() {
         <SectionHeading id="titre-parcours" command={journeySection.eyebrow} title={t(journeySection.title)} />
 
         <div className="grid gap-14 md:grid-cols-[1.3fr_1fr] md:gap-16">
-          <Timeline titleId="titre-experiences" title={t(journeySection.experienceTitle)} items={experience} />
+          <Timeline titleId="titre-experiences" title={t(journeySection.experienceTitle)} items={EXPERIENCE_ITEMS} />
           <Timeline titleId="titre-formation" title={t(journeySection.educationTitle)} items={education} />
         </div>
 

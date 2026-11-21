@@ -24,6 +24,7 @@ export const education = [
 export const experience = [
   {
     id: 'speedyweb',
+    start: '2023-02-01',
     title: { fr: 'Intégration web', en: 'Web integration' },
     place: { fr: 'Speedyweb · télétravail complet', en: 'Speedyweb · fully remote' },
     period: { fr: 'Depuis février 2023', en: 'Since February 2023' },
@@ -50,6 +51,7 @@ export const experience = [
   },
   {
     id: 'hyatt',
+    start: '2023-01-01',
     title: { fr: 'Employé polyvalent', en: 'Multi-skilled hotel employee' },
     place: 'Hyatt Paris Regency · Paris 17e',
     period: { fr: 'Depuis janvier 2023', en: 'Since January 2023' },
