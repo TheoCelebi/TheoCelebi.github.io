@@ -10,13 +10,13 @@ Un site bilingue français / anglais, en plusieurs pages :
 
 | Page | Adresse |
 |---|---|
-| Accueil | `#/` |
-| À propos | `#/a-propos` |
-| Projets, avec un bloc « Labo » pour les travaux de cours plus courts | `#/projets` |
-| Fiche d'un projet (contexte, démarche, choix techniques, rôle exact) | `#/projets/<identifiant>` |
-| Compétences | `#/competences` |
-| Parcours : emplois, projets et formation sur une frise | `#/parcours` |
-| Contact | `#/contact` |
+| Accueil | `/` |
+| À propos | `/a-propos/` |
+| Projets, avec un bloc « Labo » pour les travaux de cours plus courts | `/projets/` |
+| Fiche d'un projet (contexte, démarche, choix techniques, rôle exact) | `/projets/<identifiant>/` |
+| Compétences | `/competences/` |
+| Parcours : emplois, projets et formation sur une frise | `/parcours/` |
+| Contact | `/contact/` |
 
 Sur une fiche, on passe d'un projet à l'autre par les onglets en haut, par les liens
 « précédent / suivant » en bas, ou avec les flèches ← et → du clavier.
@@ -40,10 +40,13 @@ API et une petite animation.
 | Polices | Anton, Space Grotesk, JetBrains Mono, auto-hébergées |
 | Déploiement | GitHub Actions et GitHub Pages |
 
-Le projet n'a aucune dépendance de routage ni d'animation : la navigation repose sur le
-fragment d'URL (`#/projets/blind-reck`), ce qui fonctionne tel quel sur GitHub Pages, et les
-animations sur CSS, la Web Animations API et `IntersectionObserver`. Les anciennes adresses
-de la version d'une seule page (`#projets`, `#contact`…) sont redirigées vers la bonne page.
+Le projet n'a aucune dépendance de routage ni d'animation : la navigation repose sur
+l'API History et les animations sur CSS, la Web Animations API et `IntersectionObserver`.
+
+À la compilation, `scripts/routes.js` écrit une page HTML par adresse, avec son titre, sa
+description et ses balises de partage, ainsi que la page 404 et `sitemap.xml`. GitHub Pages
+répond donc directement à chaque adresse. Les anciennes adresses (`#projets`,
+`#/projets/blind-reck`…) sont redirigées vers la bonne page.
 
 ## Lancer le projet en local
 
@@ -68,9 +71,10 @@ Le site est alors disponible sur <http://localhost:5173>.
 
 ```
 ├── index.html               Page d'entrée, thème et langue appliqués avant l'affichage
-├── public/                  Favicon et robots.txt
+├── public/                  Favicon, robots.txt et image d'aperçu des partages
+├── scripts/routes.js        Une page HTML par adresse, 404 et plan du site
 ├── src/
-│   ├── App.jsx              Routage par fragment d'URL et choix de la page
+│   ├── App.jsx              Choix de la page selon l'adresse
 │   ├── assets/              Images
 │   ├── components/          Un composant par section, plus les éléments partagés
 │   ├── content/             Tous les textes, en français et en anglais
@@ -90,6 +94,7 @@ Tous les textes sont dans `src/content/`. Un texte bilingue s'écrit `{ fr: '…
 - `skills.js` : les compétences ;
 - `journey.js` : la formation et les expériences ;
 - `site.js` : l'accueil, la section À propos, le contact et les libellés de l'interface ;
+- `shots.js` : les captures d'écran des projets ;
 - `navigation.js` : la liste des pages et les libellés de navigation.
 
 Pour proposer le CV en téléchargement, déposer le PDF dans `public/` puis renseigner
@@ -107,7 +112,7 @@ Scores Lighthouse mesurés sur la version de production, en local :
 
 | Profil | Performance | Accessibilité | Bonnes pratiques | SEO |
 |---|---|---|---|---|
-| Mobile | 97 | 100 | 100 | 100 |
+| Mobile | 95 | 100 | 100 | 100 |
 | Ordinateur | 100 | 100 | 100 | 100 |
 
 ## Déploiement
