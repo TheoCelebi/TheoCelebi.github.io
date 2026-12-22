@@ -1,7 +1,7 @@
 import { ArrowLeftIcon, ArrowRightIcon } from '../components/icons.jsx';
 import { navigation } from '../content/navigation.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
-import { pageHref } from '../hooks/useHashRoute.js';
+import { pageHref } from '../hooks/useRoute.js';
 
 /** Page 404 : route inconnue, ou fiche de projet introuvable (`isProject`). */
 export default function NotFoundPage({ isProject = false }) {

@@ -3,7 +3,7 @@ import { education, experience } from '../content/journey.js';
 import { projects } from '../content/projects.js';
 import { hero, journeySection, site } from '../content/site.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
-import { projectHref } from '../hooks/useHashRoute.js';
+import { projectHref } from '../hooks/useRoute.js';
 import Reveal from './Reveal.jsx';
 import SectionHeading, { HeadingLevelContext } from './SectionHeading.jsx';
 import { ArrowRightIcon, DownloadIcon } from './icons.jsx';

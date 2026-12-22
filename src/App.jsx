@@ -14,7 +14,7 @@ import { site, ui } from './content/site.js';
 import { LanguageProvider, useLanguage } from './context/LanguageContext.jsx';
 import { ThemeProvider, useTheme } from './context/ThemeContext.jsx';
 import { useCursor } from './hooks/useCursor.js';
-import { useHashRoute } from './hooks/useHashRoute.js';
+import { useRoute } from './hooks/useRoute.js';
 import HomePage from './pages/HomePage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import SectionPage from './pages/SectionPage.jsx';
@@ -68,7 +68,7 @@ function PageContent({ current, slug }) {
 }
 
 function Shell() {
-  const route = useHashRoute();
+  const route = useRoute();
   const { t } = useLanguage();
   const { theme } = useTheme();
   const current = resolvePage(route);

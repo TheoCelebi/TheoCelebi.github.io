@@ -6,7 +6,7 @@ import { ArrowRightIcon } from '../components/icons.jsx';
 import { navigation, pages } from '../content/navigation.js';
 import { projects } from '../content/projects.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
-import { pageHref } from '../hooks/useHashRoute.js';
+import { pageHref } from '../hooks/useRoute.js';
 
 // Nombre de projets mis en avant sur l'accueil.
 const FEATURED_COUNT = 3;

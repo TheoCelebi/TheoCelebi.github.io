@@ -3,7 +3,7 @@ import { pages } from '../content/navigation.js';
 import { ui } from '../content/site.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useTheme } from '../context/ThemeContext.jsx';
-import { pageHref } from '../hooks/useHashRoute.js';
+import { pageHref } from '../hooks/useRoute.js';
 import Logo from './Logo.jsx';
 import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from './icons.jsx';
 
@@ -25,10 +25,10 @@ export default function Header({ activePage }) {
     };
     const close = () => setMenuOpen(false);
     window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('hashchange', close);
+    window.addEventListener('popstate', close);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('hashchange', close);
+      window.removeEventListener('popstate', close);
     };
   }, [menuOpen]);
 
