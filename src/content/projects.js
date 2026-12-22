@@ -3,6 +3,7 @@
  * « start » (date de début, AAAA-MM-JJ) sert à les placer dans la frise du parcours.
  * Pour les projets d'équipe, la contribution personnelle est toujours séparée
  * du travail commun et du travail des autres membres.
+ * Une section contient soit « items » (liste), soit « problems » (problème, cause, solution).
  */
 
 export const projects = [
@@ -112,16 +113,31 @@ export const projects = [
             en: 'Exact resolution of Deezer clips by identifier rather than text search: the right track always plays, never a cover.',
           },
           {
-            fr: "Migration de l'API Spotify après son changement de février 2026 : les playlists étaient ignorées en silence, ce que j'ai corrigé par une lecture défensive du nouveau format.",
-            en: 'Migration of the Spotify API after its February 2026 change: playlists were being silently ignored, which I fixed with a defensive read of the new format.',
-          },
-          {
             fr: "Contrôle du volume pour le téléphone qui diffuse la musique, bouton Quitter avec confirmation et bouton pour retirer toutes ses musiques d'un coup.",
             en: 'Volume control for the phone that plays the music, a Leave button with confirmation, and a button to remove all of your tracks at once.',
           },
           {
             fr: 'Interface : pseudo aux couleurs de la carte de joueur, lobby restylé, logos des plateformes, podium qui se replace au-dessus de la carte des gains.',
             en: "Interface: nickname in the player card's colours, restyled lobby, platform logos, and a podium that repositions itself above the rewards card.",
+          },
+        ],
+      },
+      {
+        title: { fr: 'Un problème, une solution', en: 'One problem, one solution' },
+        problems: [
+          {
+            problem: {
+              fr: "Les playlists Spotify n'étaient plus importées, sans aucun message d'erreur : seuls les titres likés arrivaient.",
+              en: 'Spotify playlists were no longer imported, with no error message: only liked tracks came through.',
+            },
+            cause: {
+              fr: "Spotify a changé son API en février 2026 : l'ancienne adresse répondait « introuvable », et le code passait à la suite en silence.",
+              en: 'Spotify changed its API in February 2026: the old address answered "not found", and the code silently moved on.',
+            },
+            solution: {
+              fr: "J'ai basculé l'import sur la nouvelle adresse, avec une lecture défensive qui accepte l'ancien et le nouveau format.",
+              en: 'I moved the import to the new address, with a defensive read that accepts both the old and the new format.',
+            },
           },
         ],
       },
@@ -368,6 +384,138 @@ export const projects = [
   },
 
   {
+    slug: 'taskboard',
+    start: '2026-12-14',
+    title: 'TaskBoard',
+    kind: { fr: 'Projet pédagogique · équipe de 3', en: 'School project · team of 3' },
+    period: { fr: 'Décembre 2026', en: 'December 2026' },
+    tagline: {
+      fr: 'Une appli de gestion de tâches déployée sur Kubernetes : elle se répare seule et ne perd pas ses données.',
+      en: 'A task manager deployed on Kubernetes: it repairs itself and keeps its data.',
+    },
+    summary: {
+      fr: "Le sujet : conteneuriser une application web avec Docker et la déployer sur un cluster Kubernetes local (minikube), de façon reproductible, configurable et sécurisée. Deux instances web tournent devant une base PostgreSQL, joignable seulement depuis l'intérieur du cluster.",
+      en: 'The brief: containerise a web app with Docker and deploy it to a local Kubernetes cluster (minikube) in a reproducible, configurable and secure way. Two web instances run in front of a PostgreSQL database that can only be reached from inside the cluster.',
+    },
+    role: { fr: 'Base de données, configuration et isolation réseau', en: 'Database, configuration and network isolation' },
+    team: {
+      fr: 'Avec Mathis (application et image Docker) et Valentin (déploiement web et exposition).',
+      en: 'With Mathis (application and Docker image) and Valentin (web deployment and exposure).',
+    },
+    stack: ['Kubernetes', 'Docker', 'PostgreSQL 16', 'minikube', 'Calico', 'Node.js 22', 'Express', 'Docker Compose', 'Trivy'],
+    facts: [
+      { value: '9 / 9', label: { fr: 'tests de recette réussis', en: 'acceptance tests passed' } },
+      { value: '16 s', label: { fr: 'pour tout déployer', en: 'to deploy everything' } },
+      { value: '6 s', label: { fr: 'pour recréer la base, données intactes', en: 'to recreate the database, data intact' } },
+      { value: '3', label: { fr: "personnes dans l'équipe", en: 'people on the team' } },
+    ],
+    sections: [
+      {
+        title: { fr: 'Ma part', en: 'My part' },
+        items: [
+          {
+            fr: "La base PostgreSQL dans un StatefulSet avec un volume persistant : si son conteneur est supprimé, Kubernetes le recrée et il retrouve ses données.",
+            en: 'The PostgreSQL database in a StatefulSet with a persistent volume: if its container is deleted, Kubernetes recreates it and it finds its data again.',
+          },
+          {
+            fr: "La configuration séparée du code : une ConfigMap partagée par l'appli et la base pour les valeurs ordinaires, un Secret pour le mot de passe, qui n'apparaît jamais dans le dépôt.",
+            en: 'Configuration kept out of the code: a ConfigMap shared by the app and the database for ordinary values, and a Secret for the password, which never appears in the repository.',
+          },
+          {
+            fr: "L'isolation réseau : aucun port de la base n'est ouvert vers l'extérieur, et une NetworkPolicy n'autorise que les Pods web à la joindre.",
+            en: 'Network isolation: no database port is open to the outside, and a NetworkPolicy only lets the web Pods reach it.',
+          },
+          {
+            fr: "Une sonde qui ne déclare la base prête que lorsqu'elle accepte vraiment les connexions.",
+            en: 'A probe that only reports the database as ready once it really accepts connections.',
+          },
+          {
+            fr: 'Les tests de déploiement complet, de persistance et d’isolation de la base.',
+            en: 'The full deployment, persistence and database isolation tests.',
+          },
+        ],
+      },
+      {
+        title: { fr: 'Un problème, une solution', en: 'One problem, one solution' },
+        problems: [
+          {
+            problem: { fr: 'PostgreSQL refusait de démarrer sur un volume neuf.', en: 'PostgreSQL refused to start on a brand-new volume.' },
+            cause: {
+              fr: "Le volume contient déjà un dossier système, « lost+found », et PostgreSQL n'initialise qu'un dossier vide.",
+              en: 'The volume already contains a system folder, "lost+found", and PostgreSQL only initialises an empty folder.',
+            },
+            solution: {
+              fr: 'Ranger les données dans un sous-dossier du volume, avec la variable PGDATA.',
+              en: 'Store the data in a subfolder of the volume, using the PGDATA variable.',
+            },
+          },
+          {
+            problem: {
+              fr: "Une règle réseau peut être acceptée par Kubernetes et ne rien bloquer du tout.",
+              en: 'A network rule can be accepted by Kubernetes and still block nothing at all.',
+            },
+            cause: {
+              fr: "Le réseau par défaut de minikube n'applique pas les NetworkPolicy, sans le signaler.",
+              en: 'The default minikube network does not enforce NetworkPolicies, and does not say so.',
+            },
+            solution: {
+              fr: 'Recréer le cluster avec Calico, puis le prouver avec deux Pods jetables : l’intrus reste sans réponse, le Pod autorisé se connecte.',
+              en: 'Recreate the cluster with Calico, then prove it with two throwaway Pods: the intruder gets no response, the authorised Pod connects.',
+            },
+          },
+        ],
+      },
+      {
+        title: { fr: "Le reste de l'équipe", en: 'The rest of the team' },
+        items: [
+          {
+            fr: "Mathis : l'API et son image Docker, réduite à l'essentiel (51 vulnérabilités détectées par Trivy avant, 0 après), et l'arrêt progressif qui évite de perdre des requêtes.",
+            en: 'Mathis: the API and its Docker image, cut down to the essentials (51 vulnerabilities found by Trivy before, 0 after), and the graceful shutdown that avoids losing requests.',
+          },
+          {
+            fr: "Valentin : les deux instances web, leurs sondes et leurs limites de ressources, l'accès externe et l'Ingress.",
+            en: 'Valentin: the two web instances, their probes and resource limits, external access and the Ingress.',
+          },
+        ],
+      },
+      {
+        title: { fr: 'Résultats mesurés', en: 'Measured results' },
+        note: { fr: "Tests de l'équipe, décembre 2026.", en: "The team's tests, December 2026." },
+        items: [
+          {
+            fr: "Persistance : la base est supprimée puis recréée en 6 secondes, et toutes les tâches sont toujours là.",
+            en: 'Persistence: the database is deleted, then recreated in 6 seconds, with every task still there.',
+          },
+          {
+            fr: 'Auto-réparation : une instance web est supprimée, et les 60 requêtes envoyées pendant ce temps réussissent.',
+            en: 'Self-healing: a web instance is deleted, and all 60 requests sent in the meantime succeed.',
+          },
+          {
+            fr: 'Mise à jour puis retour à la version précédente : 600 requêtes réussies sur 600.',
+            en: 'Update, then rollback to the previous version: 600 successful requests out of 600.',
+          },
+        ],
+      },
+      {
+        title: { fr: 'Limites assumées', en: 'Known limits' },
+        items: [
+          {
+            fr: "La base n'a qu'une instance : pendant son arrêt, l'appli reste en vie mais ne traite plus les tâches.",
+            en: 'The database has a single instance: while it is down, the app stays alive but cannot process tasks.',
+          },
+          {
+            fr: 'Le projet tourne sur un cluster local, pas chez un hébergeur.',
+            en: 'The project runs on a local cluster, not with a hosting provider.',
+          },
+        ],
+      },
+    ],
+    links: [
+      { label: { fr: 'Code sur GitHub', en: 'Code on GitHub' }, href: 'https://github.com/TheoCelebi/taskboard' },
+    ],
+  },
+
+  {
     slug: 'carnet-de-cuisine',
     start: '2026-10-21',
     title: { fr: 'Mon carnet de cuisine', en: 'My cooking notebook' },
@@ -553,8 +701,8 @@ export const projects = [
             en: 'A YAML rule engine rather than fixed dates, because the schedule changes often: activity, room, days, exact time or time range.',
           },
           {
-            fr: "Réservation à la seconde : le bot calcule l'heure d'ouverture, se reconnecte une minute avant, puis réessaie chaque seconde.",
-            en: 'Booking to the second: the bot computes the opening time, reconnects a minute before, then retries every second.',
+            fr: "Réservation à la seconde : le bot calcule l'heure d'ouverture, se connecte cinq minutes avant, puis réessaie jusqu'à obtenir la place.",
+            en: 'Booking to the second: the bot computes the opening time, logs in five minutes before, then retries until it gets the slot.',
           },
           {
             fr: "Mémoire persistante : si une réservation disparaît de mon compte, le bot en déduit que je l'ai annulée et ne la reprend jamais.",
@@ -578,12 +726,38 @@ export const projects = [
             en: 'GitHub Actions: the bot starts, books, then stops. No server to maintain.',
           },
           {
-            fr: "Incident en production : les tâches planifiées de GitHub partaient avec des heures de retard et des séances ont été ratées. J'ai posé le diagnostic à partir des journaux, puis fait déclencher le bot par un service externe via l'API GitHub, le cron GitHub restant en secours.",
-            en: "Production incident: GitHub's scheduled jobs were starting hours late and sessions were missed. I diagnosed it from the run logs, then had an external service trigger the bot through the GitHub API, keeping GitHub's cron as a fallback.",
-          },
-          {
             fr: 'Notifications push avec ntfy, différées au matin quand la réservation a lieu la nuit.',
             en: 'Push notifications with ntfy, deferred to the morning when the booking happens at night.',
+          },
+        ],
+      },
+      {
+        title: { fr: 'Un problème, une solution', en: 'One problem, one solution' },
+        problems: [
+          {
+            problem: { fr: 'Des séances étaient ratées alors que le bot fonctionnait.', en: 'Sessions were missed even though the bot worked.' },
+            cause: {
+              fr: "Les journaux l'ont montré : les tâches planifiées de GitHub partaient avec des heures de retard.",
+              en: "The logs showed it: GitHub's scheduled jobs were starting hours late.",
+            },
+            solution: {
+              fr: "Un service externe déclenche le bot à l'heure par l'API GitHub. Le planificateur de GitHub reste en secours.",
+              en: "An external service triggers the bot on time through the GitHub API. GitHub's scheduler stays as a fallback.",
+            },
+          },
+          {
+            problem: {
+              fr: "Les 4 et 5 décembre 2026, le bot a planté juste avant l'ouverture, sans rien réserver.",
+              en: 'On 4 and 5 December 2026, the bot crashed just before opening time, without booking anything.',
+            },
+            cause: {
+              fr: "La plateforme saturait à l'heure pile : la connexion, faite une minute avant, expirait.",
+              en: 'The platform was overloaded on the hour: the login, made one minute before, timed out.',
+            },
+            solution: {
+              fr: "Connexion 5 minutes avant, avec 5 essais, puis nouvelles tentatives de réservation. Avant chacune, le bot vérifie mon compte pour ne jamais réserver deux fois.",
+              en: 'Login 5 minutes before, with 5 attempts, then repeated booking attempts. Before each one, the bot checks my account so it never books twice.',
+            },
           },
         ],
       },

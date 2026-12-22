@@ -99,7 +99,7 @@ export const navigation = {
     fr: 'Astuce : les flèches ← et → du clavier passent au projet précédent ou suivant.',
     en: 'Tip: the ← and → arrow keys go to the previous or next project.',
   },
-  screenshots: { fr: "Captures d'écran", en: 'Screenshots' },
+  screenshots: { fr: "Captures d'écran et démo", en: 'Screenshots and demo' },
   prevNext: { fr: 'Projet précédent et suivant', en: 'Previous and next project' },
 
   // Page 404

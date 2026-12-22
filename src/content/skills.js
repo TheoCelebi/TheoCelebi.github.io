@@ -35,6 +35,7 @@ export const skills = [
     items: [
       'Git',
       'Docker',
+      'Kubernetes',
       'GitHub Actions',
       'Railway',
       'VS Code',

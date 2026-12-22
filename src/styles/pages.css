@@ -162,6 +162,32 @@
     box-shadow: var(--panel-shadow);
   }
 
+  .shot-wide {
+    grid-column: 1 / -1;
+    max-width: 45rem;
+  }
+
+  /* Problème, cause, solution : une case, la solution sur fond tramé. */
+  .problem {
+    border: var(--border-w) solid var(--line);
+  }
+
+  .problem > div {
+    padding: 0.9rem 1.1rem;
+  }
+
+  .problem > div + div {
+    border-top: 1px solid var(--line);
+  }
+
+  .problem > [data-step='problem'] > dd {
+    font-weight: 700;
+  }
+
+  .problem > [data-step='solution'] {
+    background-color: var(--soft);
+  }
+
   /* Captures de téléphone : trois de front dès la tablette, une rangée qui défile sur petit écran. */
   .shots-phone {
     grid-auto-flow: column;

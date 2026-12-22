@@ -13,12 +13,12 @@ function projectNumber(index, total) {
   return String(index + 1).padStart(Math.max(2, String(total).length), '0');
 }
 
-// Vrai quand la touche est tapée dans un champ : les flèches y gardent leur rôle d'édition.
+// Vrai dans un champ ou sur une vidéo : les flèches y gardent leur rôle (édition, avance rapide).
 function isEditable(element) {
   if (!element || !(element instanceof HTMLElement)) {
     return false;
   }
-  return element.isContentEditable || Boolean(element.closest('input, textarea, select, [contenteditable]'));
+  return element.isContentEditable || Boolean(element.closest('input, textarea, select, video, [contenteditable]'));
 }
 
 /** Fil d'Ariane : Projets / Nom du projet. */
@@ -117,6 +117,26 @@ function Team({ project }) {
   }
 
   return t(project.team);
+}
+
+/** Problèmes rencontrés : pour chacun, le constat, sa cause et la solution retenue. */
+function Problems({ list }) {
+  const { t } = useLanguage();
+
+  return (
+    <div className="mt-5 grid max-w-[62ch] gap-6">
+      {list.map((entry, index) => (
+        <dl key={index} className="problem">
+          {['problem', 'cause', 'solution'].map((step) => (
+            <div key={step} data-step={step}>
+              <dt className="meta-label">{t(projectsSection[step])}</dt>
+              <dd>{t(entry[step])}</dd>
+            </div>
+          ))}
+        </dl>
+      ))}
+    </div>
+  );
 }
 
 export default function ProjectPage({ slug }) {
@@ -251,11 +271,14 @@ export default function ProjectPage({ slug }) {
                   {t(section.title)}
                 </h2>
                 {section.note ? <p className="mt-3 font-mono text-xs text-muted">{t(section.note)}</p> : null}
-                <ul className="bullet-list mt-5 max-w-[62ch]">
-                  {section.items.map((item, itemIndex) => (
-                    <li key={itemIndex}>{t(item)}</li>
-                  ))}
-                </ul>
+                {section.problems ? <Problems list={section.problems} /> : null}
+                {section.items ? (
+                  <ul className="bullet-list mt-5 max-w-[62ch]">
+                    {section.items.map((item, itemIndex) => (
+                      <li key={itemIndex}>{t(item)}</li>
+                    ))}
+                  </ul>
+                ) : null}
                 {section.code ? (
                   <pre className="code-block mt-5">
                     <code>{section.code}</code>
