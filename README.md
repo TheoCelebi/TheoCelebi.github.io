@@ -71,7 +71,7 @@ Le site est alors disponible sur <http://localhost:5173>.
 
 ```
 ├── index.html               Page d'entrée, thème et langue appliqués avant l'affichage
-├── public/                  Favicon, robots.txt et image d'aperçu des partages
+├── public/                  CV, favicon, robots.txt et image d'aperçu des partages
 ├── scripts/routes.js        Une page HTML par adresse, 404 et plan du site
 ├── src/
 │   ├── App.jsx              Choix de la page selon l'adresse
@@ -94,12 +94,12 @@ Tous les textes sont dans `src/content/`. Un texte bilingue s'écrit `{ fr: '…
 - `skills.js` : les compétences ;
 - `journey.js` : la formation et les expériences ;
 - `site.js` : l'accueil, la section À propos, le contact et les libellés de l'interface ;
-- `shots.js` : les captures d'écran des projets ;
+- `shots.js` : les captures d'écran et les courtes démos des projets ;
 - `navigation.js` : la liste des pages et les libellés de navigation.
 
-Pour proposer le CV en téléchargement, déposer le PDF dans `public/` puis renseigner
-`cvUrl` dans `src/content/site.js`. Les boutons de téléchargement apparaissent alors
-dans l'accueil et dans la section Parcours.
+Le CV proposé en téléchargement est `public/cv-theo-celebi.pdf`. Pour le mettre à jour,
+remplacer ce fichier. Avec `cvUrl: null` dans `src/content/site.js`, les boutons de
+téléchargement disparaissent de l'accueil et de la section Parcours.
 
 ## Accessibilité et performances
 
