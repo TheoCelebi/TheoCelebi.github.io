@@ -1,6 +1,7 @@
+import { shots } from '../content/shots.js';
 import { projectsSection } from '../content/site.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
-import { projectHref } from '../hooks/useHashRoute.js';
+import { projectHref } from '../hooks/useRoute.js';
 import Reveal from './Reveal.jsx';
 import { ArrowRightIcon } from './icons.jsx';
 
@@ -33,10 +34,25 @@ export function Facts({ facts, className = '' }) {
   );
 }
 
+function CardCover({ cover, className = '' }) {
+  return (
+    <img
+      className={`card-cover ${className}`}
+      src={cover.src}
+      width={cover.width}
+      height={cover.height}
+      loading="lazy"
+      decoding="async"
+      alt=""
+    />
+  );
+}
+
 export default function ProjectCard({ project, featured = false, delay = 0, className = '', headingLevel = 3 }) {
   const { t } = useLanguage();
   // Niveau du titre de carte : h3 sous une section, h2 directement sous le titre de page.
   const Title = `h${headingLevel}`;
+  const cover = shots[project.slug]?.cover;
   const titleId = `carte-${project.slug}`;
   const visibleStack = project.stack.slice(0, featured ? 9 : 5);
   const hiddenCount = project.stack.length - visibleStack.length;
@@ -48,7 +64,10 @@ export default function ProjectCard({ project, featured = false, delay = 0, clas
       aria-labelledby={titleId}
       className={`panel panel-interactive flex flex-col p-6 md:p-8 ${className}`}
     >
-      <div className={featured ? 'grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-12' : 'flex grow flex-col'}>
+      <div className={featured ? 'grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12' : 'flex grow flex-col'}>
+        {/* Décorative : le titre et l'accroche de la carte disent déjà de quoi il s'agit. */}
+        {cover && !featured ? <CardCover cover={cover} className="mb-6" /> : null}
+
         <div className="flex grow flex-col">
           <ProjectBadges project={project} featured={featured} />
 
@@ -81,7 +100,12 @@ export default function ProjectCard({ project, featured = false, delay = 0, clas
           </p>
         </div>
 
-        {featured ? <Facts facts={project.facts} className="content-center" /> : null}
+        {featured ? (
+          <div className="flex flex-col justify-center gap-8">
+            {cover ? <CardCover cover={cover} /> : null}
+            <Facts facts={project.facts} />
+          </div>
+        ) : null}
       </div>
     </Reveal>
   );

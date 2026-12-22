@@ -82,12 +82,12 @@ export const navigation = {
   homeFeaturedEyebrow: 'ls projets/ | head -3',
   homeFeaturedTitle: { fr: 'Projets à la une', en: 'Featured projects' },
   homeFeaturedIntro: {
-    fr: 'Une sélection de projets. Les autres sont sur la page Projets.',
-    en: 'A selection of projects. The others are on the Projects page.',
+    fr: "Un jeu multijoueur en temps réel, une revue de presse sourcée et une appli construite à trois : trois projets menés du serveur à l'écran.",
+    en: 'A real-time multiplayer game, a sourced news digest and an app built as a team of three: three projects taken from the server to the screen.',
   },
   allProjects: { fr: 'Tous les projets', en: 'All projects' },
   homeExploreEyebrow: 'ls ~/',
-  homeExploreTitle: { fr: 'Le reste du site', en: 'More of the site' },
+  homeExploreTitle: { fr: 'Faire connaissance', en: 'Get to know me' },
   goTo: { fr: 'Ouvrir la page', en: 'Open page' },
 
   // Fiche projet
@@ -99,6 +99,7 @@ export const navigation = {
     fr: 'Astuce : les flèches ← et → du clavier passent au projet précédent ou suivant.',
     en: 'Tip: the ← and → arrow keys go to the previous or next project.',
   },
+  screenshots: { fr: "Captures d'écran", en: 'Screenshots' },
   prevNext: { fr: 'Projet précédent et suivant', en: 'Previous and next project' },
 
   // Page 404

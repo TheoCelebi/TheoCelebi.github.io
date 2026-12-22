@@ -134,3 +134,55 @@
     paint-order: stroke fill;
   }
 }
+
+@layer components {
+  /* ---------- Captures d'écran ---------- */
+
+  /* Bandeau en haut d'une carte : la capture va d'un bord à l'autre de la case. */
+  .card-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    border: var(--border-w) solid var(--line);
+  }
+
+  .shots {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--border-w) solid var(--line);
+    box-shadow: var(--panel-shadow);
+  }
+
+  /* Captures de téléphone : trois de front dès la tablette, une rangée qui défile sur petit écran. */
+  .shots-phone {
+    grid-auto-flow: column;
+    grid-auto-columns: min(15rem, 70vw);
+    overflow-x: auto;
+    padding: 0 0.75rem 0.75rem 0;
+    scroll-snap-type: x proximity;
+  }
+
+  .shots-phone > figure {
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 768px) {
+    .shots:not(.shots-phone) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .shots:not(.shots-phone) > :only-child {
+      grid-column: 1 / -1;
+      max-width: 45rem;
+    }
+  }
+}

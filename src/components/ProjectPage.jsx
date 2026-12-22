@@ -3,8 +3,9 @@ import { navigation } from '../content/navigation.js';
 import { findProject, projects } from '../content/projects.js';
 import { projectsSection } from '../content/site.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
-import { pageHref, projectHref } from '../hooks/useHashRoute.js';
+import { navigate, pageHref, projectHref } from '../hooks/useRoute.js';
 import { Facts, ProjectBadges } from './ProjectCard.jsx';
+import ProjectGallery from './ProjectGallery.jsx';
 import { ArrowLeftIcon, ArrowRightIcon, ExternalIcon } from './icons.jsx';
 
 // Numéro affiché devant chaque projet : 01, 02… (trois chiffres au-delà de 99).
@@ -143,7 +144,7 @@ export default function ProjectPage({ slug }) {
         return;
       }
       event.preventDefault();
-      window.location.hash = projectHref(event.key === 'ArrowLeft' ? previous.slug : next.slug);
+      navigate(projectHref(event.key === 'ArrowLeft' ? previous.slug : next.slug));
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -180,10 +181,12 @@ export default function ProjectPage({ slug }) {
           {t(project.title)}
         </h1>
         <p className="lead mt-5 max-w-3xl font-medium">{t(project.tagline)}</p>
-        <p className="mt-4 max-w-3xl text-muted">{t(project.summary)}</p>
+        <p className="mt-4 max-w-[62ch] text-muted">{t(project.summary)}</p>
       </header>
 
       <Facts facts={project.facts} className="mt-10 max-w-3xl sm:grid-cols-4" />
+
+      <ProjectGallery slug={project.slug} label={t(navigation.screenshots)} />
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_20rem] lg:gap-14">
         <aside className="panel order-first self-start p-6 lg:order-last">
@@ -248,7 +251,7 @@ export default function ProjectPage({ slug }) {
                   {t(section.title)}
                 </h2>
                 {section.note ? <p className="mt-3 font-mono text-xs text-muted">{t(section.note)}</p> : null}
-                <ul className="bullet-list mt-5 max-w-3xl">
+                <ul className="bullet-list mt-5 max-w-[62ch]">
                   {section.items.map((item, itemIndex) => (
                     <li key={itemIndex}>{t(item)}</li>
                   ))}
