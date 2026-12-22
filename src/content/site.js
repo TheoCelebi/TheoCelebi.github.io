@@ -8,9 +8,8 @@ export const site = {
   email: 'theo.celebi@gmail.com',
   linkedin: 'https://www.linkedin.com/in/theo-celebi/',
   github: 'https://github.com/TheoCelebi',
-  // Chemin du CV une fois le PDF ajouté dans public/ (par exemple '/cv-theo-celebi.pdf').
-  // Tant que la valeur est null, les boutons de téléchargement ne s'affichent pas.
-  cvUrl: null,
+  // Chemin du CV dans public/. Avec null, les boutons de téléchargement ne s'affichent pas.
+  cvUrl: '/cv-theo-celebi.pdf',
 };
 
 
@@ -112,6 +111,9 @@ export const projectsSection = {
   teamLabel: { fr: 'Équipe', en: 'Team' },
   stackLabel: { fr: 'Technologies', en: 'Technologies' },
   linksLabel: { fr: 'Liens', en: 'Links' },
+  problem: { fr: 'Problème', en: 'Problem' },
+  cause: { fr: 'Cause', en: 'Cause' },
+  solution: { fr: 'Solution', en: 'Solution' },
   readMore: { fr: 'Lire la fiche', en: 'Read the details' },
   featured: { fr: 'Projet phare', en: 'Featured project' },
   wip: { fr: 'En cours', en: 'In progress' },
