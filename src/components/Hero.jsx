@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { hero, site } from '../content/site.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
+import { pageHref } from '../hooks/useRoute.js';
 import { useClack } from '../hooks/useClack.js';
 import { ArrowRightIcon, DownloadIcon } from './icons.jsx';
 
@@ -100,7 +101,7 @@ function Sfx({ word, label, onTrigger, popRef, burstPosRef, burstRef, textRef, f
 
   return (
     <svg
-      className="hero-sfx h-full w-full"
+      className="h-full w-full"
       viewBox="0 0 400 600"
       preserveAspectRatio="xMaxYMid slice"
     >
@@ -251,11 +252,11 @@ export default function Hero() {
 
   return (
     <section id="accueil" aria-labelledby="titre-accueil" className="hero relative overflow-hidden">
-      <div className="hero-art pointer-events-none absolute inset-y-0 right-0 w-[70%] md:w-[46%]">
+      <div className="hero-layer">
         <MangaArt artRef={artRef} />
       </div>
 
-      <div className="container-page relative z-10 flex min-h-[calc(100svh-4rem)] flex-col justify-center py-16">
+      <div className="hero-text container-page relative z-10 flex min-h-[calc(100svh-4rem)] flex-col justify-center">
         <p className="eyebrow mb-5 text-base">
           <span aria-hidden="true">&gt; </span>
           <span className="typed" style={{ '--chars': hero.command.length }}>
@@ -265,17 +266,17 @@ export default function Hero() {
         </p>
 
         <h1 id="titre-accueil" className="hero-name display">
-          <span className="block">Théo</span>
+          <span className="block">Théo</span>{' '}
           <span className="hero-name-last block">Celebi</span>
         </h1>
 
         <p className="hero-role mt-6">{t(hero.role)}</p>
 
-        <p className="lead mt-6 max-w-xl font-medium">{t(hero.tagline)}</p>
-        <p className="text-muted mt-2 max-w-xl">{t(hero.sub)}</p>
+        <p className="hero-copy lead mt-6 font-medium">{t(hero.tagline)}</p>
+        <p className="hero-copy text-muted mt-2">{t(hero.sub)}</p>
 
-        <div className="mt-9 flex flex-wrap gap-4">
-          <a className="btn btn-primary" href="#/projets">
+        <div className="hero-copy mt-9 flex flex-wrap gap-4">
+          <a className="btn btn-primary" href={pageHref('projets')}>
             {t(hero.ctaProjects)}
             <ArrowRightIcon size={18} />
           </a>
@@ -285,14 +286,14 @@ export default function Hero() {
               {t(hero.ctaCv)}
             </a>
           ) : null}
-          <a className="btn btn-ghost" href="#/contact">
+          <a className="btn btn-ghost" href={pageHref('contact')}>
             {t(hero.ctaContact)}
           </a>
         </div>
       </div>
 
       {/* Placée après le texte pour arriver après les boutons dans l'ordre de tabulation. */}
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-[70%] md:w-[46%]">
+      <div className="hero-layer z-20">
         <Sfx
           word={word}
           label={`${word} — ${t(SFX_LABEL)}`}

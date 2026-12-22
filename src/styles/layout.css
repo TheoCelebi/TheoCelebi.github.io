@@ -116,14 +116,34 @@
     opacity: 1;
   }
 
-  /* Sur petit écran, le décor passe derrière le texte : on l'atténue pour garder le texte lisible. */
-  @media (max-width: 767px) {
-    .hero-art {
-      opacity: 0.28;
+  /* Décor et texte ne se recouvrent jamais.
+     Petit écran : le décor forme une case en bas de l'accueil, sous le texte. */
+  .hero-layer {
+    position: absolute;
+    inset: auto 0 0 0;
+    aspect-ratio: 400 / 230;
+    pointer-events: none;
+  }
+
+  .hero-text {
+    padding-top: 2.5rem;
+    padding-bottom: calc(57.5vw + 1.5rem);
+  }
+
+  /* À partir de la tablette : le décor occupe la partie droite, le texte s'arrête avant. */
+  @media (min-width: 768px) {
+    .hero-layer {
+      inset: 0 0 0 auto;
+      width: 46%;
+      aspect-ratio: auto;
     }
 
-    .hero-sfx {
-      display: none;
+    .hero-text {
+      padding-block: 4rem;
+    }
+
+    .hero-copy {
+      max-width: min(36rem, calc(54vw - 3rem));
     }
   }
 
