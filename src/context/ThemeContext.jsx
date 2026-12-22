@@ -1,8 +1,19 @@
-import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 
 const ThemeContext = createContext(null);
 
 const THEME_COLORS = { light: '#ffffff', dark: '#12100e' };
+
+// Clé réservée aux choix explicites (l'ancienne clé « theme » était écrite sans action du visiteur).
+const STORAGE_KEY = 'theme-choice';
+
+function readStoredTheme() {
+  try {
+    return localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
 
 function readInitialTheme() {
   // Le script de index.html a déjà posé data-theme avant le premier affichage.
@@ -16,16 +27,29 @@ export function ThemeProvider({ children }) {
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme]);
+  }, [theme]);
+
+  // Tant que le visiteur n'a pas choisi de thème, le site suit le réglage du système.
+  useEffect(() => {
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (event) => {
+      if (!readStoredTheme()) {
+        setTheme(event.matches ? 'dark' : 'light');
+      }
+    };
+    system.addEventListener('change', onChange);
+    return () => system.removeEventListener('change', onChange);
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
     try {
-      localStorage.setItem('theme', theme);
+      localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // Stockage indisponible (navigation privée) : le choix vaut pour la visite en cours.
     }
   }, [theme]);
-
-  const toggleTheme = useCallback(() => {
-    setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
-  }, []);
 
   const value = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme]);
 

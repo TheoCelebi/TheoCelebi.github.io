@@ -12,16 +12,17 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
+  }, [lang]);
+
+  const toggleLang = useCallback(() => {
+    const next = lang === 'fr' ? 'en' : 'fr';
+    setLang(next);
     try {
-      localStorage.setItem('lang', lang);
+      localStorage.setItem('lang', next);
     } catch {
       // Stockage indisponible : le choix vaut pour la visite en cours.
     }
   }, [lang]);
-
-  const toggleLang = useCallback(() => {
-    setLang((current) => (current === 'fr' ? 'en' : 'fr'));
-  }, []);
 
   /**
    * Traduit une valeur de contenu : { fr, en } renvoie le texte de la langue
