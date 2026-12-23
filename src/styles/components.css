@@ -54,13 +54,14 @@
   /* Titre de section : cartouche penché, couleur encre, avec ombre d'accent. */
   .section-title {
     display: inline-block;
-    padding: 0.06em 0.32em 0.1em;
+    /* Hauteur prévue pour les accents des capitales : À, É. */
+    padding: 0.2em 0.32em 0.1em;
     background-color: var(--ink);
     color: var(--paper);
     font-family: var(--display);
     font-weight: 400;
     font-size: clamp(2.4rem, 7vw, 4.25rem);
-    line-height: 1.05;
+    line-height: 1.2;
     letter-spacing: 0.01em;
     text-transform: uppercase;
     transform: rotate(-1.5deg);
@@ -183,6 +184,40 @@
     font-size: 0.75rem;
     line-height: 1.5;
     overflow-wrap: anywhere;
+  }
+
+  /* Étiquette cliquable : mène aux projets qui utilisent la technologie. */
+  .tag-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 1.75rem;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .tag-link:hover,
+  .tag-link[aria-current] {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .tag-filter {
+    min-height: 2.5rem;
+    padding-inline: 0.8rem;
+    font-size: 0.8125rem;
+  }
+
+  .tag-count {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 0.6875rem;
   }
 
   .badge {

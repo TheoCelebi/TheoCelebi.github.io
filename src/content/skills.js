@@ -1,6 +1,8 @@
 /**
  * Compétences, regroupées par famille.
  * Le nom de dossier (dir) sert à l'habillage « terminal » de la section.
+ * Une compétence qui figure dans la pile d'un projet devient un lien vers ce projet ;
+ * « tech » donne le nom à chercher quand il diffère du libellé (voir techs.js).
  */
 
 export const skills = [
@@ -9,12 +11,14 @@ export const skills = [
     title: { fr: 'Langages', en: 'Languages' },
     items: [
       'JavaScript',
+      'TypeScript',
       'Python',
       'C',
       'C++',
       'Java',
       'PHP',
-      'SQL',
+      { label: 'SQL', tech: 'PostgreSQL' },
+      { label: 'Swift / SwiftUI', tech: 'Swift' },
       'HTML / CSS',
       { fr: 'Assembleur x86-64', en: 'x86-64 assembly' },
     ],
@@ -27,7 +31,18 @@ export const skills = [
   {
     dir: 'back',
     title: { fr: 'Back-end et données', en: 'Back end and data' },
-    items: ['Node.js', 'Express', { fr: 'API REST', en: 'REST APIs' }, 'PostgreSQL', 'MySQL', 'Pandas', 'NumPy'],
+    items: [
+      'Node.js',
+      'Express',
+      'Socket.IO',
+      'FastAPI',
+      { fr: 'API REST', en: 'REST APIs' },
+      'PostgreSQL',
+      'SQLite',
+      'MySQL',
+      'Pandas',
+      'NumPy',
+    ],
   },
   {
     dir: 'outils',
@@ -40,23 +55,28 @@ export const skills = [
       'Railway',
       'VS Code',
       'Thelia CMS',
-      'FileZilla',
-      'Adobe Fireworks',
-      { fr: "Variables d'environnement", en: 'Environment variables' },
       { fr: 'Assistants IA', en: 'AI assistants' },
     ],
   },
   {
     dir: 'bas-niveau',
     title: { fr: 'Bas niveau et sécurité', en: 'Low level and security' },
-    items: ['Linux', 'OpenSSL / TLS', 'radare2', 'Reverse engineering'],
+    items: [
+      'Linux',
+      { label: 'OpenSSL / TLS', tech: 'OpenSSL' },
+      { label: 'Reverse engineering', tech: 'radare2' },
+      'radare2',
+    ],
   },
   {
     dir: 'algo',
     title: { fr: 'Algorithmique', en: 'Algorithms' },
     items: [
-      { fr: 'Théorie des graphes', en: 'Graph theory' },
-      { fr: 'Recherche de chemin (BFS, UCS, A*)', en: 'Pathfinding (BFS, UCS, A*)' },
+      { label: { fr: 'Théorie des graphes', en: 'Graph theory' }, tech: 'Graphes' },
+      {
+        label: { fr: 'Recherche de chemin (BFS, UCS, A*)', en: 'Pathfinding (BFS, UCS, A*)' },
+        tech: 'Recherche de chemin',
+      },
     ],
   },
   {
@@ -75,7 +95,6 @@ export const skills = [
       { fr: 'Rigueur', en: 'Rigour' },
       { fr: 'Communication', en: 'Communication' },
       { fr: 'Curiosité', en: 'Curiosity' },
-      { fr: 'Passion', en: 'Passion' },
     ],
   },
 ];
