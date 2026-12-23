@@ -151,7 +151,7 @@ function Sfx({ word, label, onTrigger, popRef, burstPosRef, burstRef, textRef, f
 }
 
 export default function Hero() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const playClack = useClack();
   const [hits, setHits] = useState(0);
 
@@ -275,8 +275,8 @@ export default function Hero() {
         <p className="hero-copy lead mt-6 font-medium">{t(hero.tagline)}</p>
         <p className="hero-copy text-muted mt-2">{t(hero.sub)}</p>
 
-        <div className="hero-copy mt-9 flex flex-wrap gap-4">
-          <a className="btn btn-primary" href={pageHref('projets')}>
+        <div className="hero-actions mt-9 flex flex-wrap gap-3">
+          <a className="btn btn-primary" href={pageHref('projets', lang)}>
             {t(hero.ctaProjects)}
             <ArrowRightIcon size={18} />
           </a>
@@ -286,7 +286,7 @@ export default function Hero() {
               {t(hero.ctaCv)}
             </a>
           ) : null}
-          <a className="btn btn-ghost" href={pageHref('contact')}>
+          <a className="btn btn-ghost" href={pageHref('contact', lang)}>
             {t(hero.ctaContact)}
           </a>
         </div>

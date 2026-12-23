@@ -145,6 +145,11 @@
     .hero-copy {
       max-width: min(36rem, calc(54vw - 3rem));
     }
+
+    /* Les trois boutons tiennent sur une ligne dès 1280 px, sans toucher le décor. */
+    .hero-actions {
+      max-width: min(38rem, calc(54vw - 3rem));
+    }
   }
 
   /* ---------- Pied de page ---------- */
