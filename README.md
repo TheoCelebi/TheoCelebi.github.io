@@ -15,7 +15,7 @@ Un site bilingue français / anglais, en plusieurs pages :
 | Projets, avec un bloc « Labo » pour les travaux de cours plus courts | `/projets/` |
 | Fiche d'un projet (contexte, démarche, choix techniques, rôle exact) | `/projets/<identifiant>/` |
 | Compétences | `/competences/` |
-| Parcours : emplois, formation et liste datée des projets | `/parcours/` |
+| Parcours : emplois, formation et projets sur une frise chronologique | `/parcours/` |
 | Contact | `/contact/` |
 
 Chaque page existe en anglais à la même adresse, précédée de `/en` : `/en/projets/`,
@@ -100,11 +100,11 @@ Le site est alors disponible sur <http://localhost:5173>.
 
 Tous les textes sont dans `src/content/`. Un texte bilingue s'écrit `{ fr: '…', en: '…' }`.
 
-- `projects.js` : les projets et leurs fiches (la date `start` fixe leur ordre dans le parcours) ;
+- `projects.js` : les projets et leurs fiches (`start` les place sur la frise du parcours, `school` les rattache à la formation) ;
 - `lab.js` : le bloc « Labo » ;
 - `skills.js` : les compétences ;
 - `techs.js` : le lien entre une compétence et les technologies des projets ;
-- `journey.js` : la formation et les expériences ;
+- `journey.js` : la formation, les expériences et les lignes de la frise ;
 - `site.js` : l'accueil, la section À propos, le contact et les libellés de l'interface ;
 - `shots.js` : les captures d'écran et les courtes démos des projets ;
 - `navigation.js` : la liste des pages et les libellés de navigation.

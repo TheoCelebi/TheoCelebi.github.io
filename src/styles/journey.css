@@ -1,0 +1,341 @@
+/*
+ * Frise du parcours.
+ * --lane  : rang de la ligne, de gauche à droite.
+ * --gap   : nombre de mois sans étape, chacun de hauteur --month.
+ * Chaque étape dessine sa portion des lignes ; les portions se touchent et forment des
+ * lignes continues. Quand le navigateur sait lier une animation au défilement, les lignes
+ * se tracent au fil de la lecture ; sinon elles sont affichées entières.
+ */
+@layer components {
+  .frise,
+  .frise-key {
+    --month: 15px;
+    --rail: 5px;
+    --step: 0.95rem;
+    --node: 15px;
+    --node-top: 0.3rem;
+    --rails: calc(var(--step) * 4 + 0.6rem);
+  }
+
+  [data-lane='hyatt'] {
+    --lane-color: var(--ink);
+  }
+
+  [data-lane='speedyweb'] {
+    --lane-color: var(--green);
+  }
+
+  [data-lane='formation'] {
+    --lane-color: var(--violet);
+  }
+
+  [data-lane='perso'] {
+    --lane-color: var(--blue);
+  }
+
+  /* ---------- Légende ---------- */
+
+  .frise-key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 2.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .frise-key ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .frise-key li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .frise-key li::before {
+    content: '';
+    width: var(--rail);
+    height: 1.25rem;
+    background-color: var(--lane-color);
+  }
+
+  /* ---------- Années ---------- */
+
+  .frise-year {
+    display: grid;
+  }
+
+  /* L'année et ses étapes occupent la même case : l'année reste visible pendant la lecture. */
+  .frise-year-label,
+  .frise-body {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .frise-year-label {
+    z-index: 1;
+    padding-left: var(--rails);
+    pointer-events: none;
+  }
+
+  .frise-year-title {
+    position: sticky;
+    top: 4rem;
+    padding-block: 0.7rem 0.3rem;
+    background-color: var(--paper);
+    font-family: var(--display);
+    font-size: 2.75rem;
+    font-weight: 400;
+    line-height: 1;
+    transition: background-color 0.35s ease;
+  }
+
+  .frise-head {
+    position: relative;
+    height: 4.5rem;
+  }
+
+  /* ---------- Étapes ---------- */
+
+  .frise-step,
+  .frise-today {
+    position: relative;
+    padding-left: var(--rails);
+  }
+
+  .frise-step {
+    padding-top: calc(var(--gap) * var(--month));
+    padding-bottom: 2.25rem;
+  }
+
+  /* Un lien atteint au clavier s'arrête sous l'année, qui reste collée en haut sur petit écran. */
+  .frise-step a {
+    scroll-margin-top: 3.5rem;
+  }
+
+  .frise-tail {
+    position: relative;
+    height: calc(var(--gap) * var(--month));
+  }
+
+  /* Une graduation par mois sans étape. */
+  .frise-step::before,
+  .frise-tail::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: var(--rails);
+    width: 0.6rem;
+    height: calc(var(--gap) * var(--month));
+    background-image: repeating-linear-gradient(to bottom, var(--muted) 0 2px, transparent 2px var(--month));
+  }
+
+  .frise-content {
+    display: grid;
+    gap: 0.75rem 2.5rem;
+  }
+
+  /* Sur petit écran, la phrase et les technologies restent sur la fiche : la frise se lit d'un trait. */
+  .frise-tagline,
+  .frise-tags {
+    display: none;
+    font-size: 0.95rem;
+  }
+
+  .frise-tagline {
+    max-width: 44ch;
+  }
+
+  @media (min-width: 1024px) {
+    .frise-content {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    /* Aligne les autres colonnes sur le titre, sous la date. */
+    .frise-content > :nth-child(n + 2) {
+      margin-top: 1.6rem;
+    }
+
+    .frise-tagline {
+      display: block;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .frise-content {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .frise-content > .bullet-list {
+      grid-column: span 2;
+    }
+
+    .frise-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-content: start;
+    }
+  }
+
+  .frise-title {
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Lignes ---------- */
+
+  .frise-rail {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--lane) * var(--step));
+    width: var(--rail);
+  }
+
+  /* Une ligne s'arrête à sa plus ancienne étape. */
+  .frise-rail[data-ends] {
+    bottom: auto;
+    height: calc(var(--gap) * var(--month) + var(--node-top) + var(--node) / 2);
+  }
+
+  /* Déborde d'un pixel sur la portion suivante, pour éviter une coupure à l'arrondi. */
+  .frise-rail::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 -1px;
+    background-color: var(--lane-color);
+    transform-origin: top;
+  }
+
+  /* Raccord d'une étape à sa ligne : un trait de vitesse qui passe devant les autres lignes. */
+  .frise-link {
+    position: absolute;
+    top: calc(var(--gap) * var(--month) + var(--node-top));
+    left: calc(var(--lane) * var(--step) + var(--rail) / 2);
+    width: calc(var(--rails) - var(--lane) * var(--step) - 0.7rem);
+    height: var(--node);
+    background-color: var(--paper);
+    transition: background-color 0.35s ease;
+  }
+
+  .frise-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--lane-color);
+    clip-path: polygon(0 22%, 100% 44%, 100% 56%, 0 78%);
+  }
+
+  .frise-link::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc(var(--node) / -2);
+    width: var(--node);
+    height: var(--node);
+    border: 3px solid var(--lane-color);
+    background-color: var(--lane-color);
+  }
+
+  /* ---------- Aujourd'hui ---------- */
+
+  .frise-today {
+    padding-block: 1rem 2.25rem;
+  }
+
+  .frise-now {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    padding: 1.5rem;
+  }
+
+  /* Pointe vers le haut : ces activités continuent. */
+  .frise-today .frise-rail::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    bottom: 100%;
+    left: calc(var(--rail) / 2 - 7px);
+    width: 14px;
+    height: 11px;
+    background-color: var(--lane-color);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  @media (min-width: 768px) {
+    .frise {
+      --step: 1.5rem;
+      --rails: calc(var(--step) * 4 + 1rem);
+    }
+
+    .frise-year {
+      grid-template-columns: 11rem minmax(0, 1fr);
+    }
+
+    .frise-year-label {
+      padding-left: 0;
+    }
+
+    .frise-body {
+      grid-area: 1 / 2;
+    }
+
+    .frise-year-title {
+      top: 5.5rem;
+      padding-block: 0;
+      font-size: 5rem;
+      line-height: 0.95;
+    }
+
+    .frise-head {
+      height: 0;
+    }
+  }
+
+  /* ---------- Tracé au défilement ---------- */
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .frise-rail {
+        background-color: color-mix(in srgb, var(--lane-color) 22%, var(--paper));
+      }
+
+      /* La ligne se remplit quand elle passe aux deux tiers de l'écran. */
+      .frise-rail::after {
+        animation: frise-trace linear both;
+        animation-timeline: view(block 66% 34%);
+      }
+
+      .frise-link::after {
+        animation: frise-node linear both;
+        animation-timeline: view(block 66% 34%);
+      }
+    }
+  }
+}
+
+@keyframes frise-trace {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes frise-node {
+  from {
+    background-color: var(--paper);
+  }
+}

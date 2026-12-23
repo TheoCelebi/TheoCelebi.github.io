@@ -150,14 +150,16 @@ export const skillsSection = {
 };
 
 export const journeySection = {
-  eyebrow: 'git log --oneline',
+  eyebrow: 'git log --graph',
   title: { fr: 'Parcours', en: 'Background' },
-  educationTitle: { fr: 'Formation', en: 'Education' },
-  experienceTitle: { fr: 'Emplois', en: 'Work experience' },
-  projectsTitle: { fr: 'Projets', en: 'Projects' },
-  cvText: {
-    fr: 'Le détail tient sur une page.',
-    en: 'The details fit on one page.',
+  intro: {
+    fr: "Chaque ligne est une activité en cours. Les projets s'y raccordent à leur date de début.",
+    en: 'Each line is an ongoing activity. Projects branch off it on their start date.',
+  },
+  today: { fr: "Aujourd'hui", en: 'Today' },
+  todayText: {
+    fr: 'Les quatre lignes continuent. Le détail tient sur une page.',
+    en: 'All four lines go on. The details fit on one page.',
   },
 };
 

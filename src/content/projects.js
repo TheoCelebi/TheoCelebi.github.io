@@ -316,6 +316,7 @@ export const projects = [
   {
     slug: 'gestion-courses-cuisine',
     start: '2025-11-17',
+    school: true,
     title: { fr: 'Gestion de courses & cuisine', en: 'Groceries & recipes manager' },
     kind: { fr: 'Projet pédagogique · équipe de 3', en: 'School project · team of 3' },
     period: { fr: 'Novembre – décembre 2025', en: 'November – December 2025' },
@@ -416,6 +417,7 @@ export const projects = [
   {
     slug: 'taskboard',
     start: '2026-12-14',
+    school: true,
     title: 'TaskBoard',
     kind: { fr: 'Projet pédagogique · équipe de 3', en: 'School project · team of 3' },
     period: { fr: 'Décembre 2026', en: 'December 2026' },
@@ -986,6 +988,7 @@ export const projects = [
   {
     slug: 'serveur-https-c',
     start: '2025-10-30',
+    school: true,
     title: { fr: 'Serveur HTTPS en C', en: 'HTTPS server in C' },
     kind: { fr: 'Projet pédagogique · réalisé seul', en: 'School project · built solo' },
     period: { fr: 'Octobre – novembre 2025', en: 'October – November 2025' },
@@ -1061,6 +1064,7 @@ export const projects = [
   {
     slug: 'bras-pick-and-place',
     start: '2026-10-13',
+    school: true,
     wip: true,
     title: { fr: 'Bras pick and place', en: 'Pick-and-place arm' },
     kind: { fr: 'Projet pédagogique · équipe de 3', en: 'School project · team of 3' },

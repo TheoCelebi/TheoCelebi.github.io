@@ -53,12 +53,12 @@ export const pages = [
     label: { fr: 'Parcours', en: 'Background' },
     title: { fr: 'Parcours', en: 'Background' },
     description: {
-      fr: 'Formation et expériences de Théo Celebi.',
-      en: 'Théo Celebi’s education and work experience.',
+      fr: 'Emplois, formation et projets de Théo Celebi sur une frise, d’aujourd’hui à 2023.',
+      en: 'Théo Celebi’s work, education and projects on a timeline, from today back to 2023.',
     },
     teaser: {
-      fr: 'Emplois, formation et projets, du plus récent au plus ancien.',
-      en: 'Work, education and projects, most recent first.',
+      fr: 'Emplois, formation et projets sur une frise, du plus récent au plus ancien.',
+      en: 'Work, education and projects on a timeline, most recent first.',
     },
   },
   {
