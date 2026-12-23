@@ -4,6 +4,9 @@
     font-size: clamp(100%, calc(100% + (100vw - 1440px) * 0.0035), 130%);
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
+    /* Au rechargement, le navigateur calait sa position sur un titre encore en mouvement :
+       la page s'ouvrait quelques pixels trop bas. */
+    overflow-anchor: none;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
