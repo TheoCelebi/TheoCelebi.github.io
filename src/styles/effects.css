@@ -72,36 +72,28 @@
 
   /* ---------- Logo ---------- */
 
-  .logo .shard {
-    transform-box: fill-box;
-    transform-origin: center;
+  /* Au survol, les cases s'écartent et le T s'élargit. */
+  .logo {
+    overflow: visible;
+  }
+
+  .logo-case {
     transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
-  .logo .rune {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-
-  a:hover > .logo .shard-top,
-  .logo:hover .shard-top {
+  a:hover > .logo .logo-top,
+  .logo:hover .logo-top {
     transform: translateY(-5px);
   }
 
-  a:hover > .logo .shard-left,
-  .logo:hover .shard-left {
-    transform: translate(-5px, 3px);
+  a:hover > .logo .logo-left,
+  .logo:hover .logo-left {
+    transform: translate(-5px, 4px);
   }
 
-  a:hover > .logo .shard-right,
-  .logo:hover .shard-right {
-    transform: translate(5px, 3px);
-  }
-
-  a:hover > .logo .rune,
-  .logo:hover .rune {
-    transform: scale(1.18);
+  a:hover > .logo .logo-right,
+  .logo:hover .logo-right {
+    transform: translate(5px, 4px);
   }
 
   /* ---------- Lignes de vitesse ---------- */

@@ -1,6 +1,7 @@
 /**
- * Logo « trois éclats » : trois triangles séparés et, au centre, une rune
- * construite sur le T de Théo, entaillée d'un trait de couleur d'accent.
+ * Logo « planche » : trois cases de manga. Les gouttières, l'espace blanc entre les cases,
+ * dessinent le T de Théo. La troisième case prend la couleur d'accent de la page.
+ * Même dessin dans public/favicon.svg.
  */
 export default function Logo({ size = 40, title, className = '' }) {
   return (
@@ -14,17 +15,9 @@ export default function Logo({ size = 40, title, className = '' }) {
       aria-hidden={title ? undefined : true}
       focusable="false"
     >
-      <polygon className="shard shard-top" points="50,6 30,42 70,42" fill="currentColor" />
-      <polygon className="shard shard-left" points="26,50 6,86 46,86" fill="currentColor" />
-      <polygon className="shard shard-right" points="74,50 54,86 94,86" fill="currentColor" />
-      <path
-        className="rune"
-        d="M41 52H59M50 52V74M44 68L56 58"
-        fill="none"
-        stroke="var(--accent)"
-        strokeWidth="5"
-        strokeLinecap="square"
-      />
+      <path className="logo-case logo-top" d="M5 5H95V27L5 36Z" fill="currentColor" />
+      <path className="logo-case logo-left" d="M5 49L43 45.2L38 95H5Z" fill="currentColor" />
+      <path className="logo-case logo-right" d="M57 43.8L95 40V95H52Z" fill="var(--accent)" />
     </svg>
   );
 }

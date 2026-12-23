@@ -14,7 +14,7 @@ const ACCENT_VARIABLES = {
 const HOTSPOT = '3 2';
 
 /**
- * Dessine un éclat du logo : un triangle dont la pointe vise en haut à gauche.
+ * Dessine le pointeur : un triangle dont la pointe vise en haut à gauche.
  * Le contour, de la couleur opposée au remplissage, le garde lisible sur tous les fonds.
  */
 function shard({ fill, stroke, tip }) {
@@ -35,7 +35,7 @@ function toCursor(svg, fallback) {
 }
 
 /**
- * Remplace le pointeur de la souris par un éclat du logo, aux couleurs du thème.
+ * Remplace le pointeur de la souris par un triangle aux couleurs du thème.
  * - pointeur normal : triangle couleur encre, pointe à la couleur d'accent de la section ;
  * - sur les liens et les boutons : triangle entièrement à la couleur d'accent.
  * Les styles lisent ces deux pointeurs dans --cursor-default et --cursor-pointer.
