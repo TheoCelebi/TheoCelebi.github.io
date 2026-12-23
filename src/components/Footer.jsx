@@ -18,7 +18,7 @@ export default function Footer() {
       <div className="container-page flex flex-col gap-5 py-8 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
           <Logo size={30} />
-          <p className="font-mono text-sm">
+          <p className="font-mono text-sm whitespace-nowrap">
             © {site.name}
           </p>
         </div>

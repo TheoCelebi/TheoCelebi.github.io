@@ -15,11 +15,12 @@ export default function About() {
       <div className="container-page">
         <SectionHeading id="titre-a-propos" command={about.eyebrow} title={t(about.title)} />
 
-        <div className="grid gap-12 md:grid-cols-[1.25fr_0.75fr] md:gap-16">
+        <div className="grid gap-12 md:grid-cols-[1.25fr_0.75fr] md:gap-16 xl:grid-cols-[minmax(0,1fr)_auto] 2xl:gap-24">
           <div>
-            <Reveal className="grid gap-5">
+            {/* Grand écran : l'introduction en grand, puis les autres paragraphes côte à côte. */}
+            <Reveal className="grid gap-5 xl:max-w-[56ch] 2xl:max-w-none 2xl:grid-cols-3 2xl:gap-x-12 2xl:gap-y-10">
               {about.paragraphs.map((paragraph, index) => (
-                <p key={index} className={index === 0 ? 'lead font-medium' : undefined}>
+                <p key={index} className={index === 0 ? 'lead lead-xl font-medium' : undefined}>
                   {t(paragraph)}
                 </p>
               ))}

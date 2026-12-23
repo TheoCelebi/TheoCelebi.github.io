@@ -143,12 +143,26 @@
     }
 
     .hero-copy {
-      max-width: min(36rem, calc(54vw - 3rem));
+      max-width: min(38rem, calc(54vw - var(--gutter) - 1.5rem));
     }
 
     /* Les trois boutons tiennent sur une ligne dès 1280 px, sans toucher le décor. */
     .hero-actions {
-      max-width: min(38rem, calc(54vw - 3rem));
+      max-width: min(40rem, calc(54vw - var(--gutter) - 1.5rem));
+    }
+  }
+
+  /* Ordinateur : le nom grandit avec l'écran, sans repousser les boutons hors de la vue. */
+  @media (min-width: 1024px) {
+    .hero-name {
+      font-size: max(6rem, min(17vw, 24svh, calc((100svh - 28.5rem) / 1.9)));
+    }
+  }
+
+  /* Écran d'ordinateur portable peu haut : moins de marge, les boutons restent visibles. */
+  @media (min-width: 1024px) and (max-height: 820px) {
+    .hero-text {
+      padding-block: 2rem;
     }
   }
 

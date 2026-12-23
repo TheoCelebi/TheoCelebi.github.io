@@ -18,6 +18,9 @@
 
 /* Expose les jetons de design aux classes utilitaires de Tailwind. */
 @theme inline {
+  /* Grands écrans : quatre cartes par rangée. */
+  --breakpoint-3xl: 112.5rem;
+
   --color-paper: var(--paper);
   --color-surface: var(--surface);
   --color-soft: var(--soft);

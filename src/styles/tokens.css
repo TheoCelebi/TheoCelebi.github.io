@@ -55,6 +55,9 @@
 }
 
 :root {
+  /* Marge entre le contenu et le bord de l'écran. */
+  --gutter: clamp(1rem, 4vw, 7rem);
+
   --display: 'Anton', 'Arial Narrow', Impact, sans-serif;
   --prompt: var(--accent);
 

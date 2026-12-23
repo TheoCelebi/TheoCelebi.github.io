@@ -1,5 +1,7 @@
 @layer base {
   html {
+    /* Au-delà de 1440 px, tout grandit doucement avec l'écran (≈ 18 px à 1920, 20 px à 2560). */
+    font-size: clamp(100%, calc(100% + (100vw - 1440px) * 0.0035), 130%);
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
@@ -17,6 +19,19 @@
     transition:
       background-color 0.35s ease,
       color 0.35s ease;
+  }
+
+  /* Page courte : le pied de page reste en bas de l'écran. */
+  #root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  #root > main {
+    flex: 1 0 auto;
+    width: 100%;
   }
 
   ::selection {

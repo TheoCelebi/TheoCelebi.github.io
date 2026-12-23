@@ -48,7 +48,7 @@ export default function Skills() {
         />
 
         {/* Colonnes « en maçonnerie » : chaque groupe garde sa hauteur naturelle. */}
-        <div className="gap-7 sm:columns-2 lg:columns-3">
+        <div className="gap-7 sm:columns-2 lg:columns-3 3xl:columns-4">
           {skills.map((group, index) => (
             <Reveal key={group.dir} delay={(index % 3) * 80} className="panel mb-7 break-inside-avoid p-5">
               <p className="eyebrow mb-2">

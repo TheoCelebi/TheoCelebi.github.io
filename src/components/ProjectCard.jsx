@@ -67,11 +67,18 @@ export default function ProjectCard({ project, featured = false, delay = 0, clas
       as="article"
       delay={delay}
       aria-labelledby={titleId}
-      className={`panel panel-interactive flex flex-col p-5 md:p-8 ${className}`}
+      className={`panel panel-interactive @container flex flex-col p-5 md:p-8 ${className}`}
     >
-      <div className={featured ? 'grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12' : 'flex grow flex-col'}>
+      {/* Une carte large (≥ 42rem) place son image à côté du texte plutôt qu'au-dessus. */}
+      <div
+        className={
+          featured
+            ? 'grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12 2xl:gap-20'
+            : 'flex grow flex-col @2xl:grid @2xl:grid-cols-2 @2xl:gap-8'
+        }
+      >
         {/* Décorative : le titre et l'accroche de la carte disent déjà de quoi il s'agit. */}
-        {cover && !featured ? <CardCover cover={cover} className="card-visual mb-6" /> : null}
+        {cover && !featured ? <CardCover cover={cover} className="card-visual mb-6 @2xl:mb-0" /> : null}
 
         <div className="flex grow flex-col">
           <ProjectBadges project={project} featured={featured} />
@@ -83,7 +90,7 @@ export default function ProjectCard({ project, featured = false, delay = 0, clas
           </Title>
 
           <p className="mt-3 font-medium">{t(project.tagline)}</p>
-          {featured ? <p className="mt-3 hidden text-muted md:block">{t(project.summary)}</p> : null}
+          {featured ? <p className="mt-3 hidden max-w-[56ch] text-muted md:block">{t(project.summary)}</p> : null}
 
           <p className="mt-4 text-sm">
             <span className="font-mono text-xs text-prompt">{t(projectsSection.roleLabel)} : </span>

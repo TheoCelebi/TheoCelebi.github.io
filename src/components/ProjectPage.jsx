@@ -215,20 +215,24 @@ export default function ProjectPage({ slug }) {
         </p>
         <ProjectBadges project={project} featured={Boolean(project.featured)} />
         {/* Le focus est placé sur ce titre à chaque changement de page (voir App.jsx). */}
-        <h1 id="titre-projet" tabIndex={-1} className="project-title display page-title-focus mt-4">
-          {t(project.title)}
-        </h1>
-        <p className="lead mt-5 max-w-3xl font-medium">{t(project.tagline)}</p>
-        <p className="mt-4 max-w-[56ch] text-muted">{t(project.summary)}</p>
+        <div className="2xl:grid 2xl:grid-cols-2 2xl:items-end 2xl:gap-20">
+          <h1 id="titre-projet" tabIndex={-1} className="project-title display page-title-focus mt-4">
+            {t(project.title)}
+          </h1>
+          <div>
+            <p className="lead mt-5 max-w-3xl font-medium">{t(project.tagline)}</p>
+            <p className="mt-4 max-w-[56ch] text-muted">{t(project.summary)}</p>
+          </div>
+        </div>
       </header>
 
       <Brief brief={project.brief} />
 
-      <Facts facts={project.facts} className="mt-10 max-w-3xl sm:grid-cols-4" />
+      <Facts facts={project.facts} className="mt-10 sm:grid-cols-4 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none" />
 
       <ProjectGallery slug={project.slug} label={t(navigation.screenshots)} />
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_20rem] lg:gap-14">
+      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14 2xl:gap-20">
         <aside className="panel order-first self-start p-6 lg:order-last">
           <dl className="grid gap-5">
             <div>
@@ -282,7 +286,7 @@ export default function ProjectPage({ slug }) {
           </dl>
         </aside>
 
-        <div className="grid gap-12">
+        <div className="project-sections">
           {project.sections.map((section, sectionIndex) => {
             const sectionId = `partie-${sectionIndex}`;
             return (

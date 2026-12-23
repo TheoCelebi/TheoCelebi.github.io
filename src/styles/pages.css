@@ -195,6 +195,10 @@
     padding: 1rem 1.25rem 1.15rem;
   }
 
+  .brief dd {
+    max-width: 56ch;
+  }
+
   .brief > div + div {
     border-top: 1.5px solid var(--line);
   }
@@ -261,6 +265,36 @@
     .shots:not(.shots-phone) > :only-child {
       grid-column: 1 / -1;
       max-width: 45rem;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    /* Une image seule : grande, avec sa légende à côté. */
+    .shots:not(.shots-phone) > :only-child {
+      display: grid;
+      grid-template-columns: minmax(0, 62rem) minmax(12rem, 1fr);
+      gap: 2.5rem;
+      align-items: end;
+      max-width: none;
+    }
+
+    .shots:not(.shots-phone) > :only-child > figcaption {
+      max-width: 40ch;
+      margin-top: 0;
+    }
+
+    /* Trois images : une seule rangée. */
+    .shots:not(.shots-phone):has(> :nth-child(3)) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .shots:not(.shots-phone):has(> :nth-child(3)) > .shot-wide {
+      grid-column: auto;
+    }
+
+    /* Captures de téléphone : quatre de front, sans dépasser la hauteur de l'écran. */
+    .shots-phone {
+      grid-auto-columns: max(15rem, min(36svh, calc((100% - 6rem) / 4)));
     }
   }
 }

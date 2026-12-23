@@ -40,7 +40,7 @@ export default function Contact() {
         <SectionHeading id="titre-contact" command={contact.eyebrow} title={t(contact.title)} />
 
         <Reveal>
-          <p className="lead max-w-2xl font-medium">{t(contact.text)}</p>
+          <p className="lead lead-xl max-w-2xl font-medium">{t(contact.text)}</p>
         </Reveal>
 
         <ul className="mt-10 grid gap-6 md:grid-cols-3">

@@ -10,15 +10,24 @@ import Reveal from './Reveal.jsx';
 import SectionHeading, { HeadingLevelContext } from './SectionHeading.jsx';
 
 // Classes de largeur écrites en entier pour que Tailwind les détecte.
-const FEATURED_SPAN = 'md:col-span-2 lg:col-span-6';
-// Grande taille : selon le nombre de cartes sur la dernière ligne (3, 2 ou 1).
-const LG_SPANS = { 3: 'lg:col-span-2', 2: 'lg:col-span-3', 1: 'lg:col-span-6' };
+// La clé est le nombre de cartes sur la rangée, dans une grille de douze colonnes.
+const FEATURED_SPAN = 'md:col-span-2 lg:col-span-12';
+const LG_SPANS = { 1: 'lg:col-span-12', 2: 'lg:col-span-6', 3: 'lg:col-span-4' };
+const XL_SPANS = { 1: '3xl:col-span-12', 2: '3xl:col-span-6', 3: '3xl:col-span-4', 4: '3xl:col-span-3' };
 const MD_FULL = 'md:col-span-2';
 
+/** Répartit `count` cartes en rangées de `max` au plus, aussi égales que possible : 5 → 3 + 2. */
+function rowSizes(count, max) {
+  const rows = Math.ceil(count / max);
+  return Array.from({ length: rows }, (_, row) => Math.floor(count / rows) + (row < count % rows ? 1 : 0)).flatMap(
+    (size) => new Array(size).fill(size),
+  );
+}
+
 /**
- * Calcule la largeur de chaque carte, quel que soit le nombre de projets :
- * un projet phare occupe toute la ligne ; les autres se rangent par trois
- * (par deux sur tablette), et la dernière ligne incomplète s'étire pour rester pleine.
+ * Calcule la largeur de chaque carte, quel que soit le nombre de projets : un projet phare
+ * occupe toute la ligne ; les autres se rangent par deux sur tablette, trois sur ordinateur
+ * et quatre sur grand écran, en rangées toujours pleines.
  */
 export function gridSpans(list) {
   const spans = new Array(list.length).fill('');
@@ -26,13 +35,12 @@ export function gridSpans(list) {
 
   const flush = () => {
     const count = run.length;
-    const remainder = count % 3;
+    const lg = rowSizes(count, 3);
+    const xl = rowSizes(count, 4);
     run.forEach((itemIndex, position) => {
-      const inLastRow = remainder !== 0 && position >= count - remainder;
-      const lg = LG_SPANS[inLastRow ? remainder : 3];
       // Sur tablette (2 colonnes), une dernière carte seule prend toute la largeur.
       const md = count % 2 === 1 && position === count - 1 ? MD_FULL : '';
-      spans[itemIndex] = `${md} ${lg}`.trim();
+      spans[itemIndex] = `${md} ${LG_SPANS[lg[position]]} ${XL_SPANS[xl[position]]}`.trim();
     });
     run = [];
   };
@@ -55,7 +63,7 @@ export function ProjectGrid({ list, headingLevel = 3 }) {
   const spans = gridSpans(list);
 
   return (
-    <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-6">
+    <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-12">
       {list.map((project, index) => (
         <ProjectCard
           key={project.slug}

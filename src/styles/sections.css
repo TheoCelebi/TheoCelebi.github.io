@@ -78,6 +78,47 @@
     line-height: 1.12;
   }
 
+  .project-sections > section + section {
+    margin-top: 3rem;
+  }
+
+  /* Grand écran : les parties se lisent sur deux colonnes. Une partie courte n'est jamais
+     coupée ; une liste de problèmes peut continuer sur la colonne suivante. */
+  @media (min-width: 1536px) {
+    .project-sections {
+      columns: 2;
+      column-gap: 5rem;
+    }
+
+    .project-sections > section {
+      padding-bottom: 3rem;
+    }
+
+    /* Une seule partie : c'est sa liste qui passe sur deux colonnes. */
+    .project-sections:has(> section:only-child) {
+      columns: auto;
+    }
+
+    .project-sections > section:only-child > .bullet-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 5rem;
+      max-width: none;
+    }
+
+    .project-sections > section + section {
+      margin-top: 0;
+    }
+
+    .project-sections > section:not(:has(.problem)),
+    .project-sections .problem {
+      break-inside: avoid;
+    }
+
+    .project-sections .subhead {
+      break-after: avoid;
+    }
+  }
+
   .subhead {
     display: inline-block;
     padding-bottom: 0.15em;
@@ -118,6 +159,26 @@
     padding: 1.1rem 1.25rem;
     color: inherit;
     text-decoration: none;
+  }
+
+  @media (min-width: 1536px) {
+    .contact-link {
+      gap: 1.5rem;
+      padding: 2.25rem 2rem;
+      font-size: 1.25rem;
+    }
+
+    .contact-link svg {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    .lead-xl {
+      grid-column: 1 / -1;
+      max-width: 46ch;
+      font-size: 1.9rem;
+      line-height: 1.4;
+    }
   }
 
   .contact-link:focus-visible {

@@ -1,11 +1,11 @@
 @layer components {
   /* ---------- Mise en page ---------- */
 
+  /* Toute la largeur de l'écran, moins la marge. Ce sont les grilles qui gagnent des
+     colonnes sur les grands écrans ; les textes gardent une longueur de ligne lisible. */
   .container-page {
     width: 100%;
-    max-width: 72rem;
-    margin-inline: auto;
-    padding-inline: clamp(1rem, 4vw, 2rem);
+    padding-inline: var(--gutter);
   }
 
   .section {
