@@ -15,8 +15,15 @@ Un site bilingue français / anglais, en plusieurs pages :
 | Projets, avec un bloc « Labo » pour les travaux de cours plus courts | `/projets/` |
 | Fiche d'un projet (contexte, démarche, choix techniques, rôle exact) | `/projets/<identifiant>/` |
 | Compétences | `/competences/` |
-| Parcours : emplois, projets et formation sur une frise | `/parcours/` |
+| Parcours : emplois, formation et liste datée des projets | `/parcours/` |
 | Contact | `/contact/` |
+
+Chaque page existe en anglais à la même adresse, précédée de `/en` : `/en/projets/`,
+`/en/contact/`…
+
+La page Projets se filtre par technologie, et le filtre fait partie de l'adresse :
+`/projets/?techno=PostgreSQL`. Les compétences qui ont servi dans un projet mènent à cette
+liste filtrée.
 
 Sur une fiche, on passe d'un projet à l'autre par les onglets en haut, par les liens
 « précédent / suivant » en bas, ou avec les flèches ← et → du clavier.
@@ -43,10 +50,12 @@ API et une petite animation.
 Le projet n'a aucune dépendance de routage ni d'animation : la navigation repose sur
 l'API History et les animations sur CSS, la Web Animations API et `IntersectionObserver`.
 
-À la compilation, `scripts/routes.js` écrit une page HTML par adresse, avec son titre, sa
-description et ses balises de partage, ainsi que la page 404 et `sitemap.xml`. GitHub Pages
-répond donc directement à chaque adresse. Les anciennes adresses (`#projets`,
-`#/projets/blind-reck`…) sont redirigées vers la bonne page.
+À la compilation, `scripts/prerender.js` écrit une page HTML complète par adresse et par
+langue : le contenu est lisible avant l'exécution du JavaScript, et React reprend ensuite la
+page déjà affichée. Le script ajoute à chaque page son titre, sa description, le lien vers sa
+version dans l'autre langue et son image de partage, puis il écrit la page 404 et
+`sitemap.xml`. Les anciennes adresses (`#projets`, `#/projets/blind-reck`…) sont redirigées
+vers la bonne page.
 
 ## Lancer le projet en local
 
@@ -70,11 +79,13 @@ Le site est alors disponible sur <http://localhost:5173>.
 ## Organisation du code
 
 ```
-├── index.html               Page d'entrée, thème et langue appliqués avant l'affichage
-├── public/                  CV, favicon, robots.txt et image d'aperçu des partages
-├── scripts/routes.js        Une page HTML par adresse, 404 et plan du site
+├── index.html               Page d'entrée, thème appliqué avant l'affichage
+├── public/                  CV, icônes, robots.txt et image d'aperçu du site
+│   └── partage/             Une image d'aperçu par projet
+├── scripts/prerender.js     Une page HTML par adresse et par langue, 404 et plan du site
 ├── src/
 │   ├── App.jsx              Choix de la page selon l'adresse
+│   ├── entry-server.jsx     Rendu des pages en HTML pendant la compilation
 │   ├── assets/              Images
 │   ├── components/          Un composant par section, plus les éléments partagés
 │   ├── content/             Tous les textes, en français et en anglais
@@ -89,13 +100,18 @@ Le site est alors disponible sur <http://localhost:5173>.
 
 Tous les textes sont dans `src/content/`. Un texte bilingue s'écrit `{ fr: '…', en: '…' }`.
 
-- `projects.js` : les projets et leurs fiches (la date `start` les place dans la frise du parcours) ;
+- `projects.js` : les projets et leurs fiches (la date `start` fixe leur ordre dans le parcours) ;
 - `lab.js` : le bloc « Labo » ;
 - `skills.js` : les compétences ;
+- `techs.js` : le lien entre une compétence et les technologies des projets ;
 - `journey.js` : la formation et les expériences ;
 - `site.js` : l'accueil, la section À propos, le contact et les libellés de l'interface ;
 - `shots.js` : les captures d'écran et les courtes démos des projets ;
 - `navigation.js` : la liste des pages et les libellés de navigation.
+
+Un projet sans capture d'écran peut être illustré par un schéma, dessiné dans
+`src/components/Diagrams.jsx`. Son image de partage est `public/partage/<identifiant>.jpg`
+(1200 × 630) ; sans ce fichier, l'image d'aperçu du site est utilisée.
 
 Le CV proposé en téléchargement est `public/cv-theo-celebi.pdf`. Pour le mettre à jour,
 remplacer ce fichier. Avec `cvUrl: null` dans `src/content/site.js`, les boutons de
