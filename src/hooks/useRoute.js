@@ -1,13 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 
 /**
  * Routage minimal par le chemin de l'URL, sans dépendance :
  *   /                       → accueil
  *   /a-propos/, /projets/, /competences/, /parcours/, /contact/ → pages
  *   /projets/blind-reck/    → fiche détaillée d'un projet
+ *   /en/…                   → les mêmes pages en anglais
  *   toute autre adresse     → page 404
  *
- * Chaque route a son propre fichier HTML, généré à la compilation (voir scripts/routes.js) :
+ * Chaque route a son propre fichier HTML, généré à la compilation (voir scripts/prerender.js) :
  * l'hébergement statique répond donc directement à chaque adresse.
  *
  * Les adresses des versions précédentes (#projets, #/projets/blind-reck…) sont
@@ -15,22 +16,26 @@ import { useEffect, useState } from 'react';
  */
 
 const PAGE_KEYS = ['a-propos', 'projets', 'competences', 'parcours', 'contact'];
-const NAVIGATE_EVENT = 'app:navigate';
+export const NAVIGATE_EVENT = 'app:navigate';
 
-/** Analyse un chemin et renvoie la route à afficher : { page, slug? }. */
+/** Analyse un chemin et renvoie la route à afficher : { lang, page, slug? }. */
 export function parsePath(pathname) {
   const parts = pathname.split('/').filter(Boolean);
+  const lang = parts[0] === 'en' ? 'en' : 'fr';
+  if (lang === 'en') {
+    parts.shift();
+  }
 
   if (parts.length === 0) {
-    return { page: 'accueil' };
+    return { lang, page: 'accueil' };
   }
   if (parts.length === 1 && PAGE_KEYS.includes(parts[0])) {
-    return { page: parts[0] };
+    return { lang, page: parts[0] };
   }
   if (parts.length === 2 && parts[0] === 'projets') {
-    return { page: 'projet', slug: parts[1] };
+    return { lang, page: 'projet', slug: parts[1] };
   }
-  return { page: 'introuvable' };
+  return { lang, page: 'introuvable' };
 }
 
 /** Nouvelle adresse correspondant à un ancien fragment, ou null s'il s'agit d'une ancre interne. */
@@ -46,17 +51,18 @@ export function legacyPath(hash) {
   return PAGE_KEYS.includes(raw) ? `/${raw}/` : null;
 }
 
-function readRoute() {
+/** Remplace une ancienne adresse par la nouvelle. Renvoie vrai si l'adresse a changé. */
+export function redirectLegacyHash() {
   const target = window.location.pathname === '/' ? legacyPath(window.location.hash) : null;
   if (target) {
     window.history.replaceState(null, '', target);
   }
-  return parsePath(window.location.pathname);
+  return Boolean(target);
 }
 
 /** Change de page sans recharger le site. */
 export function navigate(href) {
-  if (href !== window.location.pathname) {
+  if (href !== window.location.pathname + window.location.search) {
     window.history.pushState(null, '', href);
   }
   window.dispatchEvent(new Event(NAVIGATE_EVENT));
@@ -77,16 +83,33 @@ function isPageLink(event, link) {
   );
 }
 
-export function useRoute() {
-  const [route, setRoute] = useState(readRoute);
+// Le filtre de la page Projets (?techno=React) fait partie de la route, donc de l'historique.
+function readRoute() {
+  const techno = new URLSearchParams(window.location.search).get('techno');
+  return { ...parsePath(window.location.pathname), techno };
+}
+
+/** Route active. `initialPath` est l'adresse de la page lors de la génération du HTML. */
+export function useRoute(initialPath) {
+  const [route, setRoute] = useState(() => parsePath(initialPath));
+
+  // Le HTML généré ne connaît pas le filtre : il est lu juste avant le premier affichage.
+  useLayoutEffect(() => {
+    if (window.location.search) {
+      setRoute(readRoute());
+    }
+  }, []);
 
   useEffect(() => {
-    const update = () => setRoute(readRoute());
+    const update = () => {
+      redirectLegacyHash();
+      setRoute(readRoute());
+    };
     const onClick = (event) => {
       const link = event.target.closest?.('a[href]');
       if (link instanceof HTMLAnchorElement && isPageLink(event, link)) {
         event.preventDefault();
-        navigate(link.pathname);
+        navigate(link.pathname + link.search);
       }
     };
 
@@ -103,10 +126,28 @@ export function useRoute() {
   return route;
 }
 
-export function pageHref(key) {
-  return key === 'accueil' ? '/' : `/${key}/`;
+const prefix = (lang) => (lang === 'en' ? '/en' : '');
+
+export function pageHref(key, lang) {
+  return key === 'accueil' ? `${prefix(lang)}/` : `${prefix(lang)}/${key}/`;
 }
 
-export function projectHref(slug) {
-  return `/projets/${slug}/`;
+export function projectHref(slug, lang) {
+  return `${prefix(lang)}/projets/${slug}/`;
+}
+
+/** Page Projets, limitée à une technologie. */
+export function technoHref(tech, lang) {
+  return `${pageHref('projets', lang)}?techno=${encodeURIComponent(tech)}`;
+}
+
+/** Adresse de la route donnée dans une autre langue. */
+export function routeHref(route, lang) {
+  if (route.page === 'projet') {
+    return projectHref(route.slug, lang);
+  }
+  if (route.page === 'projets' && route.techno) {
+    return technoHref(route.techno, lang);
+  }
+  return pageHref(route.page === 'introuvable' ? 'accueil' : route.page, lang);
 }

@@ -5,7 +5,7 @@ import { pageHref } from '../hooks/useRoute.js';
 
 /** Page 404 : route inconnue, ou fiche de projet introuvable (`isProject`). */
 export default function NotFoundPage({ isProject = false }) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <section aria-labelledby="titre-introuvable" className="section">
@@ -23,11 +23,11 @@ export default function NotFoundPage({ isProject = false }) {
         <p className="lead mt-8 max-w-2xl">{t(isProject ? navigation.projectNotFoundText : navigation.notFoundText)}</p>
 
         <div className="mt-10 flex flex-wrap gap-4">
-          <a className="btn btn-primary" href={pageHref('accueil')}>
+          <a className="btn btn-primary" href={pageHref('accueil', lang)}>
             <ArrowLeftIcon size={18} />
             {t(navigation.backHome)}
           </a>
-          <a className="btn btn-ghost" href={pageHref('projets')}>
+          <a className="btn btn-ghost" href={pageHref('projets', lang)}>
             {t(navigation.allProjects)}
             <ArrowRightIcon size={18} />
           </a>

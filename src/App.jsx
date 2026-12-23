@@ -49,26 +49,25 @@ function resolvePage(route) {
   return { key: 'introuvable', accent: 'accueil' };
 }
 
-function PageContent({ current, slug }) {
+function PageContent({ current, route }) {
   if (current.key === 'accueil') {
     return <HomePage />;
   }
   if (current.key === 'projet') {
-    return <ProjectPage slug={slug} />;
+    return <ProjectPage slug={route.slug} />;
   }
   if (current.page) {
     const Section = SECTION_COMPONENTS[current.key];
     return (
       <SectionPage>
-        <Section />
+        <Section techno={route.techno} />
       </SectionPage>
     );
   }
   return <NotFoundPage isProject={Boolean(current.projectMissing)} />;
 }
 
-function Shell() {
-  const route = useRoute();
+function Shell({ route }) {
   const { t } = useLanguage();
   const { theme } = useTheme();
   const current = resolvePage(route);
@@ -127,21 +126,23 @@ function Shell() {
         {t(ui.skipLink)}
       </a>
       <ScrollProgress />
-      <Header activePage={current.accent === 'accueil' && isMissing ? null : current.accent} />
+      <Header route={route} activePage={current.accent === 'accueil' && isMissing ? null : current.accent} />
       <main id="contenu" tabIndex={-1} className="outline-none">
         {/* La clé force un nouvel affichage à chaque page : les animations d'apparition repartent. */}
-        <PageContent key={routeKey} current={current} slug={route.slug} />
+        <PageContent key={routeKey} current={current} route={route} />
       </main>
       <Footer />
     </>
   );
 }
 
-export default function App() {
+export default function App({ path }) {
+  const route = useRoute(path);
+
   return (
     <ThemeProvider>
-      <LanguageProvider>
-        <Shell />
+      <LanguageProvider lang={route.lang}>
+        <Shell route={route} />
       </LanguageProvider>
     </ThemeProvider>
   );

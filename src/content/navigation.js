@@ -57,8 +57,8 @@ export const pages = [
       en: 'Théo Celebi’s education and work experience.',
     },
     teaser: {
-      fr: 'Formation et expériences, dans l’ordre.',
-      en: 'Education and experience, in order.',
+      fr: 'Emplois, formation et projets, du plus récent au plus ancien.',
+      en: 'Work, education and projects, most recent first.',
     },
   },
   {

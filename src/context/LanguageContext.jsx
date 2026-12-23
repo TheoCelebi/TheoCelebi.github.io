@@ -1,46 +1,42 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo } from 'react';
 
 const LanguageContext = createContext(null);
 
-function readInitialLang() {
-  // Le script de index.html a déjà posé l'attribut lang avant le premier affichage.
-  return document.documentElement.lang === 'en' ? 'en' : 'fr';
+const NBSP = '\u00a0';
+
+/** Espaces insécables du français : un signe double ou un guillemet ne passe jamais seul à la ligne. */
+function frenchSpacing(text) {
+  return text.replace(/ ([:;?!»])/g, `${NBSP}$1`).replace(/« /g, `«${NBSP}`);
 }
 
-export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState(readInitialLang);
+/** Traduit une valeur de contenu : { fr, en } renvoie le texte de la langue, toute autre valeur est inchangée. */
+export function translate(value, lang) {
+  if (value && typeof value === 'object' && 'fr' in value) {
+    const text = value[lang] ?? value.fr;
+    return lang === 'fr' && typeof text === 'string' ? frenchSpacing(text) : text;
+  }
+  return value;
+}
 
+/** La langue vient de l'adresse de la page : /en/… pour l'anglais, le français sinon. */
+export function LanguageProvider({ lang, children }) {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  const toggleLang = useCallback(() => {
-    const next = lang === 'fr' ? 'en' : 'fr';
-    setLang(next);
-    try {
-      localStorage.setItem('lang', next);
-    } catch {
-      // Stockage indisponible : le choix vaut pour la visite en cours.
-    }
-  }, [lang]);
-
-  /**
-   * Traduit une valeur de contenu : { fr, en } renvoie le texte de la langue
-   * active, toute autre valeur (texte commun aux deux langues) est renvoyée telle quelle.
-   */
-  const t = useCallback(
-    (value) => {
-      if (value && typeof value === 'object' && 'fr' in value) {
-        return value[lang] ?? value.fr;
-      }
-      return value;
-    },
-    [lang],
-  );
-
-  const value = useMemo(() => ({ lang, toggleLang, t }), [lang, toggleLang, t]);
+  const t = useCallback((value) => translate(value, lang), [lang]);
+  const value = useMemo(() => ({ lang, t }), [lang, t]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+}
+
+/** Retient la langue choisie : l'accueil y renvoie à la prochaine visite. */
+export function rememberLang(lang) {
+  try {
+    localStorage.setItem('lang', lang);
+  } catch {
+    // Stockage indisponible : le choix vaut pour la visite en cours.
+  }
 }
 
 export function useLanguage() {

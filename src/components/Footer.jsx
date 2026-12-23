@@ -1,4 +1,4 @@
-import { site, ui } from '../content/site.js';
+import { projectsSection, site, ui } from '../content/site.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import Logo from './Logo.jsx';
 import { ArrowUpIcon } from './icons.jsx';
@@ -12,7 +12,6 @@ function scrollToTop() {
 
 export default function Footer() {
   const { t } = useLanguage();
-  const year = new Date().getFullYear();
 
   return (
     <footer className="site-footer">
@@ -20,10 +19,16 @@ export default function Footer() {
         <div className="flex items-center gap-3">
           <Logo size={30} />
           <p className="font-mono text-sm">
-            © {year} {site.name}
+            © {site.name}
           </p>
         </div>
-        <p className="text-muted text-sm sm:ml-6">{t(ui.builtWith)}</p>
+        <p className="text-muted text-sm sm:ml-6">
+          {t(ui.builtWith)}{' '}
+          <a className="link" href={site.source} target="_blank" rel="noreferrer noopener">
+            {t(ui.sourceCode)}
+            <span className="sr-only"> {t(projectsSection.externalHint)}</span>
+          </a>
+        </p>
         {/* Un bouton plutôt qu'une ancre : « #accueil » mènerait désormais à la page d'accueil. */}
         <button
           type="button"

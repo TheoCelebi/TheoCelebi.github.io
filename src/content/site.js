@@ -10,8 +10,8 @@ export const site = {
   github: 'https://github.com/TheoCelebi',
   // Chemin du CV dans public/. Avec null, les boutons de téléchargement ne s'affichent pas.
   cvUrl: '/cv-theo-celebi.pdf',
+  source: 'https://github.com/TheoCelebi/TheoCelebi.github.io',
 };
-
 
 export const ui = {
   skipLink: { fr: 'Aller au contenu', en: 'Skip to content' },
@@ -28,6 +28,7 @@ export const ui = {
     fr: 'Conçu et développé avec React, Vite et Tailwind CSS.',
     en: 'Designed and built with React, Vite and Tailwind CSS.',
   },
+  sourceCode: { fr: 'Code source', en: 'Source code' },
   meta: {
     title: {
       fr: 'Théo Celebi — Développeur fullstack',
@@ -52,7 +53,7 @@ export const hero = {
     en: "Bachelor's student in Computer Science and Cybersecurity at ESILV.",
   },
   ctaProjects: { fr: 'Voir les projets', en: 'See the projects' },
-  ctaCv: { fr: 'Télécharger le CV', en: 'Download my résumé' },
+  ctaCv: { fr: 'Télécharger le CV', en: 'Download résumé' },
   ctaContact: { fr: 'Me contacter', en: 'Get in touch' },
   sfx: { fr: 'CLAC !', en: 'CLACK!' },
 };
@@ -114,6 +115,13 @@ export const projectsSection = {
   problem: { fr: 'Problème', en: 'Problem' },
   cause: { fr: 'Cause', en: 'Cause' },
   solution: { fr: 'Solution', en: 'Solution' },
+  brief: { fr: 'En bref', en: 'In short' },
+  need: { fr: 'Le besoin', en: 'The need' },
+  done: { fr: "Ce que j'ai fait", en: 'What I did' },
+  result: { fr: 'Le résultat', en: 'The result' },
+  filterLabel: { fr: 'Filtrer par technologie', en: 'Filter by technology' },
+  filterAll: { fr: 'Tous', en: 'All' },
+  filterStatus: { fr: '{n} réalisation{s} avec {tech}.', en: '{n} item{s} built with {tech}.' },
   readMore: { fr: 'Lire la fiche', en: 'Read the details' },
   featured: { fr: 'Projet phare', en: 'Featured project' },
   wip: { fr: 'En cours', en: 'In progress' },
@@ -134,16 +142,19 @@ export const labSection = {
 export const skillsSection = {
   eyebrow: 'cat competences.json',
   title: { fr: 'Compétences', en: 'Skills' },
+  intro: {
+    fr: 'Une compétence soulignée mène aux projets qui la mettent en œuvre. Le chiffre indique combien.',
+    en: 'An underlined skill leads to the projects that use it. The number says how many.',
+  },
+  usedIn: { fr: '{n} projet{s}', en: '{n} project{s}' },
 };
 
 export const journeySection = {
   eyebrow: 'git log --oneline',
   title: { fr: 'Parcours', en: 'Background' },
   educationTitle: { fr: 'Formation', en: 'Education' },
-  experienceTitle: { fr: 'Expériences', en: 'Experience' },
-  projectBadge: { fr: 'Projet', en: 'Project' },
-  jobBadge: { fr: 'Emploi', en: 'Job' },
-  projectLink: { fr: 'Voir la fiche', en: 'See the details' },
+  experienceTitle: { fr: 'Emplois', en: 'Work experience' },
+  projectsTitle: { fr: 'Projets', en: 'Projects' },
   cvText: {
     fr: 'Le détail tient sur une page.',
     en: 'The details fit on one page.',

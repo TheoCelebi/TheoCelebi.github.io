@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react';
 import { pages } from '../content/navigation.js';
 import { ui } from '../content/site.js';
-import { useLanguage } from '../context/LanguageContext.jsx';
+import { rememberLang, useLanguage } from '../context/LanguageContext.jsx';
 import { useTheme } from '../context/ThemeContext.jsx';
-import { pageHref } from '../hooks/useRoute.js';
+import { pageHref, routeHref } from '../hooks/useRoute.js';
 import Logo from './Logo.jsx';
 import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from './icons.jsx';
 
 // activePage : clé de la page affichée (une fiche projet donne « projets »), ou null pour la page 404.
-export default function Header({ activePage }) {
-  const { lang, toggleLang, t } = useLanguage();
+export default function Header({ route, activePage }) {
+  const { lang, t } = useLanguage();
+  const otherLang = lang === 'fr' ? 'en' : 'fr';
   const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -36,7 +37,7 @@ export default function Header({ activePage }) {
     <li key={page.key}>
       <a
         className="nav-link"
-        href={pageHref(page.key)}
+        href={pageHref(page.key, lang)}
         aria-current={activePage === page.key ? 'page' : undefined}
         onClick={() => setMenuOpen(false)}
       >
@@ -49,7 +50,7 @@ export default function Header({ activePage }) {
     <header className="site-header sticky top-0 z-50 bg-paper">
       <div className="container-page flex h-16 items-center gap-3">
         <a
-          href={pageHref('accueil')}
+          href={pageHref('accueil', lang)}
           aria-current={activePage === 'accueil' ? 'page' : undefined}
           className="flex items-center gap-3 text-ink no-underline"
           aria-label={`theo.celebi — ${t(ui.home)}`}
@@ -65,9 +66,14 @@ export default function Header({ activePage }) {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 md:ml-4">
-          <button type="button" className="icon-btn" onClick={toggleLang}>
+          <a
+            className="icon-btn"
+            href={routeHref(route, otherLang)}
+            hrefLang={otherLang}
+            onClick={() => rememberLang(otherLang)}
+          >
             {/* Le nom accessible reprend le texte visible « FR / EN », précédé de l'action. */}
-            <span className="sr-only" lang={lang === 'fr' ? 'en' : 'fr'}>
+            <span className="sr-only" lang={otherLang}>
               {t(ui.switchLang)} :{' '}
             </span>
             <span className="flex items-center gap-1">
@@ -75,7 +81,7 @@ export default function Header({ activePage }) {
               <span className="lang-off">/</span>
               <span className={lang === 'en' ? 'lang-on' : 'lang-off'}>EN</span>
             </span>
-          </button>
+          </a>
 
           <button
             type="button"

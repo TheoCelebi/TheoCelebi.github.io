@@ -19,7 +19,7 @@ function pickFeatured(list, count) {
 }
 
 function FeaturedProjects() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const selection = pickFeatured(projects, FEATURED_COUNT);
 
   return (
@@ -35,7 +35,7 @@ function FeaturedProjects() {
         <ProjectGrid list={selection} headingLevel={3} />
 
         <Reveal className="mt-10">
-          <a className="btn btn-primary" href={pageHref('projets')}>
+          <a className="btn btn-primary" href={pageHref('projets', lang)}>
             {t(navigation.allProjects)}
             <span className="font-mono text-sm">({projects.length})</span>
             <ArrowRightIcon size={18} />
@@ -47,7 +47,7 @@ function FeaturedProjects() {
 }
 
 function Explore() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const others = pages.filter((page) => page.key !== 'projets');
 
   return (
@@ -59,7 +59,7 @@ function Explore() {
           {others.map((page, index) => (
             <Reveal as="li" key={page.key} delay={index * 80} className="panel panel-interactive flex flex-col p-5">
               <h3 className="display text-3xl">
-                <a className="stretched-link no-underline" href={pageHref(page.key)}>
+                <a className="stretched-link no-underline" href={pageHref(page.key, lang)}>
                   {t(page.label)}
                 </a>
               </h3>

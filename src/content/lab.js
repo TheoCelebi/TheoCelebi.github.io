@@ -13,7 +13,7 @@ export const lab = [
       fr: 'Recherche de chemin dans un labyrinthe : DFS, BFS, UCS, Greedy et A*, avec comparaison des heuristiques.',
       en: 'Pathfinding in a maze: DFS, BFS, UCS, Greedy and A*, with a comparison of heuristics.',
     },
-    tags: ['Python', 'Jupyter'],
+    tags: ['Python', 'Jupyter', { fr: 'Recherche de chemin', en: 'Pathfinding' }],
   },
   {
     id: 'theorie-des-graphes',
@@ -23,7 +23,7 @@ export const lab = [
       fr: "Composantes connexes d'un graphe, et résolution d'un labyrinthe par parcours en largeur sur une matrice d'adjacence.",
       en: 'Connected components of a graph, and solving a maze with breadth-first search over an adjacency matrix.',
     },
-    tags: ['C++'],
+    tags: ['C++', { fr: 'Graphes', en: 'Graphs' }],
   },
   {
     id: 'reverse-engineering',

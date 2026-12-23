@@ -26,8 +26,18 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://theocelebi.github.io/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <noscript>
+      <style>
+        /* Sans JavaScript, rien ne déclenche les apparitions : tout est affiché d'emblée. */
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
     <script>
-      // Applique le thème et la langue avant le premier affichage pour éviter tout flash.
+      // Applique le thème avant le premier affichage pour éviter tout flash.
       (function () {
         var root = document.documentElement;
         try {
@@ -37,11 +47,10 @@
           }
           root.dataset.theme = theme;
 
-          var lang = localStorage.getItem('lang');
-          if (lang !== 'fr' && lang !== 'en') {
-            lang = (navigator.language || 'fr').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
+          // L'accueil renvoie à l'anglais seulement si le visiteur l'a déjà choisi.
+          if (location.pathname === '/' && !location.hash && localStorage.getItem('lang') === 'en') {
+            location.replace('/en/');
           }
-          root.lang = lang;
         } catch (error) {
           root.dataset.theme = 'light';
         }
@@ -50,12 +59,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <noscript>
-      <p style="padding: 2rem; font-family: system-ui, sans-serif">
-        Théo Celebi, développeur fullstack. Ce site a besoin de JavaScript pour s'afficher.
-        Contact : theo.celebi@gmail.com
-      </p>
-    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

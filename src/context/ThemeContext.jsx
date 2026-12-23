@@ -21,13 +21,19 @@ function readInitialTheme() {
 }
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(readInitialTheme);
+  // Vide au premier rendu : le HTML généré à la compilation ne connaît pas le thème du visiteur.
+  const [current, setTheme] = useState(null);
+  const theme = current ?? 'light';
+
+  useLayoutEffect(() => setTheme(readInitialTheme()), []);
 
   // useLayoutEffect : l'attribut est en place avant les effets qui lisent les couleurs du thème.
   useLayoutEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme]);
-  }, [theme]);
+    if (current) {
+      document.documentElement.dataset.theme = current;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[current]);
+    }
+  }, [current]);
 
   // Tant que le visiteur n'a pas choisi de thème, le site suit le réglage du système.
   useEffect(() => {
