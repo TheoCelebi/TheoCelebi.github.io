@@ -143,9 +143,21 @@ export const skillsSection = {
   eyebrow: 'cat competences.json',
   title: { fr: 'Compétences', en: 'Skills' },
   intro: {
-    fr: 'Une compétence soulignée mène aux projets qui la mettent en œuvre. Le chiffre indique combien.',
-    en: 'An underlined skill leads to the projects that use it. The number says how many.',
+    fr: "Une application en coupe, de ce qu'on voit à ce qui la fait tourner.",
+    en: 'A cross-section of an application, from what you see to what makes it run.',
   },
+  pick: {
+    fr: 'Choisis un projet : les technologies de sa fiche s’allument.',
+    en: 'Pick a project: the technologies on its page light up.',
+  },
+  legend: {
+    fr: "Un carré par projet ou travail de cours. Un nom souligné mène aux projets qui l'utilisent.",
+    en: 'One square per project or coursework. An underlined name leads to the projects that use it.',
+  },
+  lit: { fr: '{title} : {n} technologie{s} dans cette coupe.', en: '{title}: {n} skill{s} in this cross-section.' },
+  openProject: { fr: 'Lire la fiche', en: 'Read the details' },
+  languages: { fr: 'Langages', en: 'Languages' },
+  tools: { fr: 'Outils', en: 'Tools' },
   usedIn: { fr: '{n} projet{s}', en: '{n} project{s}' },
 };
 

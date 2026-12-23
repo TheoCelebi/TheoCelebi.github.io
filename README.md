@@ -102,7 +102,7 @@ Tous les textes sont dans `src/content/`. Un texte bilingue s'écrit `{ fr: '…
 
 - `projects.js` : les projets et leurs fiches (`start` les place sur la frise du parcours, `school` les rattache à la formation) ;
 - `lab.js` : le bloc « Labo » ;
-- `skills.js` : les compétences ;
+- `skills.js` : les compétences, rangées en couches de l'écran à la machine ;
 - `techs.js` : le lien entre une compétence et les technologies des projets ;
 - `journey.js` : la formation, les expériences et les lignes de la frise ;
 - `site.js` : l'accueil, la section À propos, le contact et les libellés de l'interface ;

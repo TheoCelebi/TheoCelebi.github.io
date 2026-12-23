@@ -1,21 +1,39 @@
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
+import { projects } from '../content/projects.js';
 import { skillsSection } from '../content/site.js';
-import { skills } from '../content/skills.js';
-import { countTech } from '../content/techs.js';
+import { extras, layers } from '../content/skills.js';
+import { countTech, usesTech } from '../content/techs.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
-import { technoHref } from '../hooks/useRoute.js';
+import { projectHref, technoHref } from '../hooks/useRoute.js';
 import Reveal from './Reveal.jsx';
 import SectionHeading, { HeadingLevelContext } from './SectionHeading.jsx';
+import { ArrowRightIcon } from './icons.jsx';
 
-/** Une compétence ; elle devient un lien quand au moins un projet la met en œuvre. */
-function Skill({ item }) {
+/** Nom à chercher dans la pile des projets. */
+const techOf = (item) => item.tech ?? (typeof item === 'string' ? item : item.fr);
+
+const isUsed = (project, item) => usesTech(project, techOf(item));
+
+// Technologies de la coupe, sans doublon : « SQL » et « PostgreSQL » n'en font qu'une.
+const LAYER_TECHS = [...new Set(layers.flatMap((layer) => [...layer.languages, ...layer.tools]).map(techOf))];
+
+/**
+ * Une compétence, suivie d'un carré par projet qui l'utilise ; elle mène alors à ces projets.
+ * Quand un projet est choisi, `lit` vaut vrai (il l'utilise) ou faux (il ne l'utilise pas).
+ */
+function Skill({ item, lit, large = false }) {
   const { t, lang } = useLanguage();
   const label = t(item.label ?? item);
-  const tech = item.tech ?? (typeof item === 'string' ? item : item.fr);
-  const count = countTech(tech);
+  const count = countTech(techOf(item));
+  const className = `skill ${large ? 'skill-large' : ''}`;
+  const state = lit === undefined ? undefined : lit ? 'on' : 'off';
 
   if (count === 0) {
-    return <span className="tag text-[0.8125rem]">{label}</span>;
+    return (
+      <span className={className} data-state={state}>
+        <span className="skill-name">{label}</span>
+      </span>
+    );
   }
 
   const usedIn = t(skillsSection.usedIn)
@@ -23,19 +41,84 @@ function Skill({ item }) {
     .replace('{s}', count > 1 ? 's' : '');
 
   return (
-    <a className="tag tag-link text-[0.8125rem]" href={technoHref(tech, lang)}>
-      {label}
-      <span className="tag-count" aria-hidden="true">
-        {count}
+    <a className={className} data-state={state} href={technoHref(techOf(item), lang)}>
+      <span className="skill-name">{label}</span>
+      <span className="skill-count" aria-hidden="true">
+        {Array.from({ length: count }, (_, index) => (
+          <i key={index} />
+        ))}
       </span>
       <span className="sr-only">({usedIn})</span>
     </a>
   );
 }
 
+function SkillList({ items, project, large, label }) {
+  if (items.length === 0) {
+    return null;
+  }
+  return (
+    <ul className={large ? 'skill-list skill-list-large' : 'skill-list'} aria-label={label}>
+      {items.map((item) => (
+        <li key={JSON.stringify(item)}>
+          <Skill item={item} large={large} lit={project ? isUsed(project, item) : undefined} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Choix d'un projet : ses technologies s'allument dans la coupe. */
+function ProjectPicker({ project, onPick }) {
+  const { t, lang } = useLanguage();
+  const lit = project ? LAYER_TECHS.filter((tech) => usesTech(project, tech)).length : 0;
+
+  return (
+    <div className="picker" role="group" aria-labelledby="choix-projet">
+      <p id="choix-projet" className="font-medium">
+        {t(skillsSection.pick)}
+      </p>
+      <ul className="project-tabs mt-3">
+        {projects.map((item) => (
+          <li key={item.slug}>
+            <button
+              type="button"
+              className="tag tag-filter picker-btn"
+              aria-pressed={item === project}
+              onClick={() => onPick(item === project ? null : item)}
+            >
+              {t(item.title)}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="picker-result">
+        <p className={project ? 'invisible' : undefined}>{t(skillsSection.legend)}</p>
+        <div className="picker-lit">
+          <p role="status">
+            {project
+              ? t(skillsSection.lit)
+                  .replace('{title}', t(project.title))
+                  .replace('{n}', String(lit))
+                  .replace('{s}', lit > 1 ? 's' : '')
+              : null}
+          </p>
+          {project ? (
+            <a className="link inline-flex items-center gap-2" href={projectHref(project.slug, lang)}>
+              {t(skillsSection.openProject)}
+              <ArrowRightIcon size={16} />
+            </a>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Skills() {
   const { t } = useLanguage();
-  const GroupHeading = `h${useContext(HeadingLevelContext) + 1}`;
+  const [project, setProject] = useState(null);
+  const Heading = `h${useContext(HeadingLevelContext) + 1}`;
 
   return (
     <section id="competences" aria-labelledby="titre-competences" className="section">
@@ -47,25 +130,39 @@ export default function Skills() {
           intro={t(skillsSection.intro)}
         />
 
-        {/* Colonnes « en maçonnerie » : chaque groupe garde sa hauteur naturelle. */}
-        <div className="gap-7 sm:columns-2 lg:columns-3 3xl:columns-4">
-          {skills.map((group, index) => (
-            <Reveal key={group.dir} delay={(index % 3) * 80} className="panel mb-7 break-inside-avoid p-5">
-              <p className="eyebrow mb-2">
-                <span aria-hidden="true">$ ls </span>
-                {group.dir}/
-              </p>
-              <GroupHeading className="text-xl font-bold">{t(group.title)}</GroupHeading>
-              <ul className="mt-4 flex flex-wrap items-center gap-2">
-                {group.items.map((item, itemIndex) => (
-                  <li key={itemIndex} className="flex">
-                    <Skill item={item} />
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+        <ProjectPicker project={project} onPick={setProject} />
+
+        <div className="layers">
+          {layers.map((layer) => (
+            <section
+              key={layer.id}
+              className="layer"
+              data-layer={layer.id}
+              aria-labelledby={`couche-${layer.id}`}
+            >
+              <div className="layer-tone" aria-hidden="true" />
+              <div className="layer-head">
+                <Heading id={`couche-${layer.id}`} className="layer-title">
+                  {t(layer.title)}
+                </Heading>
+                <p className="mt-2 text-muted">{t(layer.text)}</p>
+              </div>
+              <div className="layer-skills">
+                <SkillList items={layer.languages} project={project} large label={t(skillsSection.languages)} />
+                <SkillList items={layer.tools} project={project} label={t(skillsSection.tools)} />
+              </div>
+            </section>
           ))}
         </div>
+
+        <Reveal className="extras">
+          {extras.map((group) => (
+            <div key={group.id}>
+              <Heading className="text-xl font-bold">{t(group.title)}</Heading>
+              <SkillList items={group.items} project={null} />
+            </div>
+          ))}
+        </Reveal>
       </div>
     </section>
   );

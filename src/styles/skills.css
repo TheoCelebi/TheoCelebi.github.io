@@ -1,0 +1,270 @@
+/*
+ * Page Compétences : une coupe en cinq couches, de l'écran à la machine.
+ * La trame de points à gauche s'assombrit à mesure que l'on descend, jusqu'à l'aplat noir.
+ */
+@layer components {
+  /* ---------- Choix d'un projet ---------- */
+
+  .picker {
+    margin-bottom: 2rem;
+  }
+
+  .picker-btn {
+    display: inline-flex;
+    align-items: center;
+    color: var(--ink);
+    white-space: nowrap;
+    cursor: var(--cursor-pointer, pointer);
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .picker-btn:hover {
+    background-color: var(--soft);
+  }
+
+  .picker-btn[aria-pressed='true'] {
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .picker .project-tabs {
+    gap: 0.5rem;
+  }
+
+  /* Les deux textes partagent la même case : la coupe ne bouge pas quand on choisit un projet. */
+  .picker-result {
+    display: grid;
+    align-items: start;
+    min-height: 5.25rem;
+    margin-top: 1.25rem;
+  }
+
+  .picker-result > * {
+    grid-area: 1 / 1;
+  }
+
+  .picker-lit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .picker-result {
+      min-height: 3.5rem;
+    }
+  }
+
+  /* ---------- Couches ---------- */
+
+  .layers {
+    border: var(--border-w) solid var(--line);
+    background-color: var(--surface);
+    box-shadow: var(--panel-shadow);
+  }
+
+  .layer {
+    --tone-w: 1.25rem;
+    display: grid;
+    grid-template-columns: var(--tone-w) minmax(0, 1fr);
+  }
+
+  .layer + .layer {
+    border-top: var(--border-w) solid var(--line);
+  }
+
+  .layer-tone {
+    grid-row: 1 / span 2;
+    border-right: var(--border-w) solid var(--line);
+    background-image: radial-gradient(circle, var(--ink) var(--dot), transparent calc(var(--dot) + 0.6px));
+    background-position: center top;
+    background-size: 10px 10px;
+  }
+
+  [data-layer='ecran'] > .layer-tone {
+    --dot: 0.7px;
+  }
+
+  [data-layer='serveur'] > .layer-tone {
+    --dot: 1.9px;
+  }
+
+  [data-layer='donnees'] > .layer-tone {
+    --dot: 3.2px;
+  }
+
+  [data-layer='mise-en-ligne'] > .layer-tone {
+    --dot: 4.6px;
+  }
+
+  [data-layer='machine'] > .layer-tone {
+    background: var(--ink);
+  }
+
+  .layer-head {
+    padding: 1.25rem 1.25rem 0;
+  }
+
+  .layer-title {
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .layer-skills {
+    display: grid;
+    gap: 1.1rem;
+    align-content: center;
+    padding: 1.1rem 1.25rem 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .layer {
+      --tone-w: 3.5rem;
+    }
+
+    .layer-head,
+    .layer-skills {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .layer {
+      --tone-w: 5rem;
+      grid-template-columns: var(--tone-w) minmax(0, 2fr) minmax(0, 5fr);
+    }
+
+    .layer-tone {
+      grid-row: auto;
+    }
+
+    .layer-head {
+      padding-block: 1.75rem;
+    }
+
+    .layer-skills {
+      padding-block: 1.75rem;
+    }
+  }
+
+  /* ---------- Compétences ---------- */
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.75rem;
+  }
+
+  .skill-list-large {
+    gap: 0.35rem 2.25rem;
+  }
+
+  .skill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .skill-name {
+    padding-inline: 0.2em;
+    margin-inline: -0.2em;
+    font-weight: 500;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .skill-large .skill-name {
+    font-family: var(--display);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+
+  a.skill .skill-name {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  a.skill:hover .skill-name,
+  .skill[data-state='on'] .skill-name {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    text-decoration-color: transparent;
+  }
+
+  .skill-count {
+    display: inline-flex;
+    gap: 3px;
+  }
+
+  .skill-count > i {
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--ink);
+    background-color: var(--ink);
+  }
+
+  /* Projet choisi : ce qu'il n'utilise pas passe au second plan, sans devenir illisible. */
+  .skill[data-state='off'] {
+    color: var(--muted);
+  }
+
+  .skill[data-state='off'] .skill-name {
+    text-decoration-color: transparent;
+  }
+
+  .skill[data-state='off'] .skill-count > i {
+    border-color: var(--muted);
+    background-color: transparent;
+  }
+
+  /* ---------- Le reste ---------- */
+
+  .extras {
+    display: grid;
+    gap: 2rem 3rem;
+    margin-top: 3.5rem;
+  }
+
+  .extras .skill-list {
+    flex-direction: column;
+    gap: 0.1rem;
+    margin-top: 0.6rem;
+  }
+
+  /* Un nom long passe à la ligne : le carré suit le dernier mot. */
+  .extras .skill {
+    display: inline-block;
+    padding-block: 0.125rem;
+  }
+
+  .extras .skill-count {
+    margin-left: 0.6rem;
+  }
+
+  @media (min-width: 640px) {
+    .extras {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .extras {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}

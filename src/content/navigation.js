@@ -43,8 +43,8 @@ export const pages = [
       en: 'The languages, frameworks and tools Théo Celebi works with, from front-end to low level.',
     },
     teaser: {
-      fr: 'Langages, frameworks et outils, du front au bas niveau.',
-      en: 'Languages, frameworks and tools, from front-end to low level.',
+      fr: 'Langages, frameworks et outils, de l’écran à la machine.',
+      en: 'Languages, frameworks and tools, from the screen to the machine.',
     },
   },
   {
