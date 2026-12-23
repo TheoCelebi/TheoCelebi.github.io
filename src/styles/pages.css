@@ -138,31 +138,11 @@
 @layer components {
   /* ---------- Captures d'écran ---------- */
 
-  /* Bandeau en haut d'une carte : la capture va d'un bord à l'autre de la case. */
-  .card-cover {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top;
-    border: var(--border-w) solid var(--line);
-  }
-
-  /* Sur téléphone, la liste des projets reste courte : image plus basse, trois technologies. */
+  /* Sur téléphone, la liste des projets reste courte : trois technologies par carte. */
   @media (max-width: 767px) {
-    .card-cover {
-      aspect-ratio: 2 / 1;
-    }
-
     .card-tags > li:nth-child(n + 4) {
       display: none;
     }
-  }
-
-  /* Une carte seule sur sa ligne garde une image de taille raisonnable. */
-  .card-visual {
-    max-width: 34rem;
   }
 
   .shots {

@@ -109,7 +109,11 @@ Tous les textes sont dans `src/content/`. Un texte bilingue s'écrit `{ fr: '…
 - `shots.js` : les captures d'écran et les courtes démos des projets ;
 - `navigation.js` : la liste des pages et les libellés de navigation.
 
-Un projet sans capture d'écran peut être illustré par un schéma, dessiné dans
+La façade animée d'une carte est un dessin SVG de `src/components/scenes/` : un fichier par
+projet, déclaré dans `Scene.jsx`, et ses images clés dans `src/styles/scenes.css`. Sans
+animation, on voit le dessin de base, qui est aussi la dernière image de la boucle.
+
+Dans une fiche, un projet sans capture d'écran peut être illustré par un schéma, dessiné dans
 `src/components/Diagrams.jsx`. Son image de partage est `public/partage/<identifiant>.jpg`
 (1200 × 630) ; sans ce fichier, l'image d'aperçu du site est utilisée.
 
@@ -121,7 +125,9 @@ téléchargement disparaissent de l'accueil et de la section Parcours.
 
 - Navigation complète au clavier, lien d'évitement et focus visible.
 - Contrastes conformes au niveau AA dans les deux thèmes.
-- Animations désactivées pour les visiteurs qui ont réglé `prefers-reduced-motion`.
+- Animations désactivées pour les visiteurs qui ont réglé `prefers-reduced-motion`, et bouton
+  pour les arrêter au-dessus des projets.
+- Les façades animées ne tournent que lorsqu'elles sont à l'écran.
 - Images en WebP avec plusieurs tailles, polices auto-hébergées.
 
 Scores Lighthouse mesurés sur la version de production, en local :

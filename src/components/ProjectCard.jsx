@@ -1,9 +1,8 @@
-import { shots } from '../content/shots.js';
 import { projectsSection } from '../content/site.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { projectHref } from '../hooks/useRoute.js';
-import Diagram from './Diagrams.jsx';
 import Reveal from './Reveal.jsx';
+import Scene from './scenes/Scene.jsx';
 import { ArrowRightIcon } from './icons.jsx';
 
 export function ProjectBadges({ project, featured = false }) {
@@ -35,29 +34,10 @@ export function Facts({ facts, className = '' }) {
   );
 }
 
-function CardCover({ cover, className = '' }) {
-  if (cover.diagram) {
-    return <Diagram name={cover.diagram} className={className} />;
-  }
-
-  return (
-    <img
-      className={`card-cover ${className}`}
-      src={cover.src}
-      width={cover.width}
-      height={cover.height}
-      loading="lazy"
-      decoding="async"
-      alt=""
-    />
-  );
-}
-
 export default function ProjectCard({ project, featured = false, delay = 0, className = '', headingLevel = 3 }) {
   const { t, lang } = useLanguage();
   // Niveau du titre de carte : h3 sous une section, h2 directement sous le titre de page.
   const Title = `h${headingLevel}`;
-  const cover = shots[project.slug]?.cover;
   const titleId = `carte-${project.slug}`;
   const visibleStack = project.stack.slice(0, featured ? 9 : 5);
   const hiddenCount = project.stack.length - visibleStack.length;
@@ -69,7 +49,7 @@ export default function ProjectCard({ project, featured = false, delay = 0, clas
       aria-labelledby={titleId}
       className={`panel panel-interactive @container flex flex-col p-5 md:p-8 ${className}`}
     >
-      {/* Une carte large (≥ 42rem) place son image à côté du texte plutôt qu'au-dessus. */}
+      {/* Une carte large (≥ 42rem) place sa façade à côté du texte plutôt qu'au-dessus. */}
       <div
         className={
           featured
@@ -77,8 +57,7 @@ export default function ProjectCard({ project, featured = false, delay = 0, clas
             : 'flex grow flex-col @2xl:grid @2xl:grid-cols-2 @2xl:gap-8'
         }
       >
-        {/* Décorative : le titre et l'accroche de la carte disent déjà de quoi il s'agit. */}
-        {cover && !featured ? <CardCover cover={cover} className="card-visual mb-6 @2xl:mb-0" /> : null}
+        {featured ? null : <Scene slug={project.slug} className="mb-6 self-start @2xl:mb-0" />}
 
         <div className="flex grow flex-col">
           <ProjectBadges project={project} featured={featured} />
@@ -114,7 +93,7 @@ export default function ProjectCard({ project, featured = false, delay = 0, clas
 
         {featured ? (
           <div className="flex flex-col justify-center gap-8">
-            {cover ? <CardCover cover={cover} /> : null}
+            <Scene slug={project.slug} />
             <Facts facts={project.facts} className="max-md:hidden" />
           </div>
         ) : null}

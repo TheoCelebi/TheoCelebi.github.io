@@ -1,0 +1,653 @@
+/*
+ * Façades animées des projets (components/scenes).
+ * Chaque élément animé porte data-a ; --a donne ses images clés, --d sa durée, --w son
+ * décalage et --e sa courbe. Une boucle commence et finit sur le dessin de base : les images
+ * clés sans 0 % ni 100 % repartent donc du style de l'élément, sans saut.
+ * Seuls transform, opacity et le tracé des traits bougent.
+ */
+@layer components {
+  .scene {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--border-w) solid var(--line);
+    background-color: var(--surface);
+    overflow: hidden;
+  }
+
+  .scene [data-a] {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* data-play est posé quand la façade entre à l'écran, puis passe à « off » quand elle en sort. */
+  .scene[data-play] [data-a] {
+    animation: var(--a) var(--d) var(--e, ease-in-out) var(--w, 0s) infinite;
+  }
+
+  .scene[data-play='off'] [data-a] {
+    animation-play-state: paused;
+  }
+
+  /* Bouton « Arrêter les animations » : tout ce qui bouge en boucle revient à son image fixe. */
+  :root[data-motion='off'] :is(.scene [data-a], .speed-lines, .cursor) {
+    animation: none;
+  }
+
+  .motion-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .motion-toggle span {
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .motion-toggle:hover {
+    color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scene[data-play] [data-a] {
+      animation: none;
+    }
+
+    .motion-toggle {
+      display: none;
+    }
+  }
+}
+
+/* ---------- Communes ---------- */
+
+@keyframes scene-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scene-bars {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes scene-travel {
+  0% { opacity: 0; transform: none; }
+  15%, 80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)); }
+}
+
+/* ---------- Blind Reck ---------- */
+
+@keyframes reck-timer {
+  9% { transform: scaleX(0); }
+  12% { transform: scaleX(1); }
+  62% { transform: scaleX(0); }
+}
+
+@keyframes reck-vote-1 {
+  8% { opacity: 1; transform: none; }
+  9%, 24% { opacity: 0; transform: translate(var(--x), var(--y)); }
+  25% { opacity: 1; transform: translate(var(--x), var(--y)); }
+  31% { opacity: 1; transform: none; }
+}
+
+@keyframes reck-vote-2 {
+  8% { opacity: 1; transform: none; }
+  9%, 36% { opacity: 0; transform: translate(var(--x), var(--y)); }
+  37% { opacity: 1; transform: translate(var(--x), var(--y)); }
+  43% { opacity: 1; transform: none; }
+}
+
+@keyframes reck-vote-3 {
+  8% { opacity: 1; transform: none; }
+  9%, 48% { opacity: 0; transform: translate(var(--x), var(--y)); }
+  49% { opacity: 1; transform: translate(var(--x), var(--y)); }
+  55% { opacity: 1; transform: none; }
+}
+
+@keyframes reck-reveal {
+  8% { opacity: 1; }
+  9%, 65% { opacity: 0; }
+  66% { opacity: 1; }
+}
+
+@keyframes reck-stamp {
+  8% { opacity: 1; transform: none; }
+  10%, 65% { opacity: 0; transform: scale(1.7); }
+  68% { opacity: 1; transform: scale(0.93); }
+  71% { opacity: 1; transform: none; }
+}
+
+/* ---------- Sourcé ---------- */
+
+@keyframes source-article-1 {
+  8% { opacity: 1; transform: none; }
+  9%, 12% { opacity: 0; transform: translateX(-60px); }
+  17% { opacity: 1; transform: none; }
+}
+
+@keyframes source-article-2 {
+  8% { opacity: 1; transform: none; }
+  9%, 16% { opacity: 0; transform: translateX(-60px); }
+  21% { opacity: 1; transform: none; }
+}
+
+@keyframes source-article-3 {
+  8% { opacity: 1; transform: none; }
+  9%, 20% { opacity: 0; transform: translateX(-60px); }
+  25% { opacity: 1; transform: none; }
+}
+
+@keyframes source-text-1 {
+  8% { transform: none; }
+  9%, 26% { transform: scaleX(0); }
+  32% { transform: none; }
+}
+
+@keyframes source-ref-1 {
+  8% { transform: none; }
+  9%, 33% { transform: scale(0); }
+  36% { transform: scale(1.2); }
+  38% { transform: none; }
+}
+
+@keyframes source-link-1 {
+  8% { stroke-dashoffset: 0; }
+  9%, 36% { stroke-dashoffset: 1; }
+  42% { stroke-dashoffset: 0; }
+}
+
+@keyframes source-text-2 {
+  8% { transform: none; }
+  9%, 42% { transform: scaleX(0); }
+  48% { transform: none; }
+}
+
+@keyframes source-ref-2 {
+  8% { transform: none; }
+  9%, 49% { transform: scale(0); }
+  52% { transform: scale(1.2); }
+  54% { transform: none; }
+}
+
+@keyframes source-link-2 {
+  8% { stroke-dashoffset: 0; }
+  9%, 52% { stroke-dashoffset: 1; }
+  58% { stroke-dashoffset: 0; }
+}
+
+@keyframes source-unsourced {
+  59% { opacity: 0; transform: none; }
+  61%, 74% { opacity: 1; transform: none; }
+  78% { opacity: 0; transform: translateX(50px); }
+}
+
+@keyframes source-strike {
+  1%, 65% { stroke-dashoffset: 1; }
+  70% { stroke-dashoffset: 0; }
+}
+
+@keyframes source-stamp {
+  8% { opacity: 1; transform: none; }
+  9%, 81% { opacity: 0; transform: scale(1.7); }
+  84% { opacity: 1; transform: scale(0.93); }
+  87% { opacity: 1; transform: none; }
+}
+
+/* ---------- Gestion de courses et cuisine ---------- */
+
+@keyframes courses-recipe-1 {
+  8% { opacity: 1; transform: none; }
+  9%, 11% { opacity: 0; transform: translateX(-60px); }
+  16% { opacity: 1; transform: none; }
+}
+
+@keyframes courses-recipe-2 {
+  8% { opacity: 1; transform: none; }
+  9%, 36% { opacity: 0; transform: translateX(-60px); }
+  41% { opacity: 1; transform: none; }
+}
+
+@keyframes courses-row-1 {
+  8% { opacity: 1; transform: none; }
+  9%, 17% { opacity: 0; transform: translateX(-70px); }
+  21% { opacity: 1; transform: none; }
+}
+
+@keyframes courses-row-2 {
+  8% { opacity: 1; transform: none; }
+  9%, 20% { opacity: 0; transform: translateX(-70px); }
+  24% { opacity: 1; transform: none; }
+}
+
+@keyframes courses-row-3 {
+  8% { opacity: 1; transform: none; }
+  9%, 23% { opacity: 0; transform: translateX(-70px); }
+  27% { opacity: 1; transform: none; }
+}
+
+@keyframes courses-row-4 {
+  8% { opacity: 1; transform: none; }
+  9%, 42% { opacity: 0; transform: translateX(-70px); }
+  46% { opacity: 1; transform: none; }
+}
+
+@keyframes courses-row-5 {
+  8% { opacity: 1; transform: none; }
+  9%, 45% { opacity: 0; transform: translateX(-70px); }
+  49% { opacity: 1; transform: none; }
+}
+
+@keyframes courses-before {
+  9% { opacity: 0; }
+  10%, 52% { opacity: 1; }
+  53% { opacity: 0; }
+}
+
+@keyframes courses-after {
+  8% { opacity: 1; transform: none; }
+  9%, 52% { opacity: 0; transform: scale(0.7); }
+  54% { opacity: 1; transform: scale(1.2); }
+  58% { opacity: 1; transform: none; }
+}
+
+@keyframes courses-tick-1 {
+  8% { stroke-dashoffset: 0; }
+  9%, 66% { stroke-dashoffset: 1; }
+  70% { stroke-dashoffset: 0; }
+}
+
+@keyframes courses-tick-2 {
+  8% { stroke-dashoffset: 0; }
+  9%, 74% { stroke-dashoffset: 1; }
+  78% { stroke-dashoffset: 0; }
+}
+
+/* ---------- TaskBoard ---------- */
+
+@keyframes task-pod {
+  26% { transform: none; }
+  29%, 44% { transform: scale(0); }
+  48% { transform: scale(1.12); }
+  51% { transform: none; }
+}
+
+@keyframes task-starting {
+  29% { opacity: 0; }
+  30%, 67% { opacity: 1; }
+  68% { opacity: 0; }
+}
+
+@keyframes task-burst {
+  25% { opacity: 0; transform: scale(0.2); }
+  28% { opacity: 1; transform: scale(1.1); }
+  32% { opacity: 1; transform: none; }
+  36% { opacity: 0; transform: scale(1.15); }
+}
+
+@keyframes task-normal {
+  25% { opacity: 1; }
+  27%, 68% { opacity: 0; }
+  71% { opacity: 1; }
+}
+
+@keyframes task-extra {
+  26% { opacity: 0; }
+  28%, 67% { opacity: 1; }
+  70% { opacity: 0; }
+}
+
+@keyframes task-line-1 {
+  14% { opacity: 0; }
+  15%, 43% { opacity: 1; }
+  44% { opacity: 0; }
+}
+
+@keyframes task-line-2 {
+  43% { opacity: 0; }
+  44%, 70% { opacity: 1; }
+  71% { opacity: 0; }
+}
+
+@keyframes task-line-3 {
+  14% { opacity: 1; }
+  15%, 70% { opacity: 0; }
+  71% { opacity: 1; }
+}
+
+/* ---------- Mon carnet de cuisine ---------- */
+
+@keyframes cook-toss {
+  50% { transform: translateY(-66px) rotate(90deg); }
+  100% { transform: rotate(180deg); }
+}
+
+@keyframes cook-progress {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}
+
+@keyframes cook-title {
+  8% { opacity: 1; transform: none; }
+  9%, 26% { opacity: 0; transform: translateY(14px); }
+  30% { opacity: 1; transform: none; }
+}
+
+@keyframes cook-line-1 {
+  8% { opacity: 1; transform: none; }
+  9%, 34% { opacity: 0; transform: translateX(-24px); }
+  38% { opacity: 1; transform: none; }
+}
+
+@keyframes cook-line-2 {
+  8% { opacity: 1; transform: none; }
+  9%, 40% { opacity: 0; transform: translateX(-24px); }
+  44% { opacity: 1; transform: none; }
+}
+
+@keyframes cook-line-3 {
+  8% { opacity: 1; transform: none; }
+  9%, 46% { opacity: 0; transform: translateX(-24px); }
+  50% { opacity: 1; transform: none; }
+}
+
+@keyframes cook-kcal {
+  8% { opacity: 1; transform: none; }
+  9%, 57% { opacity: 0; transform: scale(0.6); }
+  60% { opacity: 1; transform: scale(1.08); }
+  63% { opacity: 1; transform: none; }
+}
+
+@keyframes cook-macros {
+  8% { transform: none; }
+  9%, 65% { transform: scaleX(0); }
+  75% { transform: none; }
+}
+
+/* ---------- Bot de réservation piscine ---------- */
+
+@keyframes pool-count-3 {
+  9% { opacity: 0; }
+  10%, 22% { opacity: 1; }
+  23% { opacity: 0; }
+}
+
+@keyframes pool-count-2 {
+  22% { opacity: 0; }
+  23%, 34% { opacity: 1; }
+  35% { opacity: 0; }
+}
+
+@keyframes pool-count-1 {
+  34% { opacity: 0; }
+  35%, 46% { opacity: 1; }
+  47% { opacity: 0; }
+}
+
+@keyframes pool-count-0 {
+  9% { opacity: 1; }
+  10%, 46% { opacity: 0; }
+  47% { opacity: 1; }
+}
+
+@keyframes pool-closed {
+  9% { opacity: 0; }
+  10%, 46% { opacity: 1; }
+  47% { opacity: 0; }
+}
+
+@keyframes pool-mine {
+  9% { opacity: 1; transform: none; }
+  10%, 47% { opacity: 0; transform: scale(0.3); }
+  49% { opacity: 1; transform: scale(1.2); }
+  52% { opacity: 1; transform: none; }
+}
+
+@keyframes pool-notice {
+  9% { opacity: 1; transform: none; }
+  12%, 56% { opacity: 0; transform: translateX(70px); }
+  61% { opacity: 1; transform: none; }
+}
+
+@keyframes pool-wave-front {
+  to { transform: translateX(-80px); }
+}
+
+@keyframes pool-wave-back {
+  from { transform: translateX(-80px); }
+  to { transform: none; }
+}
+
+@keyframes pool-swim {
+  from { transform: translateX(-60px); }
+  to { transform: translateX(700px); }
+}
+
+@keyframes pool-bob {
+  50% { transform: translateY(8px) rotate(4deg); }
+}
+
+/* ---------- JobPilot ---------- */
+
+@keyframes job-offer-a {
+  8% { opacity: 1; transform: none; }
+  9% { opacity: 0; transform: none; }
+  10%, 18% { opacity: 0; transform: translate(-60px, 92px); }
+  22%, 64% { opacity: 1; transform: translate(0, 92px); }
+  72% { opacity: 1; transform: none; }
+}
+
+@keyframes job-offer-b {
+  8% { opacity: 1; transform: none; }
+  9% { opacity: 0; transform: none; }
+  10%, 24% { opacity: 0; transform: translate(-60px, 92px); }
+  28%, 64% { opacity: 1; transform: translate(0, 92px); }
+  72% { opacity: 1; transform: none; }
+}
+
+@keyframes job-offer-c {
+  8% { opacity: 1; transform: none; }
+  9% { opacity: 0; transform: none; }
+  10%, 12% { opacity: 0; transform: translate(-60px, -184px); }
+  16%, 64% { opacity: 1; transform: translate(0, -184px); }
+  72% { opacity: 1; transform: none; }
+}
+
+@keyframes job-copy {
+  29% { opacity: 0; transform: none; }
+  30% { opacity: 0; transform: translateX(-60px); }
+  34%, 41% { opacity: 1; transform: none; }
+  47% { opacity: 1; transform: translateY(-184px); }
+  49% { opacity: 0; transform: translateY(-184px); }
+  50% { opacity: 0; transform: none; }
+}
+
+@keyframes job-score-c {
+  8% { transform: none; }
+  9%, 50% { transform: scale(0); }
+  52% { transform: scale(1.15); }
+  54% { transform: none; }
+}
+
+@keyframes job-score-a {
+  8% { transform: none; }
+  9%, 53% { transform: scale(0); }
+  55% { transform: scale(1.15); }
+  57% { transform: none; }
+}
+
+@keyframes job-score-b {
+  8% { transform: none; }
+  9%, 56% { transform: scale(0); }
+  58% { transform: scale(1.15); }
+  60% { transform: none; }
+}
+
+@keyframes job-summary {
+  8% { opacity: 1; transform: none; }
+  9%, 75% { opacity: 0; transform: translateY(14px); }
+  79% { opacity: 1; transform: none; }
+}
+
+/* ---------- Serveur HTTPS en C ---------- */
+
+@keyframes https-shackle {
+  8% { transform: none; }
+  10%, 14% { transform: rotate(32deg); }
+  17% { transform: none; }
+}
+
+@keyframes https-tls {
+  8% { opacity: 1; }
+  9%, 17% { opacity: 0; }
+  20% { opacity: 1; }
+}
+
+@keyframes https-packet-1 {
+  22% { opacity: 0; transform: translateX(-228px); }
+  23% { opacity: 1; transform: translateX(-228px); }
+  36% { opacity: 1; transform: translateX(228px); }
+  37%, 44% { opacity: 0; transform: translateX(228px); }
+  45% { opacity: 1; transform: translateX(228px); }
+  57% { opacity: 1; transform: translateX(-228px); }
+  58% { opacity: 0; transform: translateX(-228px); }
+}
+
+@keyframes https-packet-2 {
+  60% { opacity: 0; transform: translateX(-228px); }
+  61% { opacity: 1; transform: translateX(-228px); }
+  74% { opacity: 1; transform: translateX(228px); }
+  75%, 82% { opacity: 0; transform: translateX(228px); }
+  83% { opacity: 1; transform: translateX(228px); }
+  95% { opacity: 1; transform: translateX(-228px); }
+  96% { opacity: 0; transform: translateX(-228px); }
+}
+
+@keyframes https-fork {
+  36% { opacity: 0; transform: scale(0.4); }
+  38% { opacity: 1; transform: scale(1.1); }
+  40%, 56% { opacity: 1; transform: none; }
+  58%, 74% { opacity: 0; transform: scale(0.4); }
+  76% { opacity: 1; transform: scale(1.1); }
+  78%, 94% { opacity: 1; transform: none; }
+  96% { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes https-log-1 {
+  8% { opacity: 1; transform: none; }
+  9%, 41% { opacity: 0; transform: translateX(-24px); }
+  44% { opacity: 1; transform: none; }
+}
+
+@keyframes https-log-2 {
+  8% { opacity: 1; transform: none; }
+  9%, 79% { opacity: 0; transform: translateX(-24px); }
+  82% { opacity: 1; transform: none; }
+}
+
+/* ---------- Bras pick and place ---------- */
+
+/* Attente, prise, survol, dépose : trois angles calculés pour chaque position du poignet. */
+@keyframes arm-shoulder {
+  0%, 21% { transform: rotate(-98.8deg); }
+  29%, 31% { transform: rotate(-105.7deg); }
+  39% { transform: rotate(-98.8deg); }
+  56% { transform: rotate(-90.3deg); }
+  62%, 67% { transform: rotate(-91deg); }
+  73% { transform: rotate(-90.3deg); }
+  88%, 100% { transform: rotate(-98.8deg); }
+}
+
+@keyframes arm-elbow {
+  0%, 21% { transform: rotate(-69deg); }
+  29%, 31% { transform: rotate(-105deg); }
+  39% { transform: rotate(-69deg); }
+  56% { transform: rotate(78.8deg); }
+  62%, 67% { transform: rotate(98.5deg); }
+  73% { transform: rotate(78.8deg); }
+  88%, 100% { transform: rotate(-69deg); }
+}
+
+@keyframes arm-wrist {
+  0%, 21% { transform: rotate(167.8deg); }
+  29%, 31% { transform: rotate(210.7deg); }
+  39% { transform: rotate(167.8deg); }
+  56% { transform: rotate(11.5deg); }
+  62%, 67% { transform: rotate(-7.5deg); }
+  73% { transform: rotate(11.5deg); }
+  88%, 100% { transform: rotate(167.8deg); }
+}
+
+@keyframes arm-jaw-left {
+  28% { transform: none; }
+  30%, 65% { transform: translateX(10px); }
+  67% { transform: none; }
+}
+
+@keyframes arm-jaw-right {
+  28% { transform: none; }
+  30%, 65% { transform: translateX(-10px); }
+  67% { transform: none; }
+}
+
+/* L'objet avance à vitesse constante ; à 30 %, celui de la pince prend le relais. */
+@keyframes arm-item-belt {
+  30% { opacity: 1; transform: translateX(190px); }
+  30.1% { opacity: 0; transform: translateX(190px); }
+  69.9% { opacity: 0; transform: translateX(-190px); }
+  70% { opacity: 1; transform: translateX(-190px); }
+}
+
+@keyframes arm-item-held {
+  30% { opacity: 0; }
+  30.1%, 66% { opacity: 1; }
+  66.1% { opacity: 0; }
+}
+
+@keyframes arm-item-fall {
+  66% { opacity: 0; transform: translateY(-68px); }
+  66.1% { opacity: 1; transform: translateY(-68px); animation-timing-function: ease-in; }
+  70%, 90% { opacity: 1; transform: none; }
+  93% { opacity: 0; transform: none; }
+}
+
+@keyframes arm-belt {
+  to { stroke-dashoffset: -40; }
+}
+
+@keyframes arm-beam {
+  3% { opacity: 1; }
+  7%, 96% { opacity: 0.2; }
+  99% { opacity: 1; }
+}
+
+@keyframes arm-step-wait {
+  28% { opacity: 1; }
+  29%, 88% { opacity: 0; }
+  89% { opacity: 1; }
+}
+
+@keyframes arm-step-pick {
+  28% { opacity: 0; }
+  29%, 40% { opacity: 1; }
+  41% { opacity: 0; }
+}
+
+@keyframes arm-step-drop {
+  40% { opacity: 0; }
+  41%, 70% { opacity: 1; }
+  71% { opacity: 0; }
+}
+
+@keyframes arm-step-back {
+  70% { opacity: 0; }
+  71%, 88% { opacity: 1; }
+  89% { opacity: 0; }
+}
