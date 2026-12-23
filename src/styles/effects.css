@@ -72,28 +72,18 @@
 
   /* ---------- Logo ---------- */
 
-  /* Au survol, les cases s'écartent et le T s'élargit. */
+  /* Au survol, le bloc se soulève et découvre son ombre, comme les boutons. */
   .logo {
     overflow: visible;
   }
 
-  .logo-case {
-    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  .logo-block {
+    transition: transform 0.2s ease;
   }
 
-  a:hover > .logo .logo-top,
-  .logo:hover .logo-top {
-    transform: translateY(-5px);
-  }
-
-  a:hover > .logo .logo-left,
-  .logo:hover .logo-left {
-    transform: translate(-5px, 4px);
-  }
-
-  a:hover > .logo .logo-right,
-  .logo:hover .logo-right {
-    transform: translate(5px, 4px);
+  a:hover > .logo .logo-block,
+  .logo:hover .logo-block {
+    transform: translate(-5px, -6px);
   }
 
   /* ---------- Lignes de vitesse ---------- */
