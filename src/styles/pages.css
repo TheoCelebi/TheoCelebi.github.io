@@ -149,6 +149,22 @@
     border: var(--border-w) solid var(--line);
   }
 
+  /* Sur téléphone, la liste des projets reste courte : image plus basse, trois technologies. */
+  @media (max-width: 767px) {
+    .card-cover {
+      aspect-ratio: 2 / 1;
+    }
+
+    .card-tags > li:nth-child(n + 4) {
+      display: none;
+    }
+  }
+
+  /* Une carte seule sur sa ligne garde une image de taille raisonnable. */
+  .card-visual {
+    max-width: 34rem;
+  }
+
   .shots {
     display: grid;
     gap: 2rem;
@@ -165,6 +181,42 @@
   .shot-wide {
     grid-column: 1 / -1;
     max-width: 45rem;
+  }
+
+  /* En bref : trois cases côte à côte, à lire avant tout le reste. */
+  .brief {
+    display: grid;
+    border: var(--border-w) solid var(--line);
+    box-shadow: var(--panel-shadow);
+    background-color: var(--surface);
+  }
+
+  .brief > div {
+    padding: 1rem 1.25rem 1.15rem;
+  }
+
+  .brief > div + div {
+    border-top: 1.5px solid var(--line);
+  }
+
+  @media (min-width: 768px) {
+    .brief {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .brief > div + div {
+      border-top: 0;
+      border-left: 1.5px solid var(--line);
+    }
+  }
+
+  /* Schéma dessiné en SVG : il suit le thème et la langue. */
+  .diagram {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--border-w) solid var(--line);
+    background-color: var(--surface);
   }
 
   /* Problème, cause, solution : une case, la solution sur fond tramé. */

@@ -2,6 +2,7 @@ import { shots } from '../content/shots.js';
 import { projectsSection } from '../content/site.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { projectHref } from '../hooks/useRoute.js';
+import Diagram from './Diagrams.jsx';
 import Reveal from './Reveal.jsx';
 import { ArrowRightIcon } from './icons.jsx';
 
@@ -35,6 +36,10 @@ export function Facts({ facts, className = '' }) {
 }
 
 function CardCover({ cover, className = '' }) {
+  if (cover.diagram) {
+    return <Diagram name={cover.diagram} className={className} />;
+  }
+
   return (
     <img
       className={`card-cover ${className}`}
@@ -49,7 +54,7 @@ function CardCover({ cover, className = '' }) {
 }
 
 export default function ProjectCard({ project, featured = false, delay = 0, className = '', headingLevel = 3 }) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   // Niveau du titre de carte : h3 sous une section, h2 directement sous le titre de page.
   const Title = `h${headingLevel}`;
   const cover = shots[project.slug]?.cover;
@@ -62,30 +67,30 @@ export default function ProjectCard({ project, featured = false, delay = 0, clas
       as="article"
       delay={delay}
       aria-labelledby={titleId}
-      className={`panel panel-interactive flex flex-col p-6 md:p-8 ${className}`}
+      className={`panel panel-interactive flex flex-col p-5 md:p-8 ${className}`}
     >
       <div className={featured ? 'grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12' : 'flex grow flex-col'}>
         {/* Décorative : le titre et l'accroche de la carte disent déjà de quoi il s'agit. */}
-        {cover && !featured ? <CardCover cover={cover} className="mb-6" /> : null}
+        {cover && !featured ? <CardCover cover={cover} className="card-visual mb-6" /> : null}
 
         <div className="flex grow flex-col">
           <ProjectBadges project={project} featured={featured} />
 
           <Title id={titleId} className={`display card-title mt-4 ${featured ? 'card-title-featured' : ''}`}>
-            <a className="stretched-link" href={projectHref(project.slug)}>
+            <a className="stretched-link" href={projectHref(project.slug, lang)}>
               {t(project.title)}
             </a>
           </Title>
 
           <p className="mt-3 font-medium">{t(project.tagline)}</p>
-          {featured ? <p className="mt-3 text-muted">{t(project.summary)}</p> : null}
+          {featured ? <p className="mt-3 hidden text-muted md:block">{t(project.summary)}</p> : null}
 
           <p className="mt-4 text-sm">
             <span className="font-mono text-xs text-prompt">{t(projectsSection.roleLabel)} : </span>
             {t(project.role)}
           </p>
 
-          <ul className="mt-4 flex flex-wrap gap-2" aria-label={t(projectsSection.stackLabel)}>
+          <ul className="card-tags mt-4 flex flex-wrap gap-2" aria-label={t(projectsSection.stackLabel)}>
             {visibleStack.map((tag, index) => (
               <li key={index} className="tag">
                 {t(tag)}
@@ -103,7 +108,7 @@ export default function ProjectCard({ project, featured = false, delay = 0, clas
         {featured ? (
           <div className="flex flex-col justify-center gap-8">
             {cover ? <CardCover cover={cover} /> : null}
-            <Facts facts={project.facts} />
+            <Facts facts={project.facts} className="max-md:hidden" />
           </div>
         ) : null}
       </div>

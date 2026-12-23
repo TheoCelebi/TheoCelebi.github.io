@@ -23,13 +23,13 @@ function isEditable(element) {
 
 /** Fil d'Ariane : Projets / Nom du projet. */
 function Breadcrumb({ project }) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <nav aria-label={t(navigation.breadcrumb)}>
       <ol className="breadcrumb">
         <li>
-          <a className="nav-link inline-flex items-center gap-2" href={pageHref('projets')}>
+          <a className="nav-link inline-flex items-center gap-2" href={pageHref('projets', lang)}>
             <ArrowLeftIcon size={14} />
             {t(navigation.projectsRoot)}
           </a>
@@ -47,7 +47,7 @@ function Breadcrumb({ project }) {
  * Sur petit écran, la rangée défile horizontalement et l'onglet courant est ramené au centre.
  */
 function ProjectSwitcher({ current }) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const listRef = useRef(null);
 
   useEffect(() => {
@@ -70,7 +70,7 @@ function ProjectSwitcher({ current }) {
             <li key={item.slug}>
               <a
                 className="project-tab"
-                href={projectHref(item.slug)}
+                href={projectHref(item.slug, lang)}
                 aria-current={isCurrent ? 'page' : undefined}
               >
                 <span className="project-tab-num" aria-hidden="true">
@@ -124,7 +124,7 @@ function Problems({ list }) {
   const { t } = useLanguage();
 
   return (
-    <div className="mt-5 grid max-w-[62ch] gap-6">
+    <div className="mt-5 grid max-w-[56ch] gap-6">
       {list.map((entry, index) => (
         <dl key={index} className="problem">
           {['problem', 'cause', 'solution'].map((step) => (
@@ -139,8 +139,26 @@ function Problems({ list }) {
   );
 }
 
-export default function ProjectPage({ slug }) {
+/** En bref : le besoin, ce que j'ai fait et le résultat, pour une lecture en trente secondes. */
+function Brief({ brief }) {
   const { t } = useLanguage();
+
+  return (
+    <section aria-label={t(projectsSection.brief)} className="mt-10">
+      <dl className="brief">
+        {['need', 'done', 'result'].map((step) => (
+          <div key={step}>
+            <dt className="meta-label">{t(projectsSection[step])}</dt>
+            <dd>{t(brief[step])}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+export default function ProjectPage({ slug }) {
+  const { t, lang } = useLanguage();
   const project = findProject(slug);
   const index = project ? projects.indexOf(project) : -1;
   const hasSiblings = projects.length > 1;
@@ -164,11 +182,11 @@ export default function ProjectPage({ slug }) {
         return;
       }
       event.preventDefault();
-      navigate(projectHref(event.key === 'ArrowLeft' ? previous.slug : next.slug));
+      navigate(projectHref(event.key === 'ArrowLeft' ? previous.slug : next.slug, lang));
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [previous, next]);
+  }, [previous, next, lang]);
 
   // Un slug inconnu est traité par la page 404 de l'application.
   if (!project) {
@@ -201,8 +219,10 @@ export default function ProjectPage({ slug }) {
           {t(project.title)}
         </h1>
         <p className="lead mt-5 max-w-3xl font-medium">{t(project.tagline)}</p>
-        <p className="mt-4 max-w-[62ch] text-muted">{t(project.summary)}</p>
+        <p className="mt-4 max-w-[56ch] text-muted">{t(project.summary)}</p>
       </header>
+
+      <Brief brief={project.brief} />
 
       <Facts facts={project.facts} className="mt-10 max-w-3xl sm:grid-cols-4" />
 
@@ -273,7 +293,7 @@ export default function ProjectPage({ slug }) {
                 {section.note ? <p className="mt-3 font-mono text-xs text-muted">{t(section.note)}</p> : null}
                 {section.problems ? <Problems list={section.problems} /> : null}
                 {section.items ? (
-                  <ul className="bullet-list mt-5 max-w-[62ch]">
+                  <ul className="bullet-list mt-5 max-w-[56ch]">
                     {section.items.map((item, itemIndex) => (
                       <li key={itemIndex}>{t(item)}</li>
                     ))}
@@ -294,7 +314,7 @@ export default function ProjectPage({ slug }) {
         <nav aria-label={t(navigation.prevNext)} className="mt-16 grid gap-5 sm:grid-cols-2">
           <a
             className="panel panel-interactive block p-5 no-underline"
-            href={projectHref(previous.slug)}
+            href={projectHref(previous.slug, lang)}
             rel="prev"
             aria-keyshortcuts="ArrowLeft"
           >
@@ -307,7 +327,7 @@ export default function ProjectPage({ slug }) {
           </a>
           <a
             className="panel panel-interactive block p-5 no-underline sm:text-right"
-            href={projectHref(next.slug)}
+            href={projectHref(next.slug, lang)}
             rel="next"
             aria-keyshortcuts="ArrowRight"
           >

@@ -4,6 +4,7 @@
  *   cover   : image de la carte du projet
  *   gallery : images de la fiche ; phone = capture verticale de téléphone, wide = grande image,
  *             cliquable pour l'ouvrir en taille réelle
+ *             avec diagram, un schéma de components/Diagrams.jsx remplace l'image
  *             avec video, l'élément est une courte démo muette et src sert d'image d'attente
  */
 import reckCover from '../assets/projets/blind-reck-couverture.webp';
@@ -17,6 +18,8 @@ import cookShopping from '../assets/projets/carnet-courses.webp';
 import groceries from '../assets/projets/gestion-courses-liste.webp';
 import newsEdition from '../assets/projets/source-edition.webp';
 import newsEvent from '../assets/projets/source-evenement.webp';
+import offers from '../assets/projets/jobpilot-offres.webp';
+import httpsTerminal from '../assets/projets/serveur-https-terminal.webp';
 import taskCover from '../assets/projets/taskboard-couverture.webp';
 import taskPage from '../assets/projets/taskboard-page.webp';
 import taskPods from '../assets/projets/taskboard-pods.webp';
@@ -64,6 +67,30 @@ export const shots = {
       { ...PHONE, src: cookNutrition, caption: { fr: 'Les valeurs nutritionnelles par portion.', en: 'Nutrition facts per serving.' } },
       { ...PHONE, src: cookMode, caption: { fr: 'Le mode cuisine, étape par étape.', en: 'Cooking mode, step by step.' } },
       { ...PHONE, src: cookShopping, caption: { fr: 'La liste de courses tirée de la recette.', en: 'The shopping list built from the recipe.' } },
+    ],
+  },
+  'bot-piscine': {
+    cover: { diagram: 'booking' },
+    gallery: [
+      { diagram: 'booking', caption: { fr: "Qui déclenche le bot, et ce qu'il fait autour de l'heure d'ouverture.", en: 'What triggers the bot, and what it does around opening time.' } },
+    ],
+  },
+  jobpilot: {
+    cover: { src: offers, width: 1280, height: 800 },
+    gallery: [
+      { src: offers, width: 1280, height: 800, caption: { fr: "L'interface web, avec des offres fictives : note, temps de trajet et compétences détectées.", en: 'The web interface, with made-up offers: score, commute time and detected skills (interface in French).' } },
+    ],
+  },
+  'serveur-https-c': {
+    cover: { src: httpsTerminal, width: 1280, height: 800 },
+    gallery: [
+      { src: httpsTerminal, width: 1280, height: 800, caption: { fr: 'Le serveur répond en TLS 1.3 à de vraies requêtes. Sorties abrégées.', en: 'The server answers real requests over TLS 1.3. Output shortened.' } },
+    ],
+  },
+  'bras-pick-and-place': {
+    cover: { diagram: 'pick' },
+    gallery: [
+      { diagram: 'pick', caption: { fr: "Schéma de principe : le capteur voit l'objet, le programme calcule quand fermer la pince.", en: 'How it works: the sensor sees the object, the program computes when to close the gripper.' } },
     ],
   },
 };

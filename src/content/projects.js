@@ -3,6 +3,7 @@
  * « start » (date de début, AAAA-MM-JJ) sert à les placer dans la frise du parcours.
  * Pour les projets d'équipe, la contribution personnelle est toujours séparée
  * du travail commun et du travail des autres membres.
+ * « brief » résume la fiche en trois phrases : le besoin, ce que j'ai fait, le résultat.
  * Une section contient soit « items » (liste), soit « problems » (problème, cause, solution).
  */
 
@@ -21,6 +22,21 @@ export const projects = [
     summary: {
       fr: "Chaque joueur importe en secret des morceaux depuis ses plateformes de streaming. Un extrait de 30 secondes passe à l'aveugle, et tout le monde vote pour deviner qui l'a ajouté. Jusqu'à 12 joueurs, chacun sur son téléphone, synchronisés en temps réel.",
       en: 'Each player secretly imports tracks from their streaming platforms. A 30-second clip plays blind, and everyone votes to guess who added it. Up to 12 players, each on their own phone, synchronised in real time.',
+    },
+    // Lecture en trente secondes, en haut de la fiche.
+    brief: {
+      need: {
+        fr: "Un jeu de soirée musical, jusqu'à 12 joueurs, chacun sur son téléphone.",
+        en: 'A music party game for up to 12 players, each on their own phone.',
+      },
+      done: {
+        fr: "Co-développement avec Thomas. Ma plus grosse part : l'import de musique par lien depuis Deezer, Apple Music et YouTube.",
+        en: 'Co-development with Thomas. My largest part: importing music by link from Deezer, Apple Music and YouTube.',
+      },
+      result: {
+        fr: 'Un jeu complet en temps réel, vérifié par des bots qui jouent de vraies parties.',
+        en: 'A complete real-time game, checked by bots that play real games.',
+      },
     },
     role: { fr: 'Co-développeur', en: 'Co-developer' },
     team: {
@@ -54,6 +70,7 @@ export const projects = [
       'Apple Music',
       'YouTube Data API',
       'Railway',
+      'JavaScript',
     ],
     facts: [
       { value: '12', label: { fr: 'joueurs maximum', en: 'players at most' } },
@@ -62,45 +79,6 @@ export const projects = [
       { value: '10', label: { fr: 'suites de tests de bout en bout', en: 'end-to-end test suites' } },
     ],
     sections: [
-      {
-        title: { fr: 'Le jeu', en: 'The game' },
-        items: [
-          {
-            fr: 'Points dégressifs selon la rapidité du vote, bonus de bluff quand on trompe les autres, piège si on ne reconnaît pas son propre son.',
-            en: "Points decrease with voting time, a bluff bonus rewards fooling the others, and there is a trap for players who don't recognise their own track.",
-          },
-          {
-            fr: 'Interface entièrement en français, pensée pour le mobile : tout tient sur un écran, sans défilement.',
-            en: 'Interface entirely in French and designed for mobile: everything fits on one screen, with no scrolling.',
-          },
-        ],
-      },
-      {
-        title: { fr: 'Architecture du projet', en: 'Project architecture' },
-        note: { fr: 'Travail commun du binôme.', en: 'Joint work of the pair.' },
-        items: [
-          {
-            fr: "Serveur autoritaire : tout l'état de la partie vit côté serveur, chronos compris. Un client ne peut ni tricher ni bloquer la partie, et un joueur déconnecté peut revenir en pleine manche.",
-            en: 'Authoritative server: the whole game state lives on the server, timers included. A client can neither cheat nor block the game, and a disconnected player can come back mid-round.',
-          },
-          {
-            fr: "Sessions sécurisées : un jeton de reconnexion secret, distinct de l'identifiant public du joueur, empêche de prendre la place d'un autre.",
-            en: "Secure sessions: a secret reconnection token, separate from the player's public identifier, prevents anyone from taking another player's seat.",
-          },
-          {
-            fr: 'Économie de jeu (XP, niveaux, monnaie) calculée côté serveur, avec des écritures Firestore en transaction pour éviter tout double crédit.',
-            en: 'Game economy (XP, levels, currency) computed on the server, with transactional Firestore writes to avoid any double credit.',
-          },
-          {
-            fr: 'Extraits audio : les liens Deezer signés expirent en 15 minutes environ et sont re-signés juste à temps.',
-            en: 'Audio clips: signed Deezer links expire after about 15 minutes and are re-signed just in time.',
-          },
-          {
-            fr: 'Qualité : des bots Socket.IO jouent de vraies parties contre le serveur, la plupart hors ligne grâce à de faux services Deezer, iTunes et YouTube.',
-            en: 'Quality: Socket.IO bots play real games against the server, most of them offline thanks to fake Deezer, iTunes and YouTube services.',
-          },
-        ],
-      },
       {
         title: { fr: 'Ma contribution', en: 'My contribution' },
         items: [
@@ -142,6 +120,45 @@ export const projects = [
         ],
       },
       {
+        title: { fr: 'Le jeu', en: 'The game' },
+        items: [
+          {
+            fr: 'Points dégressifs selon la rapidité du vote, bonus de bluff quand on trompe les autres, piège si on ne reconnaît pas son propre son.',
+            en: "Points decrease with voting time, a bluff bonus rewards fooling the others, and there is a trap for players who don't recognise their own track.",
+          },
+          {
+            fr: 'Interface entièrement en français, pensée pour le mobile : tout tient sur un écran, sans défilement.',
+            en: 'Interface entirely in French and designed for mobile: everything fits on one screen, with no scrolling.',
+          },
+        ],
+      },
+      {
+        title: { fr: 'Architecture du projet', en: 'Project architecture' },
+        note: { fr: 'Travail commun du binôme.', en: 'Joint work of the pair.' },
+        items: [
+          {
+            fr: "Serveur autoritaire : tout l'état de la partie vit côté serveur, chronos compris. Un client ne peut ni tricher ni bloquer la partie, et un joueur déconnecté peut revenir en pleine manche.",
+            en: 'Authoritative server: the whole game state lives on the server, timers included. A client can neither cheat nor block the game, and a disconnected player can come back mid-round.',
+          },
+          {
+            fr: "Sessions sécurisées : un jeton de reconnexion secret, distinct de l'identifiant public du joueur, empêche de prendre la place d'un autre.",
+            en: "Secure sessions: a secret reconnection token, separate from the player's public identifier, prevents anyone from taking another player's seat.",
+          },
+          {
+            fr: 'Économie de jeu (XP, niveaux, monnaie) calculée côté serveur, avec des écritures Firestore en transaction pour éviter tout double crédit.',
+            en: 'Game economy (XP, levels, currency) computed on the server, with transactional Firestore writes to avoid any double credit.',
+          },
+          {
+            fr: 'Extraits audio : les liens Deezer signés expirent en 15 minutes environ et sont re-signés juste à temps.',
+            en: 'Audio clips: signed Deezer links expire after about 15 minutes and are re-signed just in time.',
+          },
+          {
+            fr: 'Qualité : des bots Socket.IO jouent de vraies parties contre le serveur, la plupart hors ligne grâce à de faux services Deezer, iTunes et YouTube.',
+            en: 'Quality: Socket.IO bots play real games against the server, most of them offline thanks to fake Deezer, iTunes and YouTube services.',
+          },
+        ],
+      },
+      {
         title: { fr: 'Méthode', en: 'Method' },
         items: [
           {
@@ -151,15 +168,6 @@ export const projects = [
           {
             fr: 'Développement assisté par IA, avec relecture et vérification par les tests de bout en bout avant chaque push.',
             en: 'AI-assisted development, with code review and end-to-end test checks before every push.',
-          },
-        ],
-      },
-      {
-        title: { fr: 'Ce que le projet montre', en: 'What the project shows' },
-        items: [
-          {
-            fr: "Du temps réel multijoueur, plusieurs API tierces aux contraintes très différentes, de la sécurité et de l'anti-triche côté serveur, une persistance transactionnelle et un design mobile soigné.",
-            en: 'Real-time multiplayer, several third-party APIs with very different constraints, server-side security and anti-cheat, transactional persistence and careful mobile design.',
           },
         ],
       },
@@ -181,6 +189,21 @@ export const projects = [
     summary: {
       fr: "Une application web qui présente chaque jour les événements les plus couverts par la presse. Chaque phrase du résumé renvoie aux articles qui l'appuient, et chaque événement indique s'il a été recoupé par au moins deux sources indépendantes.",
       en: 'A web app that presents the most widely covered events of the day. Every sentence of the summary links to the articles that support it, and each event shows whether it has been confirmed by at least two independent sources.',
+    },
+    // Lecture en trente secondes, en haut de la fiche.
+    brief: {
+      need: {
+        fr: "Suivre l'actualité en sachant toujours d'où vient l'information.",
+        en: 'Following the news while always knowing where the information comes from.',
+      },
+      done: {
+        fr: "Toute l'application : collecte des articles, regroupement par événement, résumés contrôlés et interface.",
+        en: 'The whole app: article collection, grouping by event, checked summaries and interface.',
+      },
+      result: {
+        fr: 'Une première version qui tourne en local, avec environ 85 tests. La mise en ligne reste à faire.',
+        en: 'A first version running locally, with about 85 tests. Putting it online is still to do.',
+      },
     },
     role: { fr: 'Conception et développement, seul', en: 'Design and development, solo' },
     stack: [
@@ -206,7 +229,7 @@ export const projects = [
       { value: '~8 300', label: { fr: 'lignes de code', en: 'lines of code' } },
       { value: '~85', label: { fr: "tests unitaires et d'intégration", en: 'unit and integration tests' } },
       { value: '14', label: { fr: 'sources de presse au catalogue', en: 'news sources in the catalogue' } },
-      { value: '15', label: { fr: 'commits', en: 'commits' } },
+      { value: '17', label: { fr: 'commits', en: 'commits' } },
     ],
     sections: [
       {
@@ -275,6 +298,10 @@ export const projects = [
             fr: "Première version fonctionnelle en local. Le déploiement en ligne reste à faire.",
             en: 'First working version running locally. Online deployment is still to do.',
           },
+          {
+            fr: 'Conçu et développé seul, avec un assistant IA de programmation.',
+            en: 'Designed and built on my own, with an AI coding assistant.',
+          },
         ],
       },
     ],
@@ -300,6 +327,21 @@ export const projects = [
       fr: "Une API REST en Node.js et Express, une base PostgreSQL et une interface React, le tout conteneurisé : l'application se lance avec une seule commande Docker.",
       en: 'A REST API in Node.js and Express, a PostgreSQL database and a React interface, all containerised: the app starts with a single Docker command.',
     },
+    // Lecture en trente secondes, en haut de la fiche.
+    brief: {
+      need: {
+        fr: "Construire à trois une appli web complète, de la base de données à l'interface.",
+        en: 'Building a complete web app as a team of three, from the database to the interface.',
+      },
+      done: {
+        fr: 'Le serveur, la base de données, la connexion sécurisée et les listes de courses.',
+        en: 'The server, the database, secure login and the shopping lists.',
+      },
+      result: {
+        fr: 'Une appli qui se lance avec une seule commande, et un dépôt Git partagé où chacun a sa partie.',
+        en: 'An app that starts with a single command, and a shared Git repository where everyone owns a part.',
+      },
+    },
     role: {
       fr: 'Architecture, authentification et listes de courses',
       en: 'Architecture, authentication and shopping lists',
@@ -320,6 +362,7 @@ export const projects = [
       'JWT',
       'bcrypt',
       'Docker Compose',
+      'JavaScript',
     ],
     facts: [
       { value: '3', label: { fr: "personnes dans l'équipe", en: 'people on the team' } },
@@ -361,19 +404,6 @@ export const projects = [
           },
         ],
       },
-      {
-        title: { fr: 'Ce que le projet montre', en: 'What the project shows' },
-        items: [
-          {
-            fr: 'Un socle fullstack complet : modèle de données relationnel, API REST sécurisée, interface React et environnement reproductible avec Docker.',
-            en: 'A complete fullstack foundation: relational data model, secured REST API, React interface and a reproducible environment with Docker.',
-          },
-          {
-            fr: 'Le travail à trois sur un même dépôt Git, avec une répartition claire des responsabilités.',
-            en: 'Three people working in the same Git repository, with a clear split of responsibilities.',
-          },
-        ],
-      },
     ],
     links: [
       {
@@ -397,12 +427,27 @@ export const projects = [
       fr: "Le sujet : conteneuriser une application web avec Docker et la déployer sur un cluster Kubernetes local (minikube), de façon reproductible, configurable et sécurisée. Deux instances web tournent devant une base PostgreSQL, joignable seulement depuis l'intérieur du cluster.",
       en: 'The brief: containerise a web app with Docker and deploy it to a local Kubernetes cluster (minikube) in a reproducible, configurable and secure way. Two web instances run in front of a PostgreSQL database that can only be reached from inside the cluster.',
     },
+    // Lecture en trente secondes, en haut de la fiche.
+    brief: {
+      need: {
+        fr: 'Déployer une appli web sur Kubernetes, de façon reproductible, configurable et sécurisée.',
+        en: 'Deploying a web app on Kubernetes in a reproducible, configurable and secure way.',
+      },
+      done: {
+        fr: "La base de données, la configuration et l'isolation réseau.",
+        en: 'The database, the configuration and the network isolation.',
+      },
+      result: {
+        fr: '9 tests de recette réussis sur 9. La base supprimée revient en 6 secondes, sans perte de données.',
+        en: '9 out of 9 acceptance tests passed. Once deleted, the database is back in 6 seconds with no data lost.',
+      },
+    },
     role: { fr: 'Base de données, configuration et isolation réseau', en: 'Database, configuration and network isolation' },
     team: {
       fr: 'Avec Mathis (application et image Docker) et Valentin (déploiement web et exposition).',
       en: 'With Mathis (application and Docker image) and Valentin (web deployment and exposure).',
     },
-    stack: ['Kubernetes', 'Docker', 'PostgreSQL 16', 'minikube', 'Calico', 'Node.js 22', 'Express', 'Docker Compose', 'Trivy'],
+    stack: ['Kubernetes', 'Docker', 'PostgreSQL 16', 'minikube', 'Calico', 'Node.js 22', 'Express', 'Docker Compose', 'Trivy', 'JavaScript'],
     facts: [
       { value: '9 / 9', label: { fr: 'tests de recette réussis', en: 'acceptance tests passed' } },
       { value: '16 s', label: { fr: 'pour tout déployer', en: 'to deploy everything' } },
@@ -529,6 +574,21 @@ export const projects = [
       fr: "Une application iPhone personnelle, pensée pour un étudiant sportif : on partage une vidéo, l'appli la transcrit et en tire la recette, ses valeurs nutritionnelles, la liste de courses et le scan des produits en magasin.",
       en: 'A personal iPhone app designed for a student who trains: share a video and the app transcribes it, then produces the recipe, its nutrition facts, the shopping list and in-store product scanning.',
     },
+    // Lecture en trente secondes, en haut de la fiche.
+    brief: {
+      need: {
+        fr: "Les recettes vues sur les réseaux se perdent dans les favoris, sans liste d'ingrédients claire ni valeurs nutritionnelles.",
+        en: 'Recipes found on social media get lost in bookmarks, with no clear ingredient list and no nutrition facts.',
+      },
+      done: {
+        fr: "La conception du produit, les priorités et les tests de chaque version. L'IA a écrit l'essentiel du code.",
+        en: 'Product design, priorities and testing of every version. The AI wrote most of the code.',
+      },
+      result: {
+        fr: "Une appli que j'utilise au quotidien : 37 versions en deux semaines environ, hors ligne d'abord.",
+        en: 'An app I use every day: 37 versions in about two weeks, offline first.',
+      },
+    },
     role: { fr: "Conception produit et pilotage d'IA", en: 'Product design and AI direction' },
     stack: [
       'Python',
@@ -542,6 +602,7 @@ export const projects = [
       'Service worker',
       'Open Food Facts',
       'Tailscale',
+      'JavaScript',
     ],
     facts: [
       { value: '37', label: { fr: 'versions publiées', en: 'published versions' } },
@@ -559,15 +620,6 @@ export const projects = [
           {
             fr: "C'est un projet de conception produit et de pilotage d'IA, pas du code écrit entièrement à la main.",
             en: 'This is a product design and AI direction project, not code written entirely by hand.',
-          },
-        ],
-      },
-      {
-        title: { fr: 'Le problème', en: 'The problem' },
-        items: [
-          {
-            fr: "Les recettes trouvées sur les réseaux sociaux se perdent dans les favoris, sans liste d'ingrédients claire ni valeurs nutritionnelles.",
-            en: 'Recipes found on social media get lost in bookmarks, with no clear ingredient list and no nutrition facts.',
           },
         ],
       },
@@ -638,23 +690,6 @@ export const projects = [
           },
         ],
       },
-      {
-        title: { fr: 'Ce que le projet montre', en: 'What the project shows' },
-        items: [
-          {
-            fr: "Partir d'un vrai besoin personnel et en faire un produit utilisé au quotidien.",
-            en: 'Starting from a real personal need and turning it into a product used every day.',
-          },
-          {
-            fr: 'Itérer vite à partir de tests réels : 37 versions en deux semaines environ.',
-            en: 'Iterating fast from real-world tests: 37 versions in about two weeks.',
-          },
-          {
-            fr: "Arbitrer coût, fiabilité et simplicité : aucun coût d'hébergement ni d'API, hors ligne d'abord.",
-            en: 'Balancing cost, reliability and simplicity: no hosting or API costs, offline first.',
-          },
-        ],
-      },
     ],
     links: [
       {
@@ -678,6 +713,21 @@ export const projects = [
       fr: "Les places ouvrent 48 heures avant chaque séance, à heure fixe, et partent en quelques heures. Le bot appelle directement l'API de la plateforme de réservation, tourne sur GitHub Actions et me prévient par notification.",
       en: "Slots open 48 hours before each session, at a fixed time, and are gone within hours. The bot calls the booking platform's API directly, runs on GitHub Actions and notifies me.",
     },
+    // Lecture en trente secondes, en haut de la fiche.
+    brief: {
+      need: {
+        fr: 'Les places ouvrent à heure fixe, 48 heures avant la séance, et partent en quelques heures.',
+        en: 'Slots open at a fixed time, 48 hours before the session, and are gone within hours.',
+      },
+      done: {
+        fr: "J'ai retrouvé l'API de la plateforme, puis écrit un bot qui réserve à la seconde et me prévient.",
+        en: "I worked out the platform's API, then wrote a bot that books to the second and notifies me.",
+      },
+      result: {
+        fr: 'En production depuis octobre 2026 : plus de 640 exécutions réussies, sans serveur à entretenir.',
+        en: 'In production since October 2026: more than 640 successful runs, with no server to maintain.',
+      },
+    },
     role: { fr: 'Conception et développement, seul', en: 'Design and development, solo' },
     stack: ['Python', 'requests', 'PyYAML', 'GitHub Actions', 'cron-job.org', 'ntfy', 'gitleaks', 'Dependabot'],
     facts: [
@@ -685,8 +735,8 @@ export const projects = [
         value: { fr: '0,01 s', en: '0.01 s' },
         label: { fr: "après l'ouverture, mesuré en test", en: 'after opening, measured in a test' },
       },
-      { value: '60+', label: { fr: 'exécutions automatiques réussies', en: 'successful automated runs' } },
-      { value: '~700', label: { fr: 'lignes de Python, 5 modules', en: 'lines of Python, 5 modules' } },
+      { value: '640+', label: { fr: 'exécutions automatiques réussies', en: 'successful automated runs' } },
+      { value: '~1 300', label: { fr: 'lignes de Python, 8 modules', en: 'lines of Python, 8 modules' } },
     ],
     sections: [
       {
@@ -816,12 +866,27 @@ export const projects = [
     kind: { fr: 'Projet personnel', en: 'Personal project' },
     period: { fr: 'Depuis novembre 2026', en: 'Since November 2026' },
     tagline: {
-      fr: "Un assistant personnel de recherche d'emploi : un serveur auto-hébergé et une app iPhone.",
-      en: 'A personal job-search assistant: a self-hosted server and an iPhone app.',
+      fr: "Un assistant personnel de recherche d'emploi : un serveur auto-hébergé, une interface web et une app iPhone.",
+      en: 'A personal job-search assistant: a self-hosted server, a web interface and an iPhone app.',
     },
     summary: {
-      fr: "Un serveur Python auto-hébergé collecte des offres par l'API officielle de France Travail, les filtre selon le temps de trajet et leur attribue une note. Une app iPhone en SwiftUI permet de les trier, d'adapter son CV à une offre et de préparer une lettre de motivation.",
-      en: "A self-hosted Python server collects job offers through France Travail's official API, filters them by commute time and scores them. A SwiftUI iPhone app is used to sort them, tailor a résumé to an offer and draft a cover letter.",
+      fr: "Un serveur Python auto-hébergé collecte des offres auprès de plusieurs sources, les filtre selon le temps de trajet et leur attribue une note. Une interface web et une app iPhone en SwiftUI permettent de les trier, d'adapter son CV à une offre et de préparer une lettre de motivation.",
+      en: "A self-hosted Python server collects job offers from several sources, filters them by commute time and scores them. A web interface and a SwiftUI iPhone app are used to sort them, tailor a résumé to an offer and draft a cover letter.",
+    },
+    // Lecture en trente secondes, en haut de la fiche.
+    brief: {
+      need: {
+        fr: 'Réunir les offres de plusieurs sources, sans doublon, et voir tout de suite les plus pertinentes.',
+        en: 'Bringing offers from several sources together, without duplicates, and seeing the most relevant ones first.',
+      },
+      done: {
+        fr: "Le serveur, l'interface web et l'app iPhone.",
+        en: 'The server, the web interface and the iPhone app.',
+      },
+      result: {
+        fr: "Le serveur tourne chaque jour sur mon Mac et lance trois recherches. L'app iPhone reste à installer sur mon téléphone.",
+        en: 'The server runs every day on my Mac and launches three searches. The iPhone app still has to be installed on my phone.',
+      },
     },
     role: { fr: 'Conception et développement, seul', en: 'Design and development, solo' },
     stack: [
@@ -841,21 +906,21 @@ export const projects = [
       'ntfy',
     ],
     facts: [
-      { value: '~6 700', label: { fr: 'lignes de Python', en: 'lines of Python' } },
-      { value: '~7 000', label: { fr: 'lignes de Swift', en: 'lines of Swift' } },
-      { value: '134 + 45', label: { fr: 'tests pytest et XCTest', en: 'pytest and XCTest tests' } },
+      { value: '~22 700', label: { fr: 'lignes de Python, hors tests', en: 'lines of Python, tests excluded' } },
+      { value: '~12 600', label: { fr: 'lignes de Swift, hors tests', en: 'lines of Swift, tests excluded' } },
+      { value: '316 + 66', label: { fr: 'tests pytest et XCTest', en: 'pytest and XCTest tests' } },
     ],
     sections: [
       {
         title: { fr: 'Fonctionnement', en: 'How it works' },
         items: [
           {
-            fr: "Serveur FastAPI avec SQLite (migrations Alembic) et un worker APScheduler qui lance les recherches plusieurs fois par jour, le tout en Docker Compose.",
-            en: 'FastAPI server with SQLite (Alembic migrations) and an APScheduler worker that runs searches several times a day, all in Docker Compose.',
+            fr: "Serveur FastAPI avec SQLite (migrations Alembic) et un worker APScheduler qui lance les recherches à 8 h, 13 h et 19 h, le tout en Docker Compose.",
+            en: 'FastAPI server with SQLite (Alembic migrations) and an APScheduler worker that runs searches at 8 am, 1 pm and 7 pm, all in Docker Compose.',
           },
           {
-            fr: "Offres collectées par l'API officielle France Travail, avec dédoublonnage.",
-            en: "Offers collected through France Travail's official API, with de-duplication.",
+            fr: "Offres collectées auprès de plusieurs sources, dont une API publique de l'État, avec dédoublonnage.",
+            en: 'Offers collected from several sources, including a French government API, with de-duplication.',
           },
           {
             fr: "Temps de trajet calculé avec les API officielles d'Île-de-France Mobilités et de la SNCF, avec une estimation par la distance si elles ne répondent pas.",
@@ -868,6 +933,10 @@ export const projects = [
           {
             fr: "CV adapté à une offre et lettre de motivation, générés en PDF à partir de gabarits Jinja2, avec un contrôle qui interdit d'inventer une compétence absente du profil.",
             en: 'A résumé tailored to an offer and a cover letter, generated as PDFs from Jinja2 templates, with a check that forbids inventing a skill missing from the profile.',
+          },
+          {
+            fr: "Interface web servie par le même serveur, sans outil de build : tableau de bord, offres et profil.",
+            en: 'Web interface served by the same server, with no build tool: dashboard, offers and profile.',
           },
           {
             fr: 'App iPhone (iOS 17, SwiftUI, architecture MVVM) : offres, recherches, sources, profil et réglages.',
@@ -896,12 +965,16 @@ export const projects = [
         title: { fr: 'Où en est le projet', en: 'Where the project stands' },
         items: [
           {
-            fr: 'Prototype : les deux premières phases sont terminées, la suite est en cours.',
-            en: 'Prototype: the first two phases are done, the next one is in progress.',
+            fr: "Le serveur et l'interface web sont en service sur mon Mac. Il reste des finitions, et l'app iPhone à installer sur mon téléphone.",
+            en: 'The server and the web interface are in use on my Mac. Finishing touches remain, and the iPhone app still has to be installed on my phone.',
           },
           {
-            fr: "Les connecteurs vers les API officielles sont testés sur des réponses simulées, en attendant les accès à ces API.",
-            en: 'The connectors to the official APIs are tested against simulated responses, while waiting for access to those APIs.',
+            fr: "L'accès à l'API de France Travail m'a été refusé, car elle n'est pas ouverte à un usage individuel. Le connecteur est écrit et testé, mais désactivé : d'autres sources prennent le relais.",
+            en: "My access to France Travail's API was refused, as it is not open to individual use. The connector is written and tested but disabled: other sources take over.",
+          },
+          {
+            fr: 'Conçu et développé seul, avec un assistant IA de programmation.',
+            en: 'Designed and built on my own, with an AI coding assistant.',
           },
         ],
       },
@@ -924,6 +997,21 @@ export const projects = [
       fr: 'Projet du cours de programmation système et réseau : écouter sur un port, lire et valider les requêtes HTTP, servir des fichiers et chiffrer la connexion avec TLS, sans bibliothèque web.',
       en: 'Project for the systems and network programming course: listening on a port, reading and validating HTTP requests, serving files and encrypting the connection with TLS, without any web library.',
     },
+    // Lecture en trente secondes, en haut de la fiche.
+    brief: {
+      need: {
+        fr: 'Comprendre ce que font HTTP et TLS sous un framework web, en partant des sockets.',
+        en: 'Understanding what HTTP and TLS do underneath a web framework, starting from sockets.',
+      },
+      done: {
+        fr: 'Tout le serveur : réseau, lecture des requêtes, fichiers, chiffrement et journal.',
+        en: 'The whole server: networking, request parsing, files, encryption and logging.',
+      },
+      result: {
+        fr: 'Environ 640 lignes de C, et un serveur qui répond en TLS 1.3.',
+        en: 'About 640 lines of C, and a server that answers over TLS 1.3.',
+      },
+    },
     role: { fr: 'Réalisé seul', en: 'Built solo' },
     stack: ['C', { fr: 'Sockets POSIX', en: 'POSIX sockets' }, 'OpenSSL', 'Makefile', 'Linux'],
     facts: [
@@ -935,6 +1023,10 @@ export const projects = [
       {
         title: { fr: 'Ce que fait le serveur', en: 'What the server does' },
         items: [
+          {
+            fr: 'Programmation système sous Linux : sockets, processus, signaux et gestion de la mémoire.',
+            en: 'Systems programming on Linux: sockets, processes, signals and memory management.',
+          },
           {
             fr: 'Sockets TCP et un processus par client, créé avec fork.',
             en: 'TCP sockets and one process per client, created with fork.',
@@ -961,19 +1053,6 @@ export const projects = [
           },
         ],
       },
-      {
-        title: { fr: 'Ce que le projet montre', en: 'What the project shows' },
-        items: [
-          {
-            fr: 'Comprendre ce que font HTTP et TLS sous un framework web.',
-            en: 'Understanding what HTTP and TLS do underneath a web framework.',
-          },
-          {
-            fr: 'Programmer au niveau système sous Linux : sockets, processus, signaux et gestion de la mémoire.',
-            en: 'Programming at system level on Linux: sockets, processes, signals and memory management.',
-          },
-        ],
-      },
     ],
     links: [],
     repoNote: { fr: 'Dépôt privé', en: 'Private repository' },
@@ -994,9 +1073,24 @@ export const projects = [
       fr: "Projet de robotique sur deux semestres : étude et simulation d'abord, prototype réel ensuite. La synchronisation entre la pince et le passage de l'objet se fait par programmation, pas par un mécanisme câblé.",
       en: 'A two-semester robotics project: study and simulation first, a real prototype next. The gripper is synchronised with the passing object in software, not through a wired mechanism.',
     },
+    // Lecture en trente secondes, en haut de la fiche.
+    brief: {
+      need: {
+        fr: 'Saisir au bon moment un objet qui avance sur un convoyeur, puis le déposer dans une caisse.',
+        en: 'Grabbing an object at the right moment as it moves along a conveyor, then dropping it into a crate.',
+      },
+      done: {
+        fr: 'Je suis responsable du logiciel : synchronisation de la pince, commande à distance et supervision.',
+        en: 'I am in charge of the software: gripper synchronisation, remote control and supervision.',
+      },
+      result: {
+        fr: 'Cahier des charges rédigé, étude et simulation en cours. Le prototype réel est prévu au second semestre.',
+        en: 'Specification written, study and simulation in progress. The real prototype is planned for the second semester.',
+      },
+    },
     role: {
-      fr: 'Rôle C : logiciel, communication et intégration',
-      en: 'Role C: software, communication and integration',
+      fr: 'Logiciel, communication et intégration',
+      en: 'Software, communication and integration',
     },
     team: {
       fr: 'Alexandre : mécanique et cinématique. Benjamin : capteurs et électronique.',
