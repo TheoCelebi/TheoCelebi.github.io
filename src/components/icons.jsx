@@ -21,6 +21,22 @@ function Icon({ size = 20, children }) {
   );
 }
 
+export function PauseIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M8 5v14M16 5v14" strokeWidth="4" />
+    </Icon>
+  );
+}
+
+export function PlayIcon(props) {
+  return (
+    <Icon {...props}>
+      <path d="M7 4v16l12-8z" fill="currentColor" />
+    </Icon>
+  );
+}
+
 export function SunIcon(props) {
   return (
     <Icon {...props}>

@@ -5,6 +5,7 @@ import { labSection, projectsSection } from '../content/site.js';
 import { countTech, filterTechs, techLabel, usesTech } from '../content/techs.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { pageHref, technoHref } from '../hooks/useRoute.js';
+import MotionToggle from './MotionToggle.jsx';
 import ProjectCard from './ProjectCard.jsx';
 import Reveal from './Reveal.jsx';
 import SectionHeading, { HeadingLevelContext } from './SectionHeading.jsx';
@@ -63,18 +64,23 @@ export function ProjectGrid({ list, headingLevel = 3 }) {
   const spans = gridSpans(list);
 
   return (
-    <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-12">
-      {list.map((project, index) => (
-        <ProjectCard
-          key={project.slug}
-          project={project}
-          featured={Boolean(project.featured)}
-          headingLevel={headingLevel}
-          delay={project.featured ? 0 : (index % 3) * 80}
-          className={spans[index]}
-        />
-      ))}
-    </div>
+    <>
+      <div className="mb-3 -mt-4 flex md:-mt-6 md:justify-end">
+        <MotionToggle />
+      </div>
+      <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-12">
+        {list.map((project, index) => (
+          <ProjectCard
+            key={project.slug}
+            project={project}
+            featured={Boolean(project.featured)}
+            headingLevel={headingLevel}
+            delay={project.featured ? 0 : (index % 3) * 80}
+            className={spans[index]}
+          />
+        ))}
+      </div>
+    </>
   );
 }
 

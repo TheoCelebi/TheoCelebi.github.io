@@ -23,6 +23,8 @@ export const ui = {
   switchLang: { fr: 'Switch to English', en: 'Passer en français' },
   toDark: { fr: 'Passer au thème sombre', en: 'Switch to dark theme' },
   toLight: { fr: 'Passer au thème clair', en: 'Switch to light theme' },
+  stopMotion: { fr: 'Arrêter les animations', en: 'Stop animations' },
+  startMotion: { fr: 'Relancer les animations', en: 'Play animations' },
   backToTop: { fr: 'Haut de page', en: 'Back to top' },
   builtWith: {
     fr: 'Conçu et développé avec React, Vite et Tailwind CSS.',
