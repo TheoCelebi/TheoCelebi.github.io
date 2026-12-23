@@ -1,12 +1,27 @@
 /**
  * Briques communes aux scènes animées des cartes de projet.
- * Les couleurs sont celles du thème : une scène suit le mode clair, le mode sombre et l'accent de la page.
+ * Une façade est une couverture en couleur : ses encres sont fixes, définies dans styles/scenes.css.
+ * Texte clair sur RED, BLUE, VIOLET, LEAF et NAVY ; texte INK sur toutes les autres.
  */
 export const INK = 'var(--ink)';
 export const PAPER = 'var(--paper)';
-export const ACCENT = 'var(--accent)';
-export const ON_ACCENT = 'var(--on-accent)';
 export const SOFT = 'var(--soft)';
+
+export const RED = 'var(--c-red)';
+export const BLUE = 'var(--c-blue)';
+export const VIOLET = 'var(--c-violet)';
+export const LEAF = 'var(--c-leaf)';
+export const NAVY = 'var(--c-navy)';
+
+export const YELLOW = 'var(--c-yellow)';
+export const ORANGE = 'var(--c-orange)';
+export const SALMON = 'var(--c-salmon)';
+export const PINK = 'var(--c-pink)';
+export const LAVENDER = 'var(--c-lavender)';
+export const PERIWINKLE = 'var(--c-periwinkle)';
+export const CYAN = 'var(--c-cyan)';
+export const MINT = 'var(--c-mint)';
+export const GREEN = 'var(--c-green)';
 
 const FONTS = {
   body: { fontFamily: 'var(--font-sans)', fontWeight: 700 },

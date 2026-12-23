@@ -4,15 +4,47 @@
  * décalage et --e sa courbe. Une boucle commence et finit sur le dessin de base : les images
  * clés sans 0 % ni 100 % repartent donc du style de l'élément, sans saut.
  * Seuls transform, opacity et le tracé des traits bougent.
+ *
+ * Une façade est une couverture en couleur : comme un livre, elle a les mêmes encres de jour et de
+ * nuit. --ink et --paper sont donc fixés ici, et ne s'inversent pas avec le thème.
  */
 @layer components {
   .scene {
+    --ink: #0b0b0b;
+    --paper: #ffffff;
+    --soft: #efefef;
+
+    /* Encres foncées : texte clair dessus. */
+    --c-red: #e0202b;
+    --c-blue: #1f62d8;
+    --c-violet: #6d2fd5;
+    --c-leaf: #1a8540;
+    --c-navy: #141c3f;
+
+    /* Encres claires : texte noir dessus. */
+    --c-yellow: #ffcd1f;
+    --c-orange: #ff9533;
+    --c-salmon: #ff9c86;
+    --c-pink: #ff7aa8;
+    --c-lavender: #cba9ff;
+    --c-periwinkle: #8ea8ff;
+    --c-cyan: #a4e6f4;
+    --c-mint: #86dfbd;
+    --c-green: #7ed36c;
+
     display: block;
     width: 100%;
     height: auto;
     border: var(--border-w) solid var(--line);
-    background-color: var(--surface);
     overflow: hidden;
+  }
+
+  /* La nuit, le papier prend le blanc cassé du thème sombre ; le rouge et le vert foncent avec lui. */
+  :root[data-theme='dark'] .scene {
+    --ink: #12100e;
+    --paper: #f5f0e6;
+    --c-red: #d01a26;
+    --c-leaf: #167a3a;
   }
 
   .scene [data-a] {

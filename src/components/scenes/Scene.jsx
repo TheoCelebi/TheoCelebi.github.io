@@ -8,18 +8,19 @@ import JobPilotScene from './JobPilotScene.jsx';
 import PoolScene from './PoolScene.jsx';
 import SourceScene from './SourceScene.jsx';
 import TaskBoardScene from './TaskBoardScene.jsx';
+import { CYAN, GREEN, LAVENDER, MINT, NAVY, ORANGE, PERIWINKLE, SALMON, YELLOW } from './parts.jsx';
 
-/** Une scène par projet, avec la durée de sa boucle : aucune ne bat en même temps que sa voisine. */
+/** Une scène par projet : la durée de sa boucle (aucune ne bat en même temps que sa voisine) et son fond. */
 const SCENES = {
-  'blind-reck': [BlindReckScene, '11s'],
-  source: [SourceScene, '10s'],
-  'gestion-courses-cuisine': [GroceriesScene, '11.5s'],
-  taskboard: [TaskBoardScene, '10.5s'],
-  'carnet-de-cuisine': [CookbookScene, '9.5s'],
-  'bot-piscine': [PoolScene, '9s'],
-  jobpilot: [JobPilotScene, '10s'],
-  'serveur-https-c': [HttpsScene, '11s'],
-  'bras-pick-and-place': [ArmScene, '9s'],
+  'blind-reck': [BlindReckScene, '11s', YELLOW],
+  source: [SourceScene, '10s', SALMON],
+  'gestion-courses-cuisine': [GroceriesScene, '11.5s', GREEN],
+  taskboard: [TaskBoardScene, '10.5s', PERIWINKLE],
+  'carnet-de-cuisine': [CookbookScene, '9.5s', ORANGE],
+  'bot-piscine': [PoolScene, '9s', CYAN],
+  jobpilot: [JobPilotScene, '10s', LAVENDER],
+  'serveur-https-c': [HttpsScene, '11s', NAVY],
+  'bras-pick-and-place': [ArmScene, '9s', MINT],
 };
 
 /**
@@ -29,7 +30,7 @@ const SCENES = {
  */
 export default function Scene({ slug, className = '' }) {
   const ref = useRef(null);
-  const [Drawing, duration] = SCENES[slug] ?? [];
+  const [Drawing, duration, background] = SCENES[slug] ?? [];
 
   useEffect(() => {
     const node = ref.current;
@@ -59,7 +60,7 @@ export default function Scene({ slug, className = '' }) {
       ref={ref}
       viewBox="0 0 640 400"
       className={`scene ${className}`}
-      style={{ '--d': duration }}
+      style={{ '--d': duration, backgroundColor: background }}
       aria-hidden="true"
       focusable="false"
     >
@@ -67,7 +68,12 @@ export default function Scene({ slug, className = '' }) {
         <pattern id={`trame-${slug}`} width="9" height="9" patternUnits="userSpaceOnUse">
           <circle cx="4.5" cy="4.5" r="2.1" fill="var(--ink)" />
         </pattern>
+        <pattern id={`fond-${slug}`} width="16" height="16" patternUnits="userSpaceOnUse">
+          <circle cx="4" cy="4" r="3" fill="var(--paper)" />
+          <circle cx="12" cy="12" r="3" fill="var(--paper)" />
+        </pattern>
       </defs>
+      <path d="M640 0V400H250Z" fill={`url(#fond-${slug})`} opacity={background === NAVY ? 0.08 : 0.3} />
       <Drawing />
     </svg>
   );

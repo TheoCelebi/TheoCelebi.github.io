@@ -1,5 +1,5 @@
 import { useLanguage } from '../../context/LanguageContext.jsx';
-import { ACCENT, INK, ON_ACCENT, PAPER, Txt, anim } from './parts.jsx';
+import { BLUE, CYAN, GREEN, INK, LAVENDER, ORANGE, PAPER, RED, Txt, YELLOW, anim } from './parts.jsx';
 
 const LOG = [
   { path: '/', status: 200, y: 268 },
@@ -10,7 +10,7 @@ const LOG = [
 function Packet({ name, children }) {
   return (
     <g {...anim(name, { e: 'linear', opacity: 0 })}>
-      <rect x={259} y={134} width={122} height={44} fill={PAPER} />
+      <rect x={259} y={134} width={122} height={44} fill={YELLOW} />
       <Txt x={320} y={163} size={20} anchor="middle" font="mono">
         {children}
       </Txt>
@@ -24,8 +24,8 @@ export default function HttpsScene() {
 
   return (
     <>
-      <rect width={640} height={400} fill={INK} />
-      <path d="M150 122H490M150 190H490" stroke={PAPER} strokeWidth="5" />
+      <rect x={150} y={122} width={340} height={68} fill={BLUE} />
+      <path d="M150 122H490M150 190H490" stroke={CYAN} strokeWidth="5" />
       <Txt x={320} y={164} size={21} anchor="middle" fill={PAPER} font="mono">
         {t({ fr: 'tunnel chiffré', en: 'encrypted tunnel' })}
       </Txt>
@@ -39,19 +39,19 @@ export default function HttpsScene() {
         strokeWidth="9"
         {...anim('https-shackle', { transformOrigin: '100% 100%' })}
       />
-      <rect x={182} y={60} width={62} height={48} fill={ACCENT} stroke={PAPER} strokeWidth="5" />
-      <rect x={209} y={75} width={8} height={18} fill={ON_ACCENT} />
+      <rect x={182} y={60} width={62} height={48} fill={YELLOW} stroke={PAPER} strokeWidth="5" />
+      <rect x={209} y={75} width={8} height={18} fill={INK} />
       <g {...anim('https-tls')}>
         <Txt x={264} y={96} size={38} fill={PAPER} font="display">
           TLS 1.3
         </Txt>
       </g>
 
-      <rect x={28} y={98} width={126} height={116} fill={PAPER} />
+      <rect x={28} y={98} width={126} height={116} fill={CYAN} />
       <Txt x={91} y={164} size={26} anchor="middle">
         client
       </Txt>
-      <rect x={486} y={98} width={126} height={116} fill={PAPER} />
+      <rect x={486} y={98} width={126} height={116} fill={LAVENDER} />
       <Txt x={549} y={150} size={26} anchor="middle">
         {t({ fr: 'serveur', en: 'server' })}
       </Txt>
@@ -60,8 +60,8 @@ export default function HttpsScene() {
       </Txt>
       {/* Un processus par client, créé avec fork. */}
       <g {...anim('https-fork', { opacity: 0 })}>
-        <rect x={494} y={40} width={110} height={44} fill={ACCENT} stroke={PAPER} strokeWidth="5" />
-        <Txt x={549} y={70} size={23} anchor="middle" fill={ON_ACCENT} font="mono">
+        <rect x={494} y={40} width={110} height={44} fill={ORANGE} stroke={PAPER} strokeWidth="5" />
+        <Txt x={549} y={70} size={23} anchor="middle" font="mono">
           fork()
         </Txt>
       </g>
@@ -76,9 +76,7 @@ export default function HttpsScene() {
             y={line.y}
             width={82}
             height={42}
-            fill={line.status === 200 ? PAPER : INK}
-            stroke={PAPER}
-            strokeWidth="4"
+            fill={line.status === 200 ? GREEN : RED}
           />
           <Txt x={571} y={line.y + 30} size={26} anchor="middle" fill={line.status === 200 ? INK : PAPER} font="mono">
             {line.status}

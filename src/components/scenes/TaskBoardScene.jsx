@@ -1,5 +1,5 @@
 import { useLanguage } from '../../context/LanguageContext.jsx';
-import { ACCENT, INK, ON_ACCENT, PAPER, Txt, anim } from './parts.jsx';
+import { BLUE, GREEN, INK, ORANGE, PAPER, RED, Txt, YELLOW, anim } from './parts.jsx';
 
 const hexagon = (cx, cy, r) =>
   [90, 150, 210, 270, 330, 30]
@@ -24,7 +24,7 @@ function Requests({ x, y, shift = 0 }) {
       cx={146}
       cy={164}
       r={10}
-      fill={ACCENT}
+      fill={YELLOW}
       stroke={INK}
       strokeWidth="3"
       {...anim('scene-travel', {
@@ -42,7 +42,7 @@ function Requests({ x, y, shift = 0 }) {
 function Pod({ cy, ready = true }) {
   return (
     <>
-      <polygon points={hexagon(330, cy, 68)} fill={ready ? INK : PAPER} stroke={INK} strokeWidth="5" />
+      <polygon points={hexagon(330, cy, 68)} fill={ready ? BLUE : PAPER} stroke={INK} strokeWidth="5" />
       <Txt x={330} y={cy + 2} size={29} anchor="middle" fill={ready ? PAPER : INK}>
         web
       </Txt>
@@ -69,9 +69,9 @@ export default function TaskBoardScene() {
       </g>
 
       <rect x={28} y={116} width={118} height={96} fill={PAPER} stroke={INK} strokeWidth="5" />
-      <rect x={28} y={116} width={118} height={24} fill={INK} />
+      <rect x={28} y={116} width={118} height={24} fill={ORANGE} stroke={INK} strokeWidth="5" />
       {[42, 58, 74].map((x) => (
-        <circle key={x} cx={x} cy={128} r={4.5} fill={PAPER} />
+        <circle key={x} cx={x} cy={128} r={4.5} fill={INK} />
       ))}
       <rect x={44} y={156} width={86} height={9} fill={INK} />
       <rect x={44} y={174} width={62} height={9} fill={INK} />
@@ -87,8 +87,8 @@ export default function TaskBoardScene() {
         </g>
       </g>
       <g {...anim('task-burst', { opacity: 0 })}>
-        <polygon points={burst(330, 244)} fill={ACCENT} stroke={INK} strokeWidth="5" />
-        <path d="M308 222L352 266M352 222L308 266" stroke={ON_ACCENT} strokeWidth="12" />
+        <polygon points={burst(330, 244)} fill={RED} stroke={INK} strokeWidth="5" />
+        <path d="M308 222L352 266M352 222L308 266" stroke={PAPER} strokeWidth="12" />
       </g>
 
       <path
@@ -97,7 +97,7 @@ export default function TaskBoardScene() {
         stroke={INK}
         strokeWidth="5"
       />
-      <ellipse cx={545} cy={118} rx={63} ry={21} fill={ACCENT} stroke={INK} strokeWidth="5" />
+      <ellipse cx={545} cy={118} rx={63} ry={21} fill={YELLOW} stroke={INK} strokeWidth="5" />
       <Txt x={545} y={190} size={27} anchor="middle">
         {t({ fr: 'base', en: 'data' })}
       </Txt>
@@ -109,12 +109,12 @@ export default function TaskBoardScene() {
         </Txt>
       </g>
       <g {...anim('task-line-2', { opacity: 0 })}>
-        <Txt x={46} y={364} size={24} fill={PAPER} font="mono">
+        <Txt x={46} y={364} size={24} fill={YELLOW} font="mono">
           {t({ fr: 'nouvelle instance : 0/1', en: 'new instance: 0/1' })}
         </Txt>
       </g>
       <g {...anim('task-line-3')}>
-        <Txt x={46} y={364} size={24} fill={PAPER} font="mono">
+        <Txt x={46} y={364} size={24} fill={GREEN} font="mono">
           {t({ fr: '60 requêtes sur 60 réussies', en: '60 of 60 requests succeeded' })}
         </Txt>
       </g>

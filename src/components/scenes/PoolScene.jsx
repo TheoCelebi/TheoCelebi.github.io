@@ -1,5 +1,5 @@
 import { useLanguage } from '../../context/LanguageContext.jsx';
-import { ACCENT, INK, ON_ACCENT, PAPER, Txt, anim, tone } from './parts.jsx';
+import { BLUE, INK, LEAF, ORANGE, PAPER, PERIWINKLE, RED, SALMON, Txt, YELLOW, anim, tone } from './parts.jsx';
 
 const SLOTS = [360, 448, 536].flatMap((x) => [40, 116].map((y) => ({ x, y })));
 const MINE = { x: 448, y: 116 };
@@ -19,12 +19,12 @@ export default function PoolScene() {
       </Txt>
       {['00:03', '00:02', '00:01', '00:00'].map((time, index) => (
         <g key={time} {...anim(`pool-count-${3 - index}`, index < 3 ? { opacity: 0 } : {})}>
-          <Txt x={24} y={188} size={134} font="display">
+          <Txt x={24} y={188} size={134} fill={index === 3 ? RED : INK} font="display">
             {time}
           </Txt>
         </g>
       ))}
-      <rect x={28} y={218} width={16} height={16} fill={ACCENT} />
+      <rect x={28} y={218} width={16} height={16} fill={LEAF} />
       <Txt x={54} y={234} size={21} font="mono">
         {t({ fr: 'connecté 5 min avant', en: 'login 5 min early' })}
       </Txt>
@@ -46,24 +46,25 @@ export default function PoolScene() {
         ))}
       </g>
       <g {...anim('pool-mine')}>
-        <rect {...MINE} width={76} height={64} fill={ACCENT} stroke={INK} strokeWidth="5" />
-        <path d="M466 148L480 164L508 130" fill="none" stroke={ON_ACCENT} strokeWidth="10" />
+        <rect {...MINE} width={76} height={64} fill={LEAF} stroke={INK} strokeWidth="5" />
+        <path d="M466 148L480 164L508 130" fill="none" stroke={PAPER} strokeWidth="10" />
       </g>
 
       {/* Le bassin : deux vagues, et un nageur entre les deux. */}
-      <path d={wave(300, 22)} fill={PAPER} stroke={INK} strokeWidth="5" {...anim('pool-wave-back', { d: '4s', e: 'linear' })} />
+      <path d={wave(300, 22)} fill={PERIWINKLE} stroke={INK} strokeWidth="5" {...anim('pool-wave-back', { d: '4s', e: 'linear' })} />
       <g {...anim('pool-swim', { d: '11s', w: '-3.04s', e: 'linear', transform: 'translateX(150px)' })}>
         <g {...anim('pool-bob', { d: '1.6s' })}>
-          <path d="M-44 312L-14 296L20 316" fill="none" stroke={INK} strokeWidth="12" strokeLinejoin="round" />
-          <circle cx={26} cy={300} r={18} fill={PAPER} stroke={INK} strokeWidth="5" />
-          <path d="M9 296A18 18 0 0 1 43 296Z" fill={ACCENT} stroke={INK} strokeWidth="5" />
+          <path d="M-44 312L-14 296L20 316" fill="none" stroke={INK} strokeWidth="19" strokeLinejoin="round" />
+          <path d="M-42 311L-14 296L20 316" fill="none" stroke={SALMON} strokeWidth="9" strokeLinejoin="round" />
+          <circle cx={26} cy={300} r={18} fill={SALMON} stroke={INK} strokeWidth="5" />
+          <path d="M9 296A18 18 0 0 1 43 296Z" fill={ORANGE} stroke={INK} strokeWidth="5" />
         </g>
       </g>
-      <path d={wave(334, 26)} fill={ACCENT} stroke={INK} strokeWidth="5" {...anim('pool-wave-front', { d: '3s', e: 'linear' })} />
+      <path d={wave(334, 26)} fill={BLUE} stroke={INK} strokeWidth="5" {...anim('pool-wave-front', { d: '3s', e: 'linear' })} />
 
       <g {...anim('pool-notice')}>
-        <rect x={334} y={204} width={284} height={76} fill={ACCENT} />
-        <rect x={326} y={196} width={284} height={76} fill={INK} stroke={PAPER} strokeWidth="4" />
+        <rect x={334} y={204} width={284} height={76} fill={YELLOW} stroke={INK} strokeWidth="4" />
+        <rect x={326} y={196} width={284} height={76} fill={INK} />
         <Txt x={346} y={229} size={27} fill={PAPER}>
           {t({ fr: 'Place réservée', en: 'Spot booked' })}
         </Txt>

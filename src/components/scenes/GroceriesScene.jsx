@@ -1,16 +1,17 @@
 import { useLanguage } from '../../context/LanguageContext.jsx';
-import { ACCENT, INK, ON_ACCENT, PAPER, Txt, anim } from './parts.jsx';
+import { INK, ORANGE, PAPER, RED, Txt, YELLOW, anim } from './parts.jsx';
 
+// Une couleur par recette : la case d'un ingrédient dit d'où il vient.
 const RECIPES = [
-  { y: 58, lines: [{ fr: 'Pâtes tomate', en: 'Mozzarella' }, { fr: 'mozzarella', en: 'tomato pasta' }] },
-  { y: 222, lines: [{ fr: 'Risotto aux', en: 'Mushroom' }, { fr: 'champignons', en: 'risotto' }] },
+  { y: 58, color: RED, text: PAPER, lines: [{ fr: 'Pâtes tomate', en: 'Mozzarella' }, { fr: 'mozzarella', en: 'tomato pasta' }] },
+  { y: 222, color: ORANGE, text: INK, lines: [{ fr: 'Risotto aux', en: 'Mushroom' }, { fr: 'champignons', en: 'risotto' }] },
 ];
 const ROWS = [
-  { name: { fr: 'Tomates', en: 'Tomatoes' }, grams: 500, tick: 1 },
-  { name: { fr: 'Mozzarella', en: 'Mozzarella' }, grams: 250, tick: 2 },
-  { name: { fr: 'Oignons', en: 'Onions' }, grams: 200, sum: true },
-  { name: { fr: 'Riz', en: 'Rice' }, grams: 300 },
-  { name: { fr: 'Champignons', en: 'Mushrooms' }, grams: 350 },
+  { name: { fr: 'Tomates', en: 'Tomatoes' }, grams: 500, tick: 1, from: [RED] },
+  { name: { fr: 'Mozzarella', en: 'Mozzarella' }, grams: 250, tick: 2, from: [RED] },
+  { name: { fr: 'Oignons', en: 'Onions' }, grams: 200, sum: true, from: [RED, ORANGE] },
+  { name: { fr: 'Riz', en: 'Rice' }, grams: 300, from: [ORANGE] },
+  { name: { fr: 'Champignons', en: 'Mushrooms' }, grams: 350, from: [ORANGE] },
 ];
 
 /** Deux recettes remplissent la liste ; l'ingrédient qu'elles partagent est additionné. */
@@ -21,10 +22,10 @@ export default function GroceriesScene() {
     <>
       {RECIPES.map((recipe, index) => (
         <g key={recipe.y} {...anim(`courses-recipe-${index + 1}`)}>
-          <rect x={36} y={recipe.y + 8} width={218} height={112} fill={ACCENT} />
-          <rect x={28} y={recipe.y} width={218} height={112} fill={INK} />
+          <rect x={36} y={recipe.y + 8} width={218} height={112} fill={INK} />
+          <rect x={28} y={recipe.y} width={218} height={112} fill={recipe.color} stroke={INK} strokeWidth="5" />
           {recipe.lines.map((line, row) => (
-            <Txt key={row} x={46} y={recipe.y + 49 + row * 32} size={25} fill={PAPER}>
+            <Txt key={row} x={46} y={recipe.y + 49 + row * 32} size={25} fill={recipe.text}>
               {t(line)}
             </Txt>
           ))}
@@ -43,7 +44,9 @@ export default function GroceriesScene() {
         const y = 128 + index * 48;
         return (
           <g key={row.grams} {...anim(`courses-row-${index + 1}`)}>
-            <rect x={308} y={y} width={28} height={28} fill={PAPER} stroke={INK} strokeWidth="4" />
+            <rect x={308} y={y} width={28} height={28} fill={row.from[0]} />
+            {row.from[1] ? <path d={`M336 ${y}V${y + 28}H308Z`} fill={row.from[1]} /> : null}
+            <rect x={308} y={y} width={28} height={28} fill="none" stroke={INK} strokeWidth="4" />
             <Txt x={350} y={y + 23} size={23}>
               {t(row.name)}
             </Txt>
@@ -55,8 +58,8 @@ export default function GroceriesScene() {
                   </Txt>
                 </g>
                 <g {...anim('courses-after')}>
-                  <rect x={504} y={y - 4} width={96} height={36} fill={ACCENT} />
-                  <Txt x={592} y={y + 23} size={23} anchor="end" fill={ON_ACCENT} font="mono">
+                  <rect x={504} y={y - 4} width={96} height={36} fill={YELLOW} />
+                  <Txt x={592} y={y + 23} size={23} anchor="end" font="mono">
                     200 g
                   </Txt>
                 </g>
@@ -71,7 +74,7 @@ export default function GroceriesScene() {
                 <path
                   d={`M313 ${y + 13}L320 ${y + 22}L338 ${y - 3}`}
                   fill="none"
-                  stroke={ACCENT}
+                  stroke={INK}
                   strokeWidth="7"
                   pathLength="1"
                   strokeDasharray="1"

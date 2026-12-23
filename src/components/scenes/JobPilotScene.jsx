@@ -1,11 +1,11 @@
 import { useLanguage } from '../../context/LanguageContext.jsx';
-import { ACCENT, INK, ON_ACCENT, PAPER, Txt, anim } from './parts.jsx';
+import { GREEN, INK, ORANGE, PAPER, SALMON, Txt, YELLOW, anim } from './parts.jsx';
 
 // Offres fictives, les mêmes que sur la capture de la fiche. Dans l'ordre final, par note.
 const OFFERS = [
-  { id: 'a', title: { fr: 'Fullstack React', en: 'React full-stack' }, minutes: 24, score: 91 },
-  { id: 'b', title: { fr: 'Back-end Python', en: 'Python back end' }, minutes: 31, score: 86 },
-  { id: 'c', title: { fr: 'Web junior', en: 'Junior web' }, minutes: 38, score: 79 },
+  { id: 'a', title: { fr: 'Fullstack React', en: 'React full-stack' }, minutes: 24, score: 91, color: GREEN },
+  { id: 'b', title: { fr: 'Back-end Python', en: 'Python back end' }, minutes: 31, score: 86, color: YELLOW },
+  { id: 'c', title: { fr: 'Web junior', en: 'Junior web' }, minutes: 38, score: 79, color: ORANGE },
 ];
 
 function Offer({ offer, y, copy = false }) {
@@ -18,7 +18,7 @@ function Offer({ offer, y, copy = false }) {
         y={y}
         width={584}
         height={78}
-        fill={PAPER}
+        fill={copy ? SALMON : PAPER}
         stroke={INK}
         strokeWidth="5"
         strokeDasharray={copy ? '12 9' : undefined}
@@ -43,13 +43,12 @@ export default function JobPilotScene() {
     <>
       {OFFERS.map((offer, index) => {
         const y = 24 + index * 92;
-        const best = index === 0;
         return (
           <g key={offer.id} {...anim(`job-offer-${offer.id}`)}>
             <Offer offer={offer} y={y} />
             <g {...anim(`job-score-${offer.id}`)}>
-              <rect x={520} y={y} width={92} height={78} fill={best ? ACCENT : INK} stroke={INK} strokeWidth="5" />
-              <Txt x={566} y={y + 56} size={46} anchor="middle" fill={best ? ON_ACCENT : PAPER} font="display">
+              <rect x={520} y={y} width={92} height={78} fill={offer.color} stroke={INK} strokeWidth="5" />
+              <Txt x={566} y={y + 56} size={46} anchor="middle" font="display">
                 {offer.score}
               </Txt>
             </g>
@@ -61,7 +60,7 @@ export default function JobPilotScene() {
       </g>
       <g {...anim('job-summary')}>
         <rect x={28} y={312} width={584} height={54} fill={INK} />
-        <Txt x={50} y={347} size={23} fill={PAPER} font="mono">
+        <Txt x={50} y={347} size={23} fill={YELLOW} font="mono">
           {t({ fr: '1 doublon écarté, tri par note', en: '1 duplicate removed, by score' })}
         </Txt>
       </g>

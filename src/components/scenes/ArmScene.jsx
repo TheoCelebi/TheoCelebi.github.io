@@ -1,5 +1,5 @@
 import { useLanguage } from '../../context/LanguageContext.jsx';
-import { ACCENT, INK, PAPER, Txt, anim } from './parts.jsx';
+import { BLUE, INK, ORANGE, PAPER, RED, Txt, YELLOW, anim } from './parts.jsx';
 
 const SHOULDER = { x: 470, y: 250 };
 const REACH = 115;
@@ -16,7 +16,17 @@ const joint = (name, x, degrees) =>
   });
 
 function Item({ x, y }) {
-  return <rect x={x - SIZE / 2} y={y} width={SIZE} height={SIZE} fill={ACCENT} stroke={INK} strokeWidth="5" />;
+  return <rect x={x - SIZE / 2} y={y} width={SIZE} height={SIZE} fill={RED} stroke={INK} strokeWidth="5" />;
+}
+
+/** Un segment du bras : un trait orange cerné d'encre. */
+function Segment({ from, to, width }) {
+  return (
+    <>
+      <path d={`M${from} ${SHOULDER.y}H${to}`} stroke={INK} strokeWidth={width} />
+      <path d={`M${from} ${SHOULDER.y}H${to}`} stroke={ORANGE} strokeWidth={width - 10} />
+    </>
+  );
 }
 
 const STEPS = [
@@ -53,21 +63,22 @@ export default function ArmScene() {
       </g>
 
       <rect x={122} y={84} width={56} height={34} fill={INK} />
-      <path d="M150 118V214" stroke={ACCENT} strokeWidth="6" strokeDasharray="10 8" {...anim('arm-beam')} />
+      <path d="M150 118V214" stroke={RED} strokeWidth="6" strokeDasharray="10 8" {...anim('arm-beam')} />
       <Txt x={150} y={68} size={25} anchor="middle" font="mono">
         {t({ fr: 'capteur', en: 'sensor' })}
       </Txt>
 
+      <rect x={540} y={226} width={84} height={62} fill={BLUE} />
       <g {...anim('arm-item-fall', { opacity: 0 })}>
         <Item x={582} y={238} />
       </g>
       <path d="M540 226V288H624V226" fill="none" stroke={INK} strokeWidth="7" />
 
-      <rect x={436} y={250} width={68} height={62} fill={INK} />
+      <rect x={438} y={252} width={64} height={58} fill={ORANGE} stroke={INK} strokeWidth="5" />
       <g {...joint('arm-shoulder', SHOULDER.x, -98.8)}>
-        <path d={`M${SHOULDER.x} 250H${ELBOW}`} stroke={INK} strokeWidth="24" />
+        <Segment from={SHOULDER.x} to={ELBOW} width={28} />
         <g {...joint('arm-elbow', ELBOW, -69)}>
-          <path d={`M${ELBOW} 250H${WRIST}`} stroke={INK} strokeWidth="18" />
+          <Segment from={ELBOW} to={WRIST} width={23} />
           <g {...joint('arm-wrist', WRIST, 167.8)}>
             <g {...anim('arm-item-held', { opacity: 0 })}>
               <Item x={WRIST} y={270} />
@@ -85,7 +96,7 @@ export default function ArmScene() {
       <rect x={24} y={334} width={592} height={48} fill={INK} />
       {STEPS.map((step) => (
         <g key={step.name} {...anim(step.name, step.hidden ? { opacity: 0 } : {})}>
-          <Txt x={320} y={366} size={25} anchor="middle" fill={PAPER} font="mono">
+          <Txt x={320} y={366} size={25} anchor="middle" fill={YELLOW} font="mono">
             {t(step.text)}
           </Txt>
         </g>

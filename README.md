@@ -112,6 +112,8 @@ Tous les textes sont dans `src/content/`. Un texte bilingue s'écrit `{ fr: '…
 La façade animée d'une carte est un dessin SVG de `src/components/scenes/` : un fichier par
 projet, déclaré dans `Scene.jsx`, et ses images clés dans `src/styles/scenes.css`. Sans
 animation, on voit le dessin de base, qui est aussi la dernière image de la boucle.
+Chaque façade a son fond (dans `Scene.jsx`) et puise dans les encres communes `--c-…`
+de `scenes.css`. Elle ne s'inverse pas en thème sombre.
 
 Dans une fiche, un projet sans capture d'écran peut être illustré par un schéma, dessiné dans
 `src/components/Diagrams.jsx`. Son image de partage est `public/partage/<identifiant>.jpg`
