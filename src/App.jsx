@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import About from './components/About.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
@@ -67,6 +67,27 @@ function PageContent({ current, route }) {
   return <NotFoundPage isProject={Boolean(current.projectMissing)} />;
 }
 
+/**
+ * Pâté, la mascotte, arrive une fois la page prête : son code est chargé à part et ne retarde rien.
+ * S'il ne se charge pas, le site fonctionne sans lui.
+ */
+function MascotSlot(props) {
+  const [Mascot, setMascot] = useState(null);
+
+  useEffect(() => {
+    const load = () =>
+      import('./components/mascot/Mascot.jsx').then((module) => setMascot(() => module.default)).catch(() => {});
+    if (!('requestIdleCallback' in window)) {
+      const timer = setTimeout(load, 1500);
+      return () => clearTimeout(timer);
+    }
+    const idle = requestIdleCallback(load, { timeout: 4000 });
+    return () => cancelIdleCallback(idle);
+  }, []);
+
+  return Mascot ? <Mascot {...props} /> : null;
+}
+
 function Shell({ route }) {
   const { t } = useLanguage();
   const { theme } = useTheme();
@@ -132,6 +153,7 @@ function Shell({ route }) {
         <PageContent key={routeKey} current={current} route={route} />
       </main>
       <Footer />
+      <MascotSlot page={current.key} slug={project?.slug} techno={route.techno} />
     </>
   );
 }

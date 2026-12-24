@@ -1,0 +1,305 @@
+/*
+ * Pâté, la mascotte (components/mascot).
+ * .mascot suit le sol, .mascot-walk avance, le dessin bouge à l'intérieur.
+ * data-gait (walk, run, trot) et data-face (left, right) viennent de walker.js, data-mood de Mascot.jsx.
+ * Seuls lui et sa bulle reçoivent les clics : tout ce qu'il y a autour reste accessible.
+ */
+@layer components {
+  .mascot {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: 40;
+    pointer-events: none;
+  }
+
+  .mascot-walk {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 5.2rem;
+    height: 5rem;
+    --look-x: 0;
+    --look-y: 0;
+  }
+
+  .mascot-button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+  }
+
+  /* Il tombe du haut de la page, comme une goutte. */
+  .mascot-button[data-arriving] {
+    animation: mascot-fall 0.75s cubic-bezier(0.5, 0, 0.9, 0.6) both;
+  }
+
+  .m-drop {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .mascot-walk[data-face='left'] .m-drop {
+    transform: scaleX(-1);
+  }
+
+  /* ---------- Le corps ---------- */
+
+  .m-body {
+    transform-origin: 50px 86px;
+    animation: mascot-breathe 3.2s ease-in-out infinite;
+  }
+
+  .m-leg-left {
+    transform-origin: 41px 80px;
+  }
+
+  .m-leg-right {
+    transform-origin: 57px 80px;
+  }
+
+  .m-arm-right {
+    transform-origin: 73px 60px;
+  }
+
+  .m-pupils {
+    transform: translate(calc(var(--look-x) * 2.6px), calc(var(--look-y) * 3.4px));
+    transition: transform 0.12s ease-out;
+  }
+
+  .mascot-walk[data-face='left'] .m-pupils {
+    transform: translate(calc(var(--look-x) * -2.6px), calc(var(--look-y) * 3.4px));
+  }
+
+  .m-eyes {
+    transform-origin: 51px 56px;
+    animation: mascot-blink 4.6s linear infinite;
+  }
+
+  .m-eyes-closed,
+  .m-gasp,
+  .m-zzz {
+    opacity: 0;
+  }
+
+  /* ---------- Il marche ---------- */
+
+  .mascot-walk[data-gait] .m-leg {
+    animation: mascot-step 0.3s ease-in-out infinite alternate;
+  }
+
+  .mascot-walk[data-gait] .m-leg-right {
+    animation-delay: -0.3s;
+  }
+
+  .mascot-walk[data-gait='run'] .m-leg {
+    animation-duration: 0.16s;
+  }
+
+  .mascot-walk[data-gait='run'] .m-leg-right {
+    animation-delay: -0.16s;
+  }
+
+  .mascot-walk[data-gait] .m-body {
+    animation: mascot-bob 0.3s ease-in-out infinite alternate;
+  }
+
+  .mascot-walk[data-gait='run'] .m-body {
+    animation-duration: 0.16s;
+  }
+
+  /* ---------- Il réagit ---------- */
+
+  .mascot[data-mood='happy'] .m-drop {
+    animation: mascot-hop 0.42s ease-out 2;
+  }
+
+  .mascot[data-mood='happy'] .m-arm-right {
+    animation: mascot-wave 0.3s ease-in-out infinite alternate;
+  }
+
+  .mascot[data-mood='surprised'] .mascot-button {
+    animation: mascot-jump 0.55s cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+
+  .mascot[data-mood='surprised'] .m-gasp {
+    opacity: 1;
+  }
+
+  .mascot[data-mood='surprised'] .m-smile {
+    opacity: 0;
+  }
+
+  .mascot[data-mood='asleep'] :is(.m-eyes, .m-smile) {
+    opacity: 0;
+    animation: none;
+  }
+
+  .mascot[data-mood='asleep'] .m-eyes-closed {
+    opacity: 1;
+  }
+
+  .mascot[data-mood='asleep'] .m-zzz {
+    opacity: 1;
+    animation: mascot-snore 2.8s ease-in-out infinite;
+  }
+
+  /* ---------- Sa bulle ---------- */
+
+  .mascot-bubble {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 0.9rem);
+    width: max-content;
+    max-width: min(19.5rem, 100vw - 1.75rem);
+    padding: 0.7rem 2.6rem 0.75rem 0.85rem;
+    margin-left: var(--shift, 0);
+    border: var(--border-w) solid var(--line);
+    background-color: var(--surface);
+    box-shadow: 5px 5px 0 var(--accent);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.45;
+    pointer-events: auto;
+    transform-origin: var(--tail, 50%) 100%;
+    animation: mascot-pop 0.22s cubic-bezier(0.2, 0.8, 0.3, 1.25) both;
+  }
+
+  /* La pointe de la bulle : un carré tourné, dont on ne voit que deux côtés. */
+  .mascot-bubble::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--tail, 50%) - 0.65rem);
+    bottom: -0.62rem;
+    width: 1rem;
+    height: 1rem;
+    border: solid var(--line);
+    border-width: 0 var(--border-w) var(--border-w) 0;
+    background-color: var(--surface);
+    transform: rotate(45deg);
+  }
+
+  .mascot-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.6rem;
+    margin-right: -1.8rem;
+  }
+
+  .mascot-actions .tag-link {
+    min-height: 2rem;
+  }
+
+  .mascot-hide {
+    min-height: 2rem;
+    padding-inline: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .mascot-hide:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
+  .mascot-close {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .mascot-close:hover {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  /* Rangé, il laisse un bouton dans le pied de page. */
+  .mascot-call {
+    display: none;
+  }
+
+  :root[data-mascot='off'] .mascot-call {
+    display: inline-flex;
+  }
+
+  /* Animations arrêtées : il reste là, immobile, et parle encore. */
+  :root[data-motion='off'] :is(.mascot, .mascot *) {
+    animation: none !important;
+  }
+
+  @media (max-width: 767px) {
+    .mascot-walk {
+      width: 4.1rem;
+      height: 3.94rem;
+    }
+  }
+
+  @media print {
+    .mascot {
+      display: none;
+    }
+  }
+}
+
+@keyframes mascot-fall {
+  0% { transform: translateY(-100vh) scale(0.8, 1.25); }
+  72% { transform: translateY(0) scale(0.8, 1.25); animation-timing-function: ease-out; }
+  82% { transform: scale(1.3, 0.62); }
+  92% { transform: scale(0.94, 1.08); }
+  100% { transform: none; }
+}
+
+@keyframes mascot-breathe {
+  50% { transform: scale(1.02, 0.975); }
+}
+
+@keyframes mascot-blink {
+  0%, 95%, 100% { transform: none; }
+  97.5% { transform: scaleY(0.08); }
+}
+
+@keyframes mascot-step {
+  from { transform: rotate(26deg); }
+  to { transform: rotate(-26deg); }
+}
+
+@keyframes mascot-bob {
+  from { transform: translateY(1px) rotate(-2deg); }
+  to { transform: translateY(-2px) rotate(3deg); }
+}
+
+@keyframes mascot-hop {
+  40% { translate: 0 -9px; }
+}
+
+@keyframes mascot-wave {
+  from { transform: rotate(6deg); }
+  to { transform: rotate(-24deg); }
+}
+
+@keyframes mascot-jump {
+  0% { transform: scale(1.15, 0.8); }
+  45% { transform: translateY(-30px) scale(0.9, 1.14); }
+  85% { transform: scale(1.14, 0.84); }
+  100% { transform: none; }
+}
+
+@keyframes mascot-snore {
+  0% { transform: translate(-4px, 6px); opacity: 0; }
+  40%, 70% { opacity: 1; }
+  100% { transform: translate(4px, -5px); opacity: 0; }
+}
+
+@keyframes mascot-pop {
+  from { transform: scale(0.5); opacity: 0; }
+}

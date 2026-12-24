@@ -54,6 +54,9 @@
           if (localStorage.getItem('motion-choice') === 'off') {
             root.dataset.motion = 'off';
           }
+          if (localStorage.getItem('mascot-choice') === 'off') {
+            root.dataset.mascot = 'off';
+          }
 
           // L'accueil renvoie à l'anglais seulement si le visiteur l'a déjà choisi.
           if (location.pathname === '/' && !location.hash && localStorage.getItem('lang') === 'en') {

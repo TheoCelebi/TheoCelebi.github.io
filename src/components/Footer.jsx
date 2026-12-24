@@ -1,3 +1,4 @@
+import { mascot } from '../content/mascot.js';
 import { projectsSection, site, ui } from '../content/site.js';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import Logo from './Logo.jsx';
@@ -29,10 +30,18 @@ export default function Footer() {
             <span className="sr-only"> {t(projectsSection.externalHint)}</span>
           </a>
         </p>
+        {/* Visible seulement quand la mascotte est rangée (data-mascot, posé dans index.html). */}
+        <button
+          type="button"
+          className="mascot-call nav-link items-center self-start sm:self-auto"
+          onClick={() => window.dispatchEvent(new Event('mascot:call'))}
+        >
+          {t(mascot.call)}
+        </button>
         {/* Un bouton plutôt qu'une ancre : « #accueil » mènerait désormais à la page d'accueil. */}
         <button
           type="button"
-          className="nav-link inline-flex items-center gap-2 self-start sm:ml-auto sm:self-auto"
+          className="back-to-top nav-link inline-flex items-center gap-2 self-start sm:ml-auto sm:self-auto"
           onClick={scrollToTop}
         >
           <ArrowUpIcon size={16} />
