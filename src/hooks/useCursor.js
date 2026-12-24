@@ -30,15 +30,33 @@ function shard({ fill, stroke, tip }) {
   );
 }
 
-function toCursor(svg, fallback) {
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${HOTSPOT}, ${fallback}`;
+// Une main gantée, comme dans les dessins animés : ouverte, puis refermée sur ce qu'elle tient.
+const OPEN_HAND = 'M10 17V8M15 15V5M20 15V6M25 17V10M10 21L5 17M12 19H23V24H12Z';
+const CLOSED_HAND = 'M10 17V14M15 16V12M20 16V12M25 17V14M10 22L8 19M12 19H23V24H12Z';
+
+/** Le même tracé deux fois : large pour le contour, plus fin pour le gant. */
+function hand({ shape, fill, stroke, cuff }) {
+  const layer = (color, width) => `<path d="${shape}" fill="${color}" stroke="${color}" stroke-width="${width}"/>`;
+  return (
+    '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" stroke-linecap="round" stroke-linejoin="round">' +
+    `<path d="M13 28H23" stroke="${stroke}" stroke-width="7"/>` +
+    layer(stroke, 7.5) +
+    `<path d="M13 28H23" stroke="${cuff}" stroke-width="3"/>` +
+    layer(fill, 4) +
+    '</svg>'
+  );
+}
+
+function toCursor(svg, fallback, hotspot = HOTSPOT) {
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${hotspot}, ${fallback}`;
 }
 
 /**
  * Remplace le pointeur de la souris par un triangle aux couleurs du thème.
  * - pointeur normal : triangle couleur encre, pointe à la couleur d'accent de la section ;
  * - sur les liens et les boutons : triangle entièrement à la couleur d'accent.
- * Les styles lisent ces deux pointeurs dans --cursor-default et --cursor-pointer.
+ * - sur la mascotte : une main ouverte, qui se ferme quand elle la tient.
+ * Les styles lisent ces pointeurs dans --cursor-default, --cursor-pointer, --cursor-grab et --cursor-grabbing.
  * Sans souris (écran tactile), rien n'est modifié.
  */
 export function useCursor(theme, section) {
@@ -57,5 +75,10 @@ export function useCursor(theme, section) {
 
     root.style.setProperty('--cursor-default', toCursor(shard({ fill: ink, stroke: paper, tip: accent }), 'auto'));
     root.style.setProperty('--cursor-pointer', toCursor(shard({ fill: accent, stroke: ink }), 'pointer'));
+
+    // Le gant reste clair dans les deux thèmes.
+    const glove = theme === 'dark' ? { fill: ink, stroke: paper, cuff: accent } : { fill: paper, stroke: ink, cuff: accent };
+    root.style.setProperty('--cursor-grab', toCursor(hand({ shape: OPEN_HAND, ...glove }), 'grab', '16 16'));
+    root.style.setProperty('--cursor-grabbing', toCursor(hand({ shape: CLOSED_HAND, ...glove }), 'grabbing', '16 14'));
   }, [theme, section]);
 }

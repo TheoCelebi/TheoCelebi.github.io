@@ -28,6 +28,12 @@
     width: 100%;
     height: 100%;
     pointer-events: auto;
+    cursor: var(--cursor-grab, grab);
+    /* carry.js s'occupe de tous les gestes du doigt sur lui. */
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
   }
 
   /* Il tombe du haut de la page, comme une goutte. */
@@ -61,8 +67,17 @@
     transform-origin: 57px 80px;
   }
 
+  .m-arm-left {
+    transform-origin: 24px 60px;
+  }
+
   .m-arm-right {
     transform-origin: 73px 60px;
+  }
+
+  .m-arm-left,
+  .m-arm-right {
+    transition: transform 0.18s ease-out;
   }
 
   .m-pupils {
@@ -147,6 +162,71 @@
     animation: mascot-snore 2.8s ease-in-out infinite;
   }
 
+  .mascot[data-mood='dizzy'] .m-pupils {
+    animation: mascot-dizzy 0.5s linear infinite;
+  }
+
+  /* ---------- On le porte ---------- */
+
+  /* data-carried (held, falling, landed) vient de carry.js, comme --swing et --grip. */
+  .mascot:is([data-carried='held'], [data-carried='falling']) {
+    /* Au-dessus de l'en-tête. */
+    z-index: 55;
+  }
+
+  .mascot[data-carried] .mascot-button {
+    animation: none;
+    transform: rotate(var(--swing, 0deg));
+    transform-origin: 50% var(--grip, 7%);
+    /* On voit déjà qu'on le tient. */
+    outline: none;
+  }
+
+  .mascot[data-carried='held'] .mascot-button {
+    cursor: var(--cursor-grabbing, grabbing);
+  }
+
+  /* Il s'étire sous son poids et lève les bras. */
+  .mascot[data-carried='held'] .m-drop {
+    scale: 0.95 1.07;
+    transform-origin: 50% 7%;
+  }
+
+  .mascot:is([data-carried='held'], [data-carried='falling']) .m-arm-left {
+    transform: rotate(78deg);
+  }
+
+  .mascot:is([data-carried='held'], [data-carried='falling']) .m-arm-right {
+    transform: rotate(-30deg);
+  }
+
+  /* Il gigote, puis se laisse porter. */
+  .mascot[data-carried='held'] .m-leg {
+    animation: mascot-step 0.17s ease-in-out 12 alternate;
+  }
+
+  .mascot[data-carried='falling'] .m-leg {
+    animation: mascot-step 0.12s ease-in-out infinite alternate;
+  }
+
+  .mascot[data-carried] .m-leg-right {
+    animation-direction: alternate-reverse;
+  }
+
+  .mascot[data-carried='falling'] .m-gasp {
+    opacity: 1;
+  }
+
+  .mascot[data-carried='falling'] .m-smile {
+    opacity: 0;
+  }
+
+  .mascot[data-carried='landed'] .mascot-button {
+    animation: mascot-land 0.42s ease-out;
+    transform: none;
+    transform-origin: 50% 100%;
+  }
+
   /* ---------- Sa bulle ---------- */
 
   .mascot-bubble {
@@ -165,6 +245,7 @@
     line-height: 1.45;
     pointer-events: auto;
     transform-origin: var(--tail, 50%) 100%;
+    transition: bottom 0.2s ease-out;
     animation: mascot-pop 0.22s cubic-bezier(0.2, 0.8, 0.3, 1.25) both;
   }
 
@@ -180,6 +261,23 @@
     border-width: 0 var(--border-w) var(--border-w) 0;
     background-color: var(--surface);
     transform: rotate(45deg);
+  }
+
+  /* Une main de plus entre lui et sa bulle. */
+  .mascot:is([data-carried='held'], [data-carried='falling']) .mascot-bubble:not([data-below]) {
+    bottom: calc(100% + 1.75rem);
+  }
+
+  .mascot-bubble[data-below] {
+    top: calc(100% + 0.9rem);
+    bottom: auto;
+    transform-origin: var(--tail, 50%) 0;
+  }
+
+  .mascot-bubble[data-below]::after {
+    top: -0.62rem;
+    bottom: auto;
+    border-width: var(--border-w) 0 0 var(--border-w);
   }
 
   .mascot-actions {
@@ -292,6 +390,21 @@
   45% { transform: translateY(-30px) scale(0.9, 1.14); }
   85% { transform: scale(1.14, 0.84); }
   100% { transform: none; }
+}
+
+@keyframes mascot-land {
+  0% { transform: scale(1.32, 0.6); }
+  45% { transform: scale(0.92, 1.1); }
+  75% { transform: scale(1.05, 0.95); }
+  100% { transform: none; }
+}
+
+@keyframes mascot-dizzy {
+  0% { transform: translate(2.6px, 0); }
+  25% { transform: translate(0, 3.4px); }
+  50% { transform: translate(-2.6px, 0); }
+  75% { transform: translate(0, -3.4px); }
+  100% { transform: translate(2.6px, 0); }
 }
 
 @keyframes mascot-snore {

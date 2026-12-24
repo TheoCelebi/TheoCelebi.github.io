@@ -118,6 +118,23 @@ export const eventLines = {
   copy: [{ fr: 'Copier-coller. Le début de tout grand projet.', en: 'Copy and paste. How every great project starts.' }],
   back: [{ fr: "Te revoilà ! J'ai gardé ta place.", en: "You're back! I saved your spot." }],
   wake: [{ fr: 'Je ne dormais pas. Je compilais.', en: "I wasn't sleeping. I was compiling." }],
+  grab: [
+    { fr: 'Hé ! On ne touche pas, je tache.', en: 'Hey! Hands off, I stain.' },
+    { fr: 'Attention, encre fraîche.', en: 'Careful, wet ink.' },
+    { fr: 'Tu avais les mains propres ? Plus maintenant.', en: 'Were your hands clean? Not any more.' },
+  ],
+  hold: [{ fr: "La vue est belle, d'ici. Tu me poses quand ?", en: 'Nice view from up here. When do I get down?' }],
+  shake: [
+    { fr: "« Agiter avant l'emploi », c'est pour les autres encres.", en: '"Shake well before use" is for other inks.' },
+  ],
+  drop: [
+    { fr: 'Atterrissage sans éclaboussure.', en: 'Landed without a splash.' },
+    { fr: 'Merci pour la balade.', en: 'Thanks for the ride.' },
+  ],
+  throw: [
+    { fr: 'Je vole ! Ah non. Je tombe.', en: "I'm flying! Oh no. Falling." },
+    { fr: "On m'avait dit stylo plume, pas avion en papier.", en: 'They said fountain pen, not paper plane.' },
+  ],
   poke: [
     { fr: 'Hé ! Je ne suis pas un bouton. Bon, techniquement, si.', en: "Hey! I'm not a button. Well, technically I am." },
   ],

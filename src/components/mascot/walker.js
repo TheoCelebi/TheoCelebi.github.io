@@ -20,6 +20,8 @@ export function createWalker(root, body) {
   let lift = 0;
   let stopTimer;
   let paceTimer;
+  // Dans la main du visiteur, ou en train de tomber : il ne décide plus où il va (voir carry.js).
+  let carried = false;
 
   const width = () => body.offsetWidth;
   const height = () => body.offsetHeight;
@@ -30,7 +32,13 @@ export function createWalker(root, body) {
     delete body.dataset.gait;
   }
 
+  /** Haut de son corps, en pixels depuis le haut de l'écran, quand il est debout sur le sol. */
+  const floor = () => root.getBoundingClientRect().bottom - height();
+
   function moveTo(x, { instant = isStill() } = {}) {
+    if (carried) {
+      return;
+    }
     const { min, max } = range();
     const goal = clamp(x, min, max);
     const distance = Math.abs(goal - position());
@@ -94,7 +102,28 @@ export function createWalker(root, body) {
     width,
     range,
     moveTo,
+    floor,
+    box: () => body.getBoundingClientRect(),
     isMoving: () => Boolean(body.dataset.gait),
+    isCarried: () => carried,
+    /** « held », « falling », « landed » ou null. */
+    setCarried(state) {
+      carried = state === 'held' || state === 'falling';
+      if (state) {
+        root.dataset.carried = state;
+      } else {
+        delete root.dataset.carried;
+      }
+      if (carried) {
+        clearTimeout(stopTimer);
+        stop();
+        body.style.transition = 'none';
+      }
+    },
+    /** Le place n'importe où à l'écran. */
+    putAt(left, top) {
+      body.style.transform = `translate(${left.toFixed(1)}px, ${(top - floor()).toFixed(1)}px)`;
+    },
     walkNear: (x) => moveTo(freeSpot(clamp(x, range().min, range().max))),
     stepAside() {
       if (!body.dataset.gait && !isFree(position())) {
@@ -113,12 +142,15 @@ export function createWalker(root, body) {
     /** Pose le sol sur le trait du pied de page dès qu'il apparaît. */
     land() {
       const footer = document.querySelector('.site-footer');
-      const floor = root.getBoundingClientRect().bottom + lift;
-      lift = footer ? Math.max(0, Math.round(floor - footer.getBoundingClientRect().top)) : 0;
+      const screenBottom = root.getBoundingClientRect().bottom + lift;
+      lift = footer ? Math.max(0, Math.round(screenBottom - footer.getBoundingClientRect().top)) : 0;
       root.style.transform = lift ? `translateY(${-lift}px)` : '';
     },
     /** Pendant le défilement, il trottine sur place. */
     trot(direction) {
+      if (carried) {
+        return;
+      }
       if (isStill() || body.dataset.gait) {
         clearTimeout(paceTimer);
         if (body.dataset.gait !== 'trot') {

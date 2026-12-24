@@ -3,6 +3,7 @@ import { eventLines, jokesDone, mascot, pageLines, technoLines } from '../../con
 import { projects } from '../../content/projects.js';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { CloseIcon } from '../icons.jsx';
+import { createCarry } from './carry.js';
 import Drop from './Drop.jsx';
 import { createMemory, suggest } from './memory.js';
 import { createWalker, isStill } from './walker.js';
@@ -61,11 +62,29 @@ export default function Mascot({ page, slug, techno }) {
     [later],
   );
 
+  /**
+   * Il ne marche pas en parlant : une fois la bulle fermée, il s'écarte s'il cachait un lien.
+   * Il laisse d'abord le temps de le prendre, et ne bouge pas si la souris est sur lui.
+   */
+  const makeWay = useCallback(() => {
+    later(
+      'aside',
+      () => {
+        const aimed = live.current.pointer !== null && bodyRef.current?.matches(':hover');
+        if (!live.current.open && !aimed) {
+          walkerRef.current?.stepAside();
+        }
+      },
+      1200,
+    );
+  }, [later]);
+
   const closeBubble = useCallback(() => {
     clearTimeout(timers.current.bubble);
     live.current.open = false;
     setBubble(null);
-  }, []);
+    makeWay();
+  }, [makeWay]);
 
   const say = useCallback(
     (text, { links = [], title, asked = false, menu = false, duration } = {}) => {
@@ -135,6 +154,8 @@ export default function Mascot({ page, slug, techno }) {
     const left = Math.min(Math.max(centred, 12), screen - node.offsetWidth - 16);
     node.style.setProperty('--shift', `${Math.round(left - x)}px`);
     node.style.setProperty('--tail', `${Math.round(x + walker.width() / 2 - left)}px`);
+    // Tenu tout en haut de l'écran, il parle en dessous de lui.
+    node.toggleAttribute('data-below', walker.isCarried() && walker.box().top < node.offsetHeight + 36);
     // Il s'arrête pour parler.
     walker.moveTo(x, { instant: true });
   }, []);
@@ -188,7 +209,7 @@ export default function Mascot({ page, slug, techno }) {
     const arrival = Date.now();
     let done = false;
     const tryNow = () => {
-      const busy = live.current.open || live.current.asleep || document.hidden;
+      const busy = live.current.open || live.current.asleep || walkerRef.current?.isCarried() || document.hidden;
       if (done || busy || memory.isQuiet() || Date.now() - live.current.lastBubble < QUIET_GAP) {
         return;
       }
@@ -233,6 +254,7 @@ export default function Mascot({ page, slug, techno }) {
     const eyes = bodyRef.current;
     let frame = 0;
     let lastY = window.scrollY;
+    let lastWidth = window.innerWidth;
     let lastTime = performance.now();
     let hiddenAt = 0;
 
@@ -345,7 +367,12 @@ export default function Mascot({ page, slug, techno }) {
     };
     const onFocus = (event) => {
       if (!rootRef.current?.contains(event.target) && event.target.matches?.(':focus-visible')) {
-        requestAnimationFrame(() => walker.avoid(event.target));
+        requestAnimationFrame(() => {
+          walker.avoid(event.target);
+          if (state.open && walker.isMoving()) {
+            closeBubble();
+          }
+        });
       }
     };
     const onCopy = () => tell('copy', eventLines.copy, { mood: 'happy' });
@@ -358,8 +385,12 @@ export default function Mascot({ page, slug, techno }) {
     };
     const onResize = () => {
       walker.land();
-      walker.moveTo(walker.position(), { instant: true });
-      placeBubble();
+      // Sur téléphone, la barre du navigateur change la hauteur : il continue alors son chemin.
+      if (window.innerWidth !== lastWidth) {
+        lastWidth = window.innerWidth;
+        walker.moveTo(walker.position(), { instant: true });
+        placeBubble();
+      }
     };
 
     let theme = html.dataset.theme;
@@ -397,6 +428,40 @@ export default function Mascot({ page, slug, techno }) {
       window.removeEventListener('resize', onResize);
     };
   }, [away, closeBubble, later, placeBubble, tell]);
+
+  // On peut le prendre, le porter et le lâcher.
+  useEffect(() => {
+    if (away) {
+      return undefined;
+    }
+    const walker = walkerRef.current;
+    const pending = timers.current;
+    const carry = createCarry(bodyRef.current.querySelector('.mascot-button'), walker, {
+      grab() {
+        setArriving(false);
+        if (!tell('grab', eventLines.grab, { now: true })) {
+          closeBubble();
+        }
+        later('hold', () => tell('hold', eventLines.hold, { now: true }), 7000);
+      },
+      move: placeBubble,
+      shake() {
+        tell('shake', eventLines.shake, { now: true });
+        react('dizzy', 2000);
+      },
+      drop: () => clearTimeout(pending.hold),
+      land(thrown) {
+        if (thrown || !live.current.open) {
+          tell(thrown ? 'throw' : 'drop', eventLines[thrown ? 'throw' : 'drop'], { now: thrown });
+        }
+        makeWay();
+      },
+    });
+    return () => {
+      clearTimeout(pending.hold);
+      carry.destroy();
+    };
+  }, [away, closeBubble, later, makeWay, placeBubble, react, tell]);
 
   // Rangé, il revient quand on l'appelle depuis le pied de page.
   useEffect(() => {
