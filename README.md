@@ -131,8 +131,9 @@ téléchargement disparaissent de l'accueil et de la section Parcours.
 - Animations désactivées pour les visiteurs qui ont réglé `prefers-reduced-motion`, et bouton
   pour les arrêter au-dessus des projets.
 - Les façades animées ne tournent que lorsqu'elles sont à l'écran.
-- La mascotte est chargée après la page, s'écarte des liens et du focus, se tait après trois bulles
-  fermées et se masque pour de bon. Ce qu'elle retient reste dans le navigateur du visiteur.
+- La mascotte est chargée après la page, se laisse prendre et porter à la souris comme au doigt,
+  s'écarte des liens et du focus, se tait après trois bulles fermées et se masque pour de bon.
+  Ce qu'elle retient reste dans le navigateur du visiteur.
 - Images en WebP avec plusieurs tailles, polices auto-hébergées.
 
 Scores Lighthouse mesurés sur la version de production, en local :
