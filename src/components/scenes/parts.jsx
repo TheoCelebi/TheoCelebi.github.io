@@ -1,6 +1,6 @@
 /**
  * Briques communes aux scènes animées des cartes de projet.
- * Une façade est une couverture en couleur : ses encres sont fixes, définies dans styles/scenes.css.
+ * Une façade est une couverture en couleur : ses encres sont fixes, définies dans styles/tokens.css.
  * Texte clair sur RED, BLUE, VIOLET, LEAF et NAVY ; texte INK sur toutes les autres.
  */
 export const INK = 'var(--ink)';

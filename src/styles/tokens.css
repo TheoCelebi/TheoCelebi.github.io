@@ -35,6 +35,27 @@
   --on-accent: #ffffff;
 }
 
+/* Encres des façades et de la mascotte, les mêmes dans les deux thèmes. */
+:root {
+  /* Encres foncées : texte clair dessus. */
+  --c-red: #e0202b;
+  --c-blue: #1f62d8;
+  --c-violet: #6d2fd5;
+  --c-leaf: #1a8540;
+  --c-navy: #141c3f;
+
+  /* Encres claires : texte noir dessus. */
+  --c-yellow: #ffcd1f;
+  --c-orange: #ff9533;
+  --c-salmon: #ff9c86;
+  --c-pink: #ff7aa8;
+  --c-lavender: #cba9ff;
+  --c-periwinkle: #8ea8ff;
+  --c-cyan: #a4e6f4;
+  --c-mint: #86dfbd;
+  --c-green: #7ed36c;
+}
+
 :root[data-theme='dark'] {
   color-scheme: dark;
 
@@ -52,6 +73,10 @@
   --teal: #33c9bb;
   --green: #4cd17c;
   --on-accent: #12100e;
+
+  /* Foncées pour rester lisibles sur le blanc cassé. */
+  --c-red: #d01a26;
+  --c-leaf: #167a3a;
 }
 
 :root {
