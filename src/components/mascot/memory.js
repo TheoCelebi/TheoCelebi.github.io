@@ -1,11 +1,13 @@
 import { jokes, suggestions } from '../../content/mascot.js';
 import { pages } from '../../content/navigation.js';
 import { projects } from '../../content/projects.js';
+import { snakeOffers } from '../../content/snake.js';
 import { pageHref, projectHref } from '../../hooks/useRoute.js';
 
 /**
  * Ce que Pâté retient, dans le navigateur du visiteur uniquement :
- * les pages vues et les répliques déjà dites (le temps de la visite), et s'ils se connaissent déjà.
+ * les pages vues et les répliques déjà dites (le temps de la visite), s'ils se connaissent déjà
+ * et son record au snake.
  */
 function read(storage, key, fallback) {
   try {
@@ -62,6 +64,19 @@ export function createMemory() {
       write('sessionStorage', 'mascot-closed', closed);
     },
     isQuiet: () => closed >= 3,
+    best: () => read('localStorage', 'mascot-snake', 0),
+    saveBest: (score) => write('localStorage', 'mascot-snake', score),
+    /** Une partie a été proposée ou jouée : il n'insiste plus de la visite. */
+    skipGame: () => mark(said, 'mascot-said', 'snake'),
+    /** Une fois par visite, à partir de la deuxième page : proposer de jouer, ou null. */
+    offerGame() {
+      if (said.has('snake') || seen.size < 2) {
+        return null;
+      }
+      this.skipGame();
+      const best = this.best();
+      return { text: best > 0 ? snakeOffers.again : snakeOffers.first, n: best };
+    },
   };
 }
 

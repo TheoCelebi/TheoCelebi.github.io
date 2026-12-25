@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { eventLines, jokesDone, mascot, pageLines, technoLines } from '../../content/mascot.js';
 import { projects } from '../../content/projects.js';
+import { snake, snakeAfter } from '../../content/snake.js';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { CloseIcon } from '../icons.jsx';
 import { createCarry } from './carry.js';
@@ -30,10 +31,13 @@ const ACTIONS = [
 const isPhone = () => window.matchMedia('(max-width: 767px)').matches;
 const readingTime = (text) => Math.max(5000, 2600 + text.length * 60);
 
-/** Pâté : il suit le visiteur, réagit à ce qu'il fait et lui propose des pages. */
+/** Pâté : il suit le visiteur, réagit à ce qu'il fait et lui propose des pages, ou une partie de snake. */
 export default function Mascot({ page, slug, techno }) {
   const { lang, t } = useLanguage();
   const [away, setAway] = useState(() => document.documentElement.dataset.mascot === 'off');
+  // Le snake, chargé quand on y joue. Pendant la partie, il est sur le plateau, plus sur la page.
+  const [Snake, setSnake] = useState(null);
+  const absent = away || Snake !== null;
   const [bubble, setBubble] = useState(null);
   const [mood, setMood] = useState('calm');
   const [arriving, setArriving] = useState(true);
@@ -87,10 +91,10 @@ export default function Mascot({ page, slug, techno }) {
   }, [makeWay]);
 
   const say = useCallback(
-    (text, { links = [], title, asked = false, menu = false, duration } = {}) => {
+    (text, { links = [], title, n, asked = false, menu = false, game = false, duration } = {}) => {
       live.current.open = true;
       live.current.lastBubble = Date.now();
-      setBubble({ text, links, title, asked, menu, id: Date.now() });
+      setBubble({ text, links, title, n, asked, menu, game, id: Date.now() });
       clearTimeout(timers.current.bubble);
       if (!asked) {
         later('bubble', closeBubble, duration ?? readingTime(text.fr));
@@ -120,6 +124,11 @@ export default function Mascot({ page, slug, techno }) {
 
   const propose = useCallback(
     (options) => {
+      const offer = options?.asked ? null : memory.offerGame();
+      if (offer) {
+        say(offer.text, { n: offer.n, game: true, duration: 13000 });
+        return;
+      }
       const { text, title, links } = suggest({ page, slug, lang, memory });
       say(text, { title, links, duration: 13000, ...options });
     },
@@ -128,7 +137,7 @@ export default function Mascot({ page, slug, techno }) {
 
   // Son corps n'existe que s'il est là : la marche commence à ce moment.
   useLayoutEffect(() => {
-    if (away) {
+    if (absent) {
       return undefined;
     }
     const walker = createWalker(rootRef.current, bodyRef.current);
@@ -139,7 +148,7 @@ export default function Mascot({ page, slug, techno }) {
       walker.destroy();
       walkerRef.current = null;
     };
-  }, [away]);
+  }, [absent]);
 
   // La bulle est centrée sur lui, sans jamais sortir de l'écran.
   const placeBubble = useCallback(() => {
@@ -168,7 +177,7 @@ export default function Mascot({ page, slug, techno }) {
 
   // Nouvelle page : il la regarde, puis dit un mot la première fois.
   useEffect(() => {
-    if (away) {
+    if (absent) {
       return undefined;
     }
     const key = slug && pageLines[slug] ? slug : page;
@@ -182,6 +191,10 @@ export default function Mascot({ page, slug, techno }) {
       () => {
         const isNew = !memory.hasSeen(key);
         memory.see(key);
+        if (live.current.open) {
+          // On lui a déjà parlé : sa réplique ne remplace pas son menu.
+          return;
+        }
         if (!memory.hasMet()) {
           memory.meet();
           react('happy', 2600);
@@ -190,7 +203,9 @@ export default function Mascot({ page, slug, techno }) {
         } else if (changedLang) {
           tell(`lang-${lang}`, eventLines.lang, { now: true, mood: 'happy' });
         } else if (isNew && !memory.isQuiet()) {
-          tell(key, pageLines[key], { now: true, mood: 'happy' });
+          // Une page introuvable se console avec une partie. Sur téléphone, la bulle libère vite les boutons.
+          const game = key === 'introuvable';
+          tell(key, pageLines[key], { now: true, mood: 'happy', game, duration: game && !isPhone() ? 13000 : undefined });
         }
       },
       1300,
@@ -199,11 +214,11 @@ export default function Mascot({ page, slug, techno }) {
       cancelAnimationFrame(landing);
       clearTimeout(timers.current.page);
     };
-  }, [away, page, slug, lang, memory, closeBubble, later, react, say, tell]);
+  }, [absent, page, slug, lang, memory, closeBubble, later, react, say, tell]);
 
   // Une proposition par page : vers la fin de la lecture, ou au bout d'un moment.
   useEffect(() => {
-    if (away) {
+    if (absent) {
       return undefined;
     }
     const arrival = Date.now();
@@ -234,23 +249,24 @@ export default function Mascot({ page, slug, techno }) {
       clearInterval(waiting);
       window.removeEventListener('scroll', onScroll);
     };
-  }, [away, memory, propose, later]);
+  }, [absent, memory, propose, later]);
 
   // Filtre par technologie.
   useEffect(() => {
-    if (!away && techno && technoLines[techno]) {
+    if (!absent && techno && technoLines[techno]) {
       later('techno', () => tell(`techno-${techno}`, technoLines[techno], { now: true, mood: 'happy' }), 350);
     }
-  }, [away, techno, tell, later]);
+  }, [absent, techno, tell, later]);
 
   // Tout ce que fait le visiteur ailleurs sur la page.
   useEffect(() => {
-    if (away) {
+    if (absent) {
       return undefined;
     }
     const walker = walkerRef.current;
     const html = document.documentElement;
     const state = live.current;
+    const pending = timers.current;
     const eyes = bodyRef.current;
     let frame = 0;
     let lastY = window.scrollY;
@@ -416,6 +432,7 @@ export default function Mascot({ page, slug, techno }) {
     window.addEventListener('resize', onResize);
     return () => {
       cancelAnimationFrame(frame);
+      clearTimeout(pending.sleep);
       themeWatcher.disconnect();
       pageWatcher.disconnect();
       document.removeEventListener('pointermove', onPointerMove);
@@ -427,11 +444,11 @@ export default function Mascot({ page, slug, techno }) {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
     };
-  }, [away, closeBubble, later, placeBubble, tell]);
+  }, [absent, closeBubble, later, placeBubble, tell]);
 
   // On peut le prendre, le porter et le lâcher.
   useEffect(() => {
-    if (away) {
+    if (absent) {
       return undefined;
     }
     const walker = walkerRef.current;
@@ -461,7 +478,7 @@ export default function Mascot({ page, slug, techno }) {
       clearTimeout(pending.hold);
       carry.destroy();
     };
-  }, [away, closeBubble, later, makeWay, placeBubble, react, tell]);
+  }, [absent, closeBubble, later, makeWay, placeBubble, react, tell]);
 
   // Rangé, il revient quand on l'appelle depuis le pied de page.
   useEffect(() => {
@@ -484,8 +501,33 @@ export default function Mascot({ page, slug, techno }) {
     return () => window.removeEventListener(CALL_EVENT, onCall);
   }, [later, propose]);
 
+  // Bouton « précédent » du navigateur : on quitte la partie avec la page.
+  useEffect(() => () => setSnake(null), [page, slug, lang]);
+
   function focusButton() {
     bodyRef.current?.querySelector('.mascot-button')?.focus({ preventScroll: true });
+  }
+
+  function onPlay() {
+    closeBubble();
+    focusButton();
+    memory.skipGame();
+    import('../snake/Snake.jsx')
+      .then((module) => {
+        // Après la partie, il retombera sur la page.
+        setArriving(true);
+        setSnake(() => module.default);
+      })
+      .catch(() => say(snake.failed, { asked: true }));
+  }
+
+  function onGameClosed(played) {
+    setSnake(null);
+    requestAnimationFrame(focusButton);
+    if (played) {
+      const { links } = suggest({ page, slug, lang, memory });
+      later('after', () => tell('snake-after', snakeAfter, { now: true, mood: 'happy', links, duration: 13000 }), 1000);
+    }
   }
 
   function announce(text, title) {
@@ -563,6 +605,9 @@ export default function Mascot({ page, slug, techno }) {
     }
   };
 
+  if (Snake && !away) {
+    return <Snake best={memory.best()} onBest={memory.saveBest} onClose={onGameClosed} />;
+  }
   if (away) {
     return null;
   }
@@ -570,7 +615,7 @@ export default function Mascot({ page, slug, techno }) {
   const fill = (text) =>
     t(text)
       .replace('{title}', t(bubble.title) ?? '')
-      .replace('{n}', projects.length);
+      .replace('{n}', bubble.n ?? projects.length);
 
   return (
     <aside ref={rootRef} className="mascot" aria-label={t(mascot.name)} data-mood={mood}>
@@ -598,7 +643,7 @@ export default function Mascot({ page, slug, techno }) {
             onBlur={release}
           >
             <p>{fill(bubble.text)}</p>
-            {bubble.links.length > 0 || bubble.menu ? (
+            {bubble.links.length > 0 || bubble.menu || bubble.game ? (
               <div className="mascot-actions">
                 {bubble.links.map((link) => (
                   <a key={link.key} className="tag tag-link" href={link.href}>
@@ -606,14 +651,19 @@ export default function Mascot({ page, slug, techno }) {
                   </a>
                 ))}
                 {bubble.menu ? (
-                  <>
-                    <button type="button" className="tag tag-link" onClick={onJoke}>
-                      {t(mascot.joke)}
-                    </button>
-                    <button type="button" className="mascot-hide" onClick={onHide}>
-                      {t(mascot.hide)}
-                    </button>
-                  </>
+                  <button type="button" className="tag tag-link" onClick={onJoke}>
+                    {t(mascot.joke)}
+                  </button>
+                ) : null}
+                {bubble.menu || bubble.game ? (
+                  <button type="button" className="tag tag-link" onClick={onPlay}>
+                    {t(snake.play)}
+                  </button>
+                ) : null}
+                {bubble.menu ? (
+                  <button type="button" className="mascot-hide" onClick={onHide}>
+                    {t(mascot.hide)}
+                  </button>
                 ) : null}
               </div>
             ) : null}

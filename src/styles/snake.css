@@ -1,0 +1,447 @@
+/*
+ * Le snake de Pâté (components/snake). Cette feuille est chargée avec le jeu, pas avec le site.
+ * La fenêtre couvre tout l'écran ; le plateau prend la place que laissent la barre et les flèches.
+ */
+@layer components {
+  /* La page derrière ne défile pas pendant la partie. */
+  :root:has(.snake[open]) {
+    overflow: hidden;
+  }
+
+  .snake {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 0.75rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background-color: rgb(11 11 11 / 0.78);
+    background-image: radial-gradient(circle at center, rgb(255 255 255 / 0.13) 1.25px, transparent 1.7px);
+    background-size: 7px 7px;
+    color: var(--ink);
+  }
+
+  .snake::backdrop {
+    background: none;
+  }
+
+  .snake-panel {
+    /* Tout ce qui n'est pas le plateau, en hauteur. */
+    --around: 9.1rem;
+    width: min(100%, 46rem, (100svh - var(--around)) * 17 / 15);
+    min-width: min(100%, 17rem);
+    padding: clamp(0.75rem, 2vw, 1.25rem);
+    border: var(--border-w) solid var(--line);
+    background-color: var(--paper);
+    box-shadow: 8px 8px 0 var(--accent);
+    animation: snake-open 0.28s cubic-bezier(0.2, 0.8, 0.3, 1.15) both;
+  }
+
+  .snake-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .snake-title {
+    margin-right: auto;
+    padding: 0.2em 0.35em 0.1em;
+    background-color: var(--ink);
+    box-shadow: 4px 4px 0 var(--accent);
+    color: var(--paper);
+    font-family: var(--display);
+    font-size: clamp(1.25rem, 5vw, 1.9rem);
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+  }
+
+  .snake-scores {
+    display: flex;
+    gap: clamp(0.75rem, 3vw, 1.5rem);
+    margin-right: clamp(0.25rem, 2vw, 1rem);
+    text-align: right;
+  }
+
+  .snake-scores dt {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    color: var(--muted);
+  }
+
+  .snake-scores dd {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .snake .icon-btn:disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  /* ---------- Le plateau ---------- */
+
+  .snake-board {
+    position: relative;
+    border: var(--border-w) solid var(--line);
+    outline: none;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* La pointe de Pâté peut dépasser du cadre, comme dans une case de manga. */
+  .snake-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .snake-outline,
+  .snake-trail {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .snake-outline {
+    stroke: var(--ink);
+  }
+
+  .snake-drop {
+    stroke: var(--ink);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    animation:
+      snake-land 0.3s cubic-bezier(0.2, 0.8, 0.3, 1.4),
+      snake-float 1.1s ease-in-out 0.3s infinite alternate;
+  }
+
+  /* ---------- Sa tête ---------- */
+
+  .snake-head {
+    --look-x: 1;
+    --look-y: 0;
+  }
+
+  .snake-shape {
+    transition: transform 0.12s ease-out;
+  }
+
+  .snake-face {
+    transform: translate(calc(var(--look-x) * 2.4px), calc(var(--look-y) * 2.4px));
+    transition: transform 0.12s ease-out;
+  }
+
+  .snake-pupils {
+    transform: translate(calc(var(--look-x) * 3px), calc(var(--look-y) * 4px));
+  }
+
+  .snake-mouth,
+  .snake-crossed,
+  .snake-stain {
+    opacity: 0;
+  }
+
+  .snake-head[data-hungry] .snake-mouth {
+    opacity: 1;
+  }
+
+  .snake-head[data-hungry] .snake-smile {
+    opacity: 0;
+  }
+
+  /* Le choc : il fait une tache, les yeux en croix. */
+  .snake-svg:is([data-end='wall'], [data-end='tail']) :is(.snake-crossed, .snake-stain, .snake-mouth) {
+    opacity: 1;
+  }
+
+  .snake-svg:is([data-end='wall'], [data-end='tail']) :is(.snake-pupils, .snake-smile) {
+    opacity: 0;
+  }
+
+  .snake-stain {
+    fill: var(--accent);
+    stroke: var(--ink);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+
+  .snake-svg:is([data-end='wall'], [data-end='tail']) .snake-stain {
+    animation: snake-splat 0.32s cubic-bezier(0.2, 0.8, 0.3, 1.5) both;
+  }
+
+  /* ---------- Onomatopées ---------- */
+
+  .snake-gulp,
+  .snake-splash {
+    font-family: var(--display);
+    text-anchor: middle;
+    fill: var(--accent);
+    stroke: var(--paper);
+    paint-order: stroke;
+    stroke-linejoin: round;
+    pointer-events: none;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* Sans animation, il ne s'affiche pas. */
+  .snake-gulp {
+    font-size: 21px;
+    stroke-width: 5;
+    opacity: 0;
+    animation: snake-gulp 0.75s ease-out;
+  }
+
+  .snake-splash {
+    font-size: 62px;
+    stroke-width: 10;
+    transform: rotate(-6deg);
+    animation: snake-splash 0.35s cubic-bezier(0.2, 0.8, 0.3, 1.3) both;
+  }
+
+  /* ---------- Ce qu'il dit ---------- */
+
+  .snake-card {
+    position: absolute;
+    left: 50%;
+    bottom: 7%;
+    width: max-content;
+    max-width: min(92%, 25rem);
+    padding: 0.8rem 1rem 1rem;
+    border: var(--border-w) solid var(--line);
+    background-color: var(--surface);
+    box-shadow: 5px 5px 0 var(--accent);
+    font-weight: 500;
+    line-height: 1.4;
+    translate: -50% 0;
+    animation: snake-open 0.24s cubic-bezier(0.2, 0.8, 0.3, 1.15) both;
+  }
+
+  /* On voit d'abord le choc. */
+  .snake-card[data-late] {
+    animation-delay: 0.6s;
+  }
+
+  .snake-card .badge {
+    margin-bottom: 0.4rem;
+  }
+
+  .snake-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.8rem;
+  }
+
+  .snake-actions .btn {
+    min-height: 2.75rem;
+  }
+
+  /* Petit écran : le message laisse voir le plateau. */
+  @media (max-width: 30rem) {
+    .snake-card {
+      bottom: 4%;
+      padding: 0.6rem 0.8rem 0.8rem;
+      font-size: 0.9375rem;
+    }
+
+    .snake-actions {
+      margin-top: 0.6rem;
+    }
+
+    .snake-actions .btn {
+      padding-inline: 0.75rem;
+      font-size: 0.8125rem;
+    }
+  }
+
+  @media (max-width: 22rem) {
+    .snake-bar {
+      gap: 0.3rem;
+    }
+
+    .snake-scores {
+      gap: 0.5rem;
+    }
+
+    .snake-bar .icon-btn {
+      min-width: 2.4rem;
+      height: 2.4rem;
+      padding: 0;
+    }
+  }
+
+  /* ---------- Commandes ---------- */
+
+  .snake-help {
+    margin-top: 0.85rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .snake-pad,
+  .snake-help-touch {
+    display: none;
+  }
+
+  /* Écran tactile : quatre grosses flèches, rangées comme sur un clavier. */
+  @media (pointer: coarse) {
+    .snake-panel {
+      --around: 16.3rem;
+    }
+
+    .snake-pad {
+      display: grid;
+      grid-template-areas: 'up up up' 'left down right';
+      grid-template-columns: repeat(3, minmax(0, 6.5rem));
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 0.85rem;
+    }
+
+    .snake-pad .icon-btn {
+      width: 100%;
+      height: 3.1rem;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Au doigt, le survol resterait affiché après le toucher. */
+    .snake .icon-btn:hover {
+      border-color: var(--line);
+      background-color: var(--surface);
+      color: var(--ink);
+    }
+
+    .snake .icon-btn:active {
+      background-color: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .snake-pad [data-direction='up'] {
+      grid-area: up;
+      justify-self: center;
+      width: min(100%, 6.5rem);
+    }
+
+    .snake-pad [data-direction='left'] {
+      grid-area: left;
+    }
+
+    .snake-pad [data-direction='down'] {
+      grid-area: down;
+    }
+
+    .snake-pad [data-direction='right'] {
+      grid-area: right;
+    }
+
+    .snake-help-keys {
+      display: none;
+    }
+
+    .snake-help-touch {
+      display: block;
+    }
+  }
+
+  /* Très petit téléphone : les flèches se passent d'explication. */
+  @media (pointer: coarse) and (max-height: 32rem) {
+    .snake-panel {
+      --around: 13rem;
+    }
+
+    .snake-help-touch {
+      display: none;
+    }
+  }
+
+  /* Téléphone couché : le plateau à gauche, le reste à droite. */
+  @media (pointer: coarse) and (max-height: 30rem) and (orientation: landscape) {
+    .snake-panel {
+      display: grid;
+      grid-template-areas: 'board bar' 'board pad';
+      grid-template-rows: auto 1fr;
+      grid-template-columns: minmax(0, 1fr) 13.5rem;
+      gap: 0.75rem 1rem;
+      width: min(100%, (100svh - 3.5rem) * 17 / 15 + 16rem);
+    }
+
+    .snake-bar {
+      grid-area: bar;
+      flex-wrap: wrap;
+      margin: 0;
+    }
+
+    .snake-scores {
+      order: 1;
+      width: 100%;
+      margin: 0;
+      text-align: left;
+    }
+
+    .snake-board {
+      grid-area: board;
+      align-self: start;
+    }
+
+    .snake-pad {
+      grid-area: pad;
+      align-content: end;
+      margin: 0;
+    }
+
+    .snake-help {
+      display: none;
+    }
+  }
+
+  :root[data-motion='off'] :is(.snake, .snake *) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes snake-open {
+  from { transform: scale(0.92) rotate(-1.2deg); opacity: 0; }
+}
+
+@keyframes snake-land {
+  from { transform: scale(0); }
+}
+
+@keyframes snake-float {
+  to { transform: translateY(-1.6px) scale(1.06); }
+}
+
+@keyframes snake-splat {
+  from { transform: scale(0.3); opacity: 0; }
+}
+
+@keyframes snake-splash {
+  from { transform: rotate(-14deg) scale(0.3); opacity: 0; }
+}
+
+@keyframes snake-gulp {
+  0% { transform: rotate(-7deg) scale(0.4); opacity: 0; }
+  25% { transform: rotate(-7deg) scale(1.1); opacity: 1; }
+  65% { opacity: 1; }
+  100% { transform: translateY(-14px) rotate(-7deg); opacity: 0; }
+}

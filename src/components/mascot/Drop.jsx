@@ -1,3 +1,5 @@
+import { BODY } from './shape.js';
+
 /**
  * Le dessin de Pâté : une goutte d'encre à la couleur de la page, avec un accessoire par page.
  * Les classes « m- » sont animées dans styles/mascot.css.
@@ -7,8 +9,6 @@ const PAPER = 'var(--paper)';
 // Les yeux et les traits intérieurs des objets ne changent pas avec le thème.
 const EYE = '#ffffff';
 const PUPIL = '#12100e';
-
-const BODY = 'M51 6C49 21 75 34 75 58A26.5 26.5 0 0 1 22 58C22 37 47 27 51 6Z';
 
 const line = { stroke: INK, strokeWidth: 3, strokeLinejoin: 'round', strokeLinecap: 'round' };
 

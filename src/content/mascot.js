@@ -8,7 +8,10 @@
 
 export const mascot = {
   name: { fr: 'Pâté', en: 'Blot' },
-  open: { fr: 'Pâté, la mascotte : une blague ou une idée de page', en: 'Blot, the mascot: a joke or a page to visit' },
+  open: {
+    fr: 'Pâté, la mascotte : une blague, un snake ou une idée de page',
+    en: 'Blot, the mascot: a joke, a game of snake or a page to visit',
+  },
   close: { fr: 'Fermer la bulle', en: 'Close the bubble' },
   joke: { fr: 'Une blague', en: 'A joke' },
   hide: { fr: 'Masquer Pâté', en: 'Hide Blot' },
