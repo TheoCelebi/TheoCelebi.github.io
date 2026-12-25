@@ -36,6 +36,10 @@ Seules les couleurs changent d'un thème à l'autre. Chaque page a sa couleur d'
 Sur l'accueil, cliquer sur l'onomatopée la fait claquer : un son synthétisé avec la Web Audio
 API et une petite animation.
 
+Pâté, la mascotte, est une goutte d'encre qui suit le visiteur, raconte des blagues et propose des
+pages à voir. Il propose aussi une partie de snake, dont il est la tête : flèches ou ZQSD au
+clavier, doigt ou flèches à l'écran sur téléphone.
+
 ## Stack
 
 | Rôle | Outil |
@@ -108,7 +112,8 @@ Tous les textes sont dans `src/content/`. Un texte bilingue s'écrit `{ fr: '…
 - `site.js` : l'accueil, la section À propos, le contact et les libellés de l'interface ;
 - `shots.js` : les captures d'écran et les courtes démos des projets ;
 - `navigation.js` : la liste des pages et les libellés de navigation ;
-- `mascot.js` : les répliques, les blagues et les propositions de Pâté, la mascotte.
+- `mascot.js` : les répliques, les blagues et les propositions de Pâté, la mascotte ;
+- `snake.js` : les textes du snake.
 
 La façade animée d'une carte est un dessin SVG de `src/components/scenes/` : un fichier par
 projet, déclaré dans `Scene.jsx`, et ses images clés dans `src/styles/scenes.css`. Sans
@@ -134,6 +139,8 @@ téléchargement disparaissent de l'accueil et de la section Parcours.
 - La mascotte est chargée après la page, se laisse prendre et porter à la souris comme au doigt,
   s'écarte des liens et du focus, se tait après trois bulles fermées et se masque pour de bon.
   Ce qu'elle retient reste dans le navigateur du visiteur.
+- Le snake n'est chargé que si on y joue. Il se met en pause quand on quitte l'onglet et avance case
+  par case, sans effet, pour les visiteurs qui ont arrêté les animations.
 - Images en WebP avec plusieurs tailles, polices auto-hébergées.
 
 Scores Lighthouse mesurés sur la version de production, en local :
